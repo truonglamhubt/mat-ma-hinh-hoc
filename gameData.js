@@ -73,7 +73,7 @@ function sha256Hex(str) {
 
 // 2. Xác thực tài khoản quản trị viên (chỉ lưu mã băm SHA-256, không lộ mật khẩu gốc)
 const ADMIN_AUTH_SALT = "MMHH_ADMIN_2026_V3";
-const ADMIN_AUTH_HASH = "a4e1b19dcaac26e554cfd4ccb55d16a0a7884b66b26aab523716457dd54c2f6f";
+const ADMIN_AUTH_HASH = "a8deaac4f8117a7760b09d84749fd88444697b107e6adab4bfb7ef1d6a0a70f1";
 
 function computeAdminAuthHash(email, password) {
   const cleanEmail = String(email || "").trim().toLowerCase();

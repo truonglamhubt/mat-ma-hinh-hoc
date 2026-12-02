@@ -1309,7 +1309,7 @@
           <div>
             <h2>🛡️ Bảng Quản Trị Hệ Thống</h2>
             <div style="font-size:0.88rem;color:#94a3b8;margin-top:2px;">
-              Tài khoản: <strong style="color:#7dd3fc;">truonglamhubt@gmail.com</strong>
+              Quản trị viên: <strong style="color:#7dd3fc;">truonglamhubt</strong>
               • <span id="adminSyncBadge" style="color:#fde047;font-weight:700;">🟡 Chế độ Độc lập (Chữ ký SHA-256)</span>
             </div>
           </div>
@@ -1429,7 +1429,7 @@
             </div>
             <div class="bank-row">
               <span class="bank-label">Dòng cấu hình trong index.html:</span>
-              <span class="bank-val" style="font-family:monospace;font-size:0.88rem;">const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqRgth6f01sLKDWX3dieBTiXrPfof7G122hswz7vqz7-tEw_6kZ1sP-Zqf1vi0B0cn/exec";</span>
+              <span class="bank-val" style="font-family:monospace;font-size:0.88rem;">const GOOGLE_SCRIPT_URL = "...";</span>
             </div>
             <div class="bank-row">
               <span class="bank-label">Email nhận thông báo quản trị:</span>
@@ -1449,8 +1449,8 @@
       <p style="margin-bottom:14px;">Khu vực riêng để tạo N mã nạp xu xáo trộn chống trùng và quản lý người chơi.</p>
       <form onsubmit="handleAdminLogin(event)" style="text-align:left;">
         <div class="form-group">
-          <label for="adminEmailInput">Email quản trị</label>
-          <input id="adminEmailInput" class="text-input" type="email" value="truonglamhubt@gmail.com" required autocomplete="username" />
+          <label for="adminEmailInput">Tên đăng nhập quản trị</label>
+          <input id="adminEmailInput" class="text-input" type="text" placeholder="Nhập tên đăng nhập..." required autocomplete="username" />
         </div>
         <div class="form-group">
           <label for="adminPassInput">Mật khẩu quản trị</label>
@@ -2538,10 +2538,11 @@
         openAdminView();
         return;
       }
+      document.getElementById("adminEmailInput").value = "";
       document.getElementById("adminPassInput").value = "";
       document.getElementById("adminLoginError").textContent = "";
       document.getElementById("adminLoginModal").classList.remove("hidden");
-      setTimeout(() => document.getElementById("adminPassInput").focus(), 60);
+      setTimeout(() => document.getElementById("adminEmailInput").focus(), 60);
     }
 
     function closeAdminLoginModal() {
@@ -2561,7 +2562,7 @@
 
       if (!verifyAdminCredentials(email, pass)) {
         playSound("error");
-        errEl.textContent = "Sai email hoặc mật khẩu quản trị viên!";
+        errEl.textContent = "Sai tên đăng nhập hoặc mật khẩu quản trị viên!";
         return;
       }
 
