@@ -42,9 +42,9 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      padding: 14px 24px;
-      background: rgba(10, 24, 48, 0.9);
+      gap: 10px;
+      padding: 12px 20px;
+      background: rgba(10, 24, 48, 0.92);
       border-bottom: 2px solid rgba(56, 189, 248, 0.25);
       position: sticky;
       top: 0;
@@ -55,9 +55,9 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-family: 'Baloo 2', cursive;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: #7dd3fc;
     }
@@ -65,29 +65,62 @@
     .hero-stats {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .pill {
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: #e0f2fe;
     }
 
+    .wallet-pill {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(245, 158, 11, 0.16));
+      border: 1.5px solid #facc15;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #fde047;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.2);
+      transition: transform 0.2s;
+    }
+
+    .wallet-pill.bump { transform: scale(1.12); }
+
+    .topup-btn {
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #1e1b4b;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    .topup-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
     .energy-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .energy-bar {
-      width: 120px;
-      height: 12px;
+      width: 100px;
+      height: 11px;
       background: #1e293b;
       border-radius: 999px;
       overflow: hidden;
@@ -109,6 +142,7 @@
       padding: 7px 12px;
       font-family: inherit;
       font-weight: 700;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: transform 0.15s, background 0.2s;
     }
@@ -117,13 +151,13 @@
 
     /* ===== MAIN CONTAINER ===== */
     .container {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 24px 18px 60px;
     }
 
     .system-alert {
-      max-width: 600px;
+      max-width: 640px;
       margin: 0 auto 18px;
       background: rgba(239, 68, 68, 0.18);
       border: 2px solid #f87171;
@@ -137,12 +171,12 @@
 
     /* ===== LOGIN SCREEN ===== */
     .login-card {
-      max-width: 600px;
-      margin: 26px auto;
+      max-width: 640px;
+      margin: 18px auto;
       background: linear-gradient(160deg, rgba(16, 35, 64, 0.96), rgba(9, 22, 43, 0.98));
       border: 2px solid rgba(56, 189, 248, 0.45);
       border-radius: 26px;
-      padding: 34px 28px;
+      padding: 30px 28px;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(56, 189, 248, 0.15);
       text-align: center;
     }
@@ -152,10 +186,10 @@
       background: linear-gradient(90deg, #0284c7, #16a34a);
       padding: 6px 18px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      margin-bottom: 14px;
-      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      letter-spacing: 0.4px;
     }
 
     .login-card h1 {
@@ -165,34 +199,82 @@
       margin-bottom: 12px;
     }
 
+    .gift-banner {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(34, 197, 94, 0.16));
+      border: 2px dashed #facc15;
+      border-radius: 18px;
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      text-align: left;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.16);
+    }
+
+    .gift-banner-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #fde047;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gift-banner p {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: #fef9c3;
+    }
+
+    .rules-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: #e0f2fe;
+    }
+
+    .rule-chip {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 520px) {
+      .rules-strip { grid-template-columns: 1fr; }
+    }
+
     .story-box {
       background: rgba(15, 23, 42, 0.72);
       border-left: 4px solid #38bdf8;
       border-radius: 14px;
-      padding: 15px 18px;
+      padding: 13px 16px;
       text-align: left;
-      font-size: 0.98rem;
-      line-height: 1.6;
+      font-size: 0.95rem;
+      line-height: 1.58;
       color: #cbd5e1;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .form-group {
       text-align: left;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .form-group label {
       display: block;
       font-weight: 700;
       color: #7dd3fc;
-      margin-bottom: 7px;
-      font-size: 0.96rem;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
     }
 
     .text-input, .select-input {
       width: 100%;
-      padding: 13px 16px;
+      padding: 12px 15px;
       border-radius: 14px;
       border: 2px solid #334155;
       background-color: #0b1629;
@@ -245,7 +327,7 @@
       background: linear-gradient(135deg, #0ea5e9, #22c55e);
       color: #04111f;
       font-family: 'Baloo 2', cursive;
-      font-size: 1.28rem;
+      font-size: 1.25rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 10px 25px rgba(34, 197, 94, 0.35);
@@ -253,34 +335,63 @@
     }
 
     .primary-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .primary-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
+
+    .free-note {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    .admin-entry-wrap {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      justify-content: center;
+    }
+
+    .admin-entry-btn {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: #94a3b8;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .admin-entry-btn:hover { color: #fde047; border-color: #fde047; }
 
     /* ===== MAP VIEW (12 MYSTERY DOORS) ===== */
-    .map-header {
-      text-align: center;
-      margin-bottom: 26px;
+    .map-header { text-align: center; margin-bottom: 24px; }
+    .map-header h2 { font-size: 2rem; color: #fde047; }
+    .map-header p { color: #cbd5e1; margin-top: 6px; font-size: 1rem; }
+
+    .gift-welcome-bar {
+      max-width: 780px;
+      margin: 14px auto 0;
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.16), rgba(34, 197, 94, 0.14));
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #fef08a;
     }
 
-    .map-header h2 {
-      font-size: 2rem;
-      color: #fde047;
-    }
-
-    .map-header p {
-      color: #cbd5e1;
-      margin-top: 6px;
-      font-size: 1rem;
-    }
-
-    .tier-section {
-      margin-bottom: 30px;
-    }
+    .tier-section { margin-bottom: 28px; }
 
     .tier-title {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-family: 'Baloo 2', cursive;
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       color: #7dd3fc;
       margin-bottom: 14px;
       padding: 4px 16px;
@@ -312,40 +423,18 @@
       box-shadow: 0 0 22px rgba(56, 189, 248, 0.28);
     }
 
-    .door-card.unlocked:hover {
-      transform: translateY(-5px);
-      border-color: #fde047;
-    }
+    .door-card.unlocked:hover { transform: translateY(-5px); border-color: #fde047; }
 
     .door-card.completed {
       border-color: #22c55e;
       background: linear-gradient(180deg, #103d34 0%, #0a2224 100%);
     }
 
-    .door-card.locked {
-      opacity: 0.55;
-      cursor: not-allowed;
-      filter: grayscale(0.5);
-    }
+    .door-card.locked { opacity: 0.55; cursor: not-allowed; filter: grayscale(0.5); }
 
-    .door-icon {
-      font-size: 2.5rem;
-      margin-bottom: 8px;
-    }
-
-    .door-num {
-      font-family: 'Baloo 2', cursive;
-      font-size: 1.15rem;
-      color: #fde047;
-    }
-
-    .door-name {
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: #e2e8f0;
-      margin: 5px 0 10px;
-      min-height: 40px;
-    }
+    .door-icon { font-size: 2.4rem; margin-bottom: 8px; }
+    .door-num { font-family: 'Baloo 2', cursive; font-size: 1.15rem; color: #fde047; }
+    .door-name { font-size: 0.94rem; font-weight: 700; color: #e2e8f0; margin: 5px 0 10px; min-height: 40px; }
 
     .door-badge {
       display: inline-block;
@@ -357,10 +446,7 @@
       color: #7dd3fc;
     }
 
-    .door-card.completed .door-badge {
-      background: rgba(34, 197, 94, 0.22);
-      color: #86efac;
-    }
+    .door-card.completed .door-badge { background: rgba(34, 197, 94, 0.22); color: #86efac; }
 
     /* ===== ROOM STAGE VIEW ===== */
     .room-nav {
@@ -369,20 +455,11 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .room-title-bar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .room-title-bar h2 {
-      font-size: 1.65rem;
-      color: #fde047;
-    }
+    .room-title-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .room-title-bar h2 { font-size: 1.6rem; color: #fde047; }
 
     .room-intro-banner {
       background: rgba(14, 165, 233, 0.14);
@@ -390,7 +467,7 @@
       border-radius: 16px;
       padding: 13px 18px;
       margin-bottom: 16px;
-      font-size: 1.02rem;
+      font-size: 1.01rem;
       font-weight: 600;
       color: #e0f2fe;
     }
@@ -405,39 +482,23 @@
       position: relative;
     }
 
-    .stage-wrapper svg {
-      display: block;
-      width: 100%;
-      height: auto;
-      user-select: none;
-    }
+    .stage-wrapper svg { display: block; width: 100%; height: auto; user-select: none; }
 
-    /* Interactive SVG Hotspots */
-    .hotspot {
-      cursor: pointer;
-      transition: filter 0.2s, opacity 0.2s;
-    }
-
-    .hotspot:hover {
-      filter: drop-shadow(0 0 12px #fde047) brightness(1.12);
-    }
-
-    .hotspot.pulse {
-      animation: hotspotPulse 2s infinite ease-in-out;
-    }
+    .hotspot { cursor: pointer; transition: filter 0.2s, opacity 0.2s; }
+    .hotspot:hover { filter: drop-shadow(0 0 12px #fde047) brightness(1.12); }
+    .hotspot.pulse { animation: hotspotPulse 2s infinite ease-in-out; }
 
     @keyframes hotspotPulse {
       0%, 100% { filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.45)); }
       50% { filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.95)); }
     }
 
-    /* Toast feedback inside room */
     .clue-toast {
       position: absolute;
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.94);
+      background: rgba(15, 23, 42, 0.95);
       border: 2px solid #facc15;
       color: #fef08a;
       padding: 10px 18px;
@@ -456,7 +517,7 @@
       to { opacity: 1; transform: translate(-50%, 0); }
     }
 
-    /* ===== ROOM 12 SPECIAL STORY & FINAL CLUE ===== */
+    /* ===== ROOM 12 SPECIAL ===== */
     .r12-letter-card {
       background: linear-gradient(155deg, #1b2845, #10192e);
       border: 2px solid rgba(253, 224, 71, 0.55);
@@ -469,9 +530,7 @@
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
     }
 
-    .r12-letter-card p + p {
-      margin-top: 12px;
-    }
+    .r12-letter-card p + p { margin-top: 12px; }
 
     .r12-final-clue {
       background: linear-gradient(180deg, #1d2842 0%, #0e1629 100%);
@@ -521,7 +580,7 @@
     }
 
     .panel h3 {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       color: #7dd3fc;
       margin-bottom: 12px;
       display: flex;
@@ -529,12 +588,7 @@
       align-items: center;
     }
 
-    .clue-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .clue-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
 
     .clue-item {
       background: rgba(15, 23, 42, 0.72);
@@ -545,17 +599,9 @@
       line-height: 1.5;
     }
 
-    .clue-empty {
-      color: var(--text-muted);
-      font-style: italic;
-      font-size: 0.94rem;
-    }
+    .clue-empty { color: var(--text-muted); font-style: italic; font-size: 0.94rem; }
 
-    .lock-form {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .lock-form { display: flex; gap: 10px; margin-bottom: 10px; }
 
     .lock-input {
       flex: 1;
@@ -589,19 +635,26 @@
 
     .lock-btn:hover { transform: scale(1.03); }
 
-    .lock-error {
-      color: #fda4af;
-      font-weight: 700;
-      font-size: 0.93rem;
-      min-height: 22px;
-      margin-bottom: 8px;
+    .lock-error { color: #fda4af; font-weight: 700; font-size: 0.92rem; min-height: 22px; margin-bottom: 8px; }
+
+    .think-reminder {
+      font-size: 0.85rem;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      line-height: 1.45;
     }
 
+    .hint-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
     .hint-btn {
-      background: rgba(250, 204, 21, 0.14);
+      background: rgba(250, 204, 21, 0.15);
       color: #fde047;
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      padding: 8px 14px;
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      padding: 9px 14px;
       border-radius: 10px;
       font-family: inherit;
       font-weight: 700;
@@ -609,7 +662,8 @@
       font-size: 0.9rem;
     }
 
-    .hint-btn:hover { background: rgba(250, 204, 21, 0.25); }
+    .hint-btn:hover { background: rgba(250, 204, 21, 0.26); }
+    .hint-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .hint-box {
       margin-top: 10px;
@@ -619,20 +673,177 @@
       padding: 10px 13px;
       font-size: 0.92rem;
       color: #fef08a;
-      line-height: 1.5;
+      line-height: 1.55;
     }
+
+    /* ===== ADMIN DASHBOARD VIEW ===== */
+    .admin-shell {
+      background: linear-gradient(160deg, rgba(16, 35, 64, 0.97), rgba(9, 20, 38, 0.99));
+      border: 2px solid #38bdf8;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+      margin-bottom: 18px;
+    }
+
+    .admin-header h2 { font-size: 1.65rem; color: #fde047; }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .admin-tab {
+      background: #0c1c36;
+      color: #cbd5e1;
+      border: 1.5px solid #2b4c7e;
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tab.active {
+      background: linear-gradient(135deg, #0284c7, #16a34a);
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: rgba(8, 18, 33, 0.85);
+      border: 1.5px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px;
+      padding: 13px 14px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #fde047;
+      line-height: 1.1;
+    }
+
+    .stat-lbl { font-size: 0.82rem; color: #94a3b8; font-weight: 700; margin-top: 4px; }
+
+    .gen-box {
+      background: rgba(14, 165, 233, 0.1);
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .gen-grid {
+      display: grid;
+      grid-template-columns: 110px 165px 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 780px) {
+      .gen-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .toolbar-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: rgba(6, 14, 28, 0.75);
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    table.admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+    }
+
+    table.admin-table th {
+      position: sticky;
+      top: 0;
+      background: #0f294d;
+      color: #7dd3fc;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      border-bottom: 2px solid #2563eb;
+    }
+
+    table.admin-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      vertical-align: middle;
+    }
+
+    table.admin-table tr:hover td { background: rgba(56, 189, 248, 0.07); }
+
+    .code-mono {
+      font-family: 'Courier New', monospace;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #fde047;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+    }
+
+    .status-chip {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .st-unused { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid #22c55e; }
+    .st-given { background: rgba(250, 204, 21, 0.18); color: #fde047; border: 1px solid #eab308; }
+    .st-used { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid #64748b; }
 
     /* ===== MODALS ===== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 9, 20, 0.82);
+      background: rgba(3, 9, 20, 0.85);
       backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
       z-index: 100;
+      overflow-y: auto;
     }
 
     .modal-card {
@@ -641,20 +852,125 @@
       background: linear-gradient(160deg, #132c52, #0b1b35);
       border: 3px solid #22c55e;
       border-radius: 26px;
-      padding: 30px 26px;
+      padding: 28px 24px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-      animation: popIn 0.28s ease;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      animation: popIn 0.25s ease;
     }
 
+    .modal-card.gold-border { border-color: #facc15; }
+    .modal-card.rose-border { border-color: #fb7185; }
+    .modal-card.blue-border { border-color: #38bdf8; }
+
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.88); }
+      from { opacity: 0; transform: scale(0.9); }
       to { opacity: 1; transform: scale(1); }
     }
 
-    .modal-emoji { font-size: 3.4rem; margin-bottom: 8px; }
-    .modal-card h2 { font-size: 1.85rem; color: #fde047; margin-bottom: 12px; }
-    .modal-card p { font-size: 1.05rem; line-height: 1.65; color: #e2e8f0; margin-bottom: 22px; }
+    .modal-emoji { font-size: 3.1rem; margin-bottom: 6px; }
+    .modal-card h2 { font-size: 1.7rem; color: #fde047; margin-bottom: 10px; }
+    .modal-card p { font-size: 0.98rem; line-height: 1.6; color: #e2e8f0; margin-bottom: 18px; }
+
+    .modal-btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-secondary {
+      padding: 11px 18px;
+      border-radius: 14px;
+      border: 1.5px solid #64748b;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: #334155; }
+
+    .btn-gold {
+      padding: 11px 20px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #1e1b4b;
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.06rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-danger-mini {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger-mini:hover { background: #dc2626; color: #fff; }
+
+    /* ===== TOP-UP BANK INFO BOX ===== */
+    .bank-box {
+      background: rgba(8, 18, 33, 0.85);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+    }
+
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      flex-wrap: wrap;
+    }
+
+    .bank-row:last-child { border-bottom: none; }
+    .bank-label { color: #94a3b8; font-weight: 600; }
+    .bank-val { color: #fde047; font-weight: 800; font-size: 1rem; }
+
+    .copy-mini-btn {
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid #38bdf8;
+      color: #e0f2fe;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .copy-mini-btn:hover { background: #0284c7; }
+
+    .redeem-section {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1.5px dashed rgba(34, 197, 94, 0.55);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .redeem-section label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #86efac;
+      margin-bottom: 7px;
+    }
+
+    .redeem-row { display: flex; gap: 8px; }
 
     /* ===== CERTIFICATE (GRAND VICTORY) ===== */
     .cert-card {
@@ -670,19 +986,8 @@
       z-index: 5;
     }
 
-    .cert-card h1 {
-      font-size: 2.3rem;
-      color: #fde047;
-      margin: 10px 0;
-    }
-
-    .cert-name {
-      font-family: 'Baloo 2', cursive;
-      font-size: 2.2rem;
-      color: #38bdf8;
-      margin: 12px 0;
-      text-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
-    }
+    .cert-card h1 { font-size: 2.25rem; color: #fde047; margin: 10px 0; }
+    .cert-name { font-family: 'Baloo 2', cursive; font-size: 2.2rem; color: #38bdf8; margin: 12px 0; text-shadow: 0 0 20px rgba(56, 189, 248, 0.45); }
 
     .cert-meta {
       display: inline-block;
@@ -692,7 +997,19 @@
       padding: 8px 18px;
       border-radius: 999px;
       font-weight: 700;
-      margin: 10px 0 22px;
+      margin: 8px 0;
+    }
+
+    .cert-wallet-badge {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.18);
+      border: 1.5px solid #facc15;
+      color: #fde047;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin: 6px 0 20px;
     }
 
     #fireworksCanvas {
@@ -711,12 +1028,15 @@
     <div class="brand">🛡️ Mật Mã Không Gian Hình Học</div>
     <div class="hero-stats">
       <span class="pill" id="heroNamePill">Người hùng</span>
+      <span class="wallet-pill" id="walletPill">💰 Quỹ: 100.000 VNĐ</span>
+      <button type="button" class="topup-btn" onclick="openTopupModal('manual')">💎 Nạp Xu</button>
       <div class="energy-wrap">
-        <span style="font-size:0.86rem;font-weight:700;color:#86efac;">🌍 Năng lượng</span>
+        <span style="font-size:0.84rem;font-weight:700;color:#86efac;">🌍</span>
         <div class="energy-bar"><div class="energy-fill" id="energyFill"></div></div>
-        <span id="energyText" style="font-size:0.86rem;font-weight:800;color:#fde047;">0%</span>
+        <span id="energyText" style="font-size:0.84rem;font-weight:800;color:#fde047;">0%</span>
       </div>
       <button type="button" class="icon-btn" id="soundToggleBtn" onclick="toggleSound()">🔊 Âm thanh</button>
+      <button type="button" class="icon-btn" onclick="openAdminLoginModal()" title="Quản trị viên">⚙️</button>
       <button type="button" class="icon-btn" onclick="resetGame()">🔄 Chơi mới</button>
     </div>
   </header>
@@ -724,13 +1044,29 @@
   <main class="container">
     <div id="systemAlert" class="system-alert hidden"></div>
 
-    <!-- 1. MÀN HÌNH ĐĂNG NHẬP -->
+    <!-- 1. MÀN HÌNH ĐĂNG NHẬP & NHẬN QUÀ 100.000 VNĐ -->
     <section id="loginView">
       <div class="login-card">
         <div class="hero-badge">🚀 CHIẾN DỊCH GIẢI CỨU TRÁI ĐẤT • TOÁN HÌNH HỌC LỚP 5</div>
         <h1>12 Căn Phòng Mật Mã Bí Ẩn</h1>
+
+        <div class="gift-banner">
+          <div class="gift-banner-title">🎁 QUÀ TẶNG KHO BÁU KHỞI HÀNH: +100.000 VNĐ TIỀN ẢO!</div>
+          <p>
+            Chào mừng Người Hùng nhí! Chỉ cần ghi danh và bước vào pháo đài, Học Viện Vũ Trụ sẽ trao tặng ngay
+            <strong>Quỹ Trí Tuệ 100.000 VNĐ</strong> để bạn làm hành trang chinh phục 12 căn phòng bí mật.
+            Hãy vận dụng trí óc thật sắc bén, hạn chế dùng gợi ý để <strong>bảo toàn trọn vẹn kho báu</strong> cho chặng cuối bất ngờ nhé!
+          </p>
+          <div class="rules-strip">
+            <div class="rule-chip">💡 Phòng 01–09: 10.000đ / gợi ý</div>
+            <div class="rule-chip">🔎 Phòng 10: 20.000đ / gợi ý</div>
+            <div class="rule-chip">🎧 Phòng 11: 50.000đ / gợi ý</div>
+            <div class="rule-chip">💛 Phòng 12 (Trái Tim): 100.000đ</div>
+          </div>
+        </div>
+
         <div class="story-box">
-          Thực thể bóng tối <strong>Hắc Ám Vô Cực</strong> vừa khóa chặt nguồn năng lượng sự sống của Trái Đất bên trong <strong>Pháo Đài 12 Căn Phòng Hình Học</strong>. Mọi hệ thống phòng thủ đã tê liệt. Chỉ có trí tuệ, đôi mắt quan sát và trái tim dũng cảm của <strong>BẠN</strong> mới giải mã được tất cả các ô cửa để cứu nhân loại!
+          Thực thể bóng tối <strong>Hắc Ám Vô Cực</strong> vừa khóa chặt nguồn năng lượng sự sống của Trái Đất bên trong <strong>Pháo Đài 12 Căn Phòng Hình Học</strong>. Chỉ có trí tuệ, đôi mắt quan sát và trái tim dũng cảm của <strong>BẠN</strong> mới giải mã được tất cả các ô cửa để cứu nhân loại!
         </div>
 
         <form id="loginForm" onsubmit="handleLogin(event)">
@@ -861,8 +1197,16 @@
           </div>
 
           <div id="loginError" class="form-error"></div>
-          <button type="submit" class="primary-btn">⚡ Bắt Đầu Sứ Mệnh Giải Cứu</button>
+          <button type="submit" id="loginSubmitBtn" class="primary-btn">🎁 Nhận 100.000 VNĐ &amp; Bắt Đầu Chinh Phục!</button>
         </form>
+
+        <div class="free-note">
+          ✨ Mỗi Người Hùng được tặng tối đa <strong>3 lượt chơi miễn phí</strong> (mỗi lượt nhận đủ 100.000 VNĐ Quỹ Trí Tuệ). Từ lượt thứ 4 trở đi cần liên hệ nạp xu để mở khóa tiếp tục chinh phục.
+        </div>
+
+        <div class="admin-entry-wrap">
+          <button type="button" class="admin-entry-btn" onclick="openAdminLoginModal()">⚙️ Đăng nhập Quản trị viên (Tạo &amp; Quản lý Mã Nạp Xu)</button>
+        </div>
       </div>
     </section>
 
@@ -871,6 +1215,9 @@
       <div class="map-header">
         <h2>🗺️ Pháo Đài 12 Ô Cửa Bí Ẩn</h2>
         <p id="mapGreeting">Hãy chinh phục từng cánh cửa theo thứ tự để khôi phục 100% năng lượng cho Trái Đất!</p>
+        <div class="gift-welcome-bar" id="mapWalletBar">
+          💰 Quỹ Trí Tuệ hiện có: 100.000 VNĐ — Hãy tập trung suy nghĩ, tính toán kỹ để giữ trọn phần thưởng nhé!
+        </div>
       </div>
       <div id="tiersContainer"></div>
     </section>
@@ -888,7 +1235,6 @@
 
       <div class="room-intro-banner" id="roomIntro"></div>
 
-      <!-- Sân khấu hoạt hình SVG tương tác -->
       <div class="stage-wrapper" id="stageWrapper">
         <div id="svgStage"></div>
         <div id="clueToast" class="clue-toast hidden"></div>
@@ -924,7 +1270,12 @@
           </form>
           <div class="lock-error" id="lockError"></div>
           <div id="hintSection">
-            <button type="button" class="hint-btn" id="hintBtn" onclick="revealNextHint()">💡 Cần nhắc nhẹ?</button>
+            <div class="think-reminder" id="thinkReminder">
+              🧠 <strong>Nhắc nhẹ Người Hùng:</strong> Hãy tập trung tư duy, tự suy nghĩ và tính toán thật kỹ — hạn chế dùng gợi ý để giữ nguyên <strong>Quỹ 100.000 VNĐ</strong> cho những cửa ải đặc biệt phía sau nhé!
+            </div>
+            <div class="hint-actions">
+              <button type="button" class="hint-btn" id="hintBtn" onclick="requestHint()">💡 Mở Gợi Ý (-10.000 VNĐ)</button>
+            </div>
             <div id="hintBox" class="hint-box hidden"></div>
           </div>
         </div>
@@ -939,7 +1290,8 @@
         <h1>TRÁI ĐẤT ĐÃ ĐƯỢC GIẢI CỨU!</h1>
         <p style="color:#cbd5e1;font-size:1.05rem;">Vinh danh Người Hùng đã vượt qua trọn vẹn 12 Căn Phòng Mật Mã Hình Học &amp; Suy Luận:</p>
         <div class="cert-name" id="certPlayerName"></div>
-        <div class="cert-meta" id="certTimeMeta"></div>
+        <div><span class="cert-meta" id="certTimeMeta"></span></div>
+        <div><span class="cert-wallet-badge" id="certWalletMeta"></span></div>
         <p style="color:#fef3c7;line-height:1.75;font-size:1.05rem;max-width:540px;margin:0 auto 26px;">
           Không chỉ làm chủ Hình học, đôi mắt quan sát tinh anh và trí tuệ suy luận sắc bén, bạn còn chạm được tới mật mã thiêng liêng nhất vũ trụ: <strong>yêu thương gia đình và trân trọng chính cuộc đời mình!</strong>
         </p>
@@ -949,9 +1301,249 @@
         </div>
       </div>
     </section>
+
+    <!-- 5. BẢNG QUẢN TRỊ VIÊN (TẠO N MÃ XÁO TRỘN, QUẢN LÝ MÃ & NGƯỜI CHƠI) -->
+    <section id="adminView" class="hidden">
+      <div class="admin-shell">
+        <div class="admin-header">
+          <div>
+            <h2>🛡️ Bảng Quản Trị Hệ Thống</h2>
+            <div style="font-size:0.88rem;color:#94a3b8;margin-top:2px;">
+              Tài khoản: <strong style="color:#7dd3fc;">truonglamhubt@gmail.com</strong>
+              • <span id="adminSyncBadge" style="color:#fde047;font-weight:700;">🟡 Chế độ Độc lập (Chữ ký SHA-256)</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="icon-btn" onclick="refreshAdminData()">🔄 Tải lại dữ liệu</button>
+            <button type="button" class="icon-btn" onclick="exitAdminView()">⬅ Quay lại Game</button>
+            <button type="button" class="btn-danger-mini" style="padding:7px 12px;font-size:0.86rem;" onclick="logoutAdmin()">🚪 Đăng xuất Admin</button>
+          </div>
+        </div>
+
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" id="tabBtnCodes" onclick="switchAdminTab('codes')">🎟️ Kho Mã Nạp Xu (Tạo N mã)</button>
+          <button type="button" class="admin-tab" id="tabBtnPlayers" onclick="switchAdminTab('players')">👥 Danh Sách Người Chơi</button>
+          <button type="button" class="admin-tab" id="tabBtnSync" onclick="switchAdminTab('sync')">☁️ Đồng Bộ Google Sheets</button>
+        </div>
+
+        <!-- TAB 1: KHO MÃ NẠP XU -->
+        <div id="adminTabCodes">
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-val" id="statTotalCodes">0</div><div class="stat-lbl">Tổng số mã đã tạo</div></div>
+            <div class="stat-card"><div class="stat-val" style="color:#86efac;" id="statUnusedCodes">0</div><div class="stat-lbl">Chưa sử dụng</div></div>
+            <div class="stat-card"><div class="stat-val" style="color:#fde047;" id="statGivenCodes">0</div><div class="stat-lbl">Đã giao cho khách</div></div>
+            <div class="stat-card"><div class="stat-val" style="color:#94a3b8;" id="statUsedCodes">0</div><div class="stat-lbl">Đã kích hoạt xong</div></div>
+          </div>
+
+          <div class="gen-box">
+            <div style="font-weight:800;color:#7dd3fc;margin-bottom:10px;font-size:1rem;">
+              🎲 Tạo N Mã Nạp Xu Mới (Thuật toán Xáo trộn Fisher-Yates + CSPRNG + Chống trùng 100%)
+            </div>
+            <form class="gen-grid" onsubmit="handleGenerateCodes(event)">
+              <div>
+                <label style="display:block;font-size:0.82rem;color:#cbd5e1;font-weight:700;margin-bottom:5px;">Số lượng (N)</label>
+                <input id="genCountInput" class="text-input" style="padding:10px 12px;" type="number" min="1" max="500" value="20" required />
+              </div>
+              <div>
+                <label style="display:block;font-size:0.82rem;color:#cbd5e1;font-weight:700;margin-bottom:5px;">Mệnh giá xu</label>
+                <select id="genAmountInput" class="select-input" style="padding:10px 12px;">
+                  <option value="50000">50.000 VNĐ</option>
+                  <option value="100000" selected>100.000 VNĐ</option>
+                  <option value="200000">200.000 VNĐ</option>
+                  <option value="500000">500.000 VNĐ</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:block;font-size:0.82rem;color:#cbd5e1;font-weight:700;margin-bottom:5px;">Ghi chú đợt tạo (tùy chọn)</label>
+                <input id="genBatchNoteInput" class="text-input" style="padding:10px 12px;" type="text" placeholder="Ví dụ: Đợt tháng 12 - Lớp 5A" maxlength="60" />
+              </div>
+              <button type="submit" id="genSubmitBtn" class="btn-gold" style="height:46px;white-space:nowrap;">✨ Tạo &amp; Xáo Trộn</button>
+            </form>
+            <div id="adminActionFeedback" style="margin-top:8px;font-size:0.88rem;font-weight:700;min-height:18px;color:#86efac;"></div>
+          </div>
+
+          <div class="toolbar-row">
+            <input id="codeSearchInput" class="text-input" style="max-width:260px;padding:9px 12px;font-size:0.9rem;" type="text" placeholder="🔍 Tìm mã hoặc tên khách..." oninput="renderAdminCodesTable()" />
+            <select id="codeFilterSelect" class="select-input" style="max-width:190px;padding:9px 12px;font-size:0.9rem;" onchange="renderAdminCodesTable()">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="Chưa dùng">🟢 Chưa dùng</option>
+              <option value="Đã giao">🟡 Đã giao khách</option>
+              <option value="Đã dùng">⚪ Đã kích hoạt</option>
+            </select>
+            <button type="button" class="btn-gold" style="padding:8px 14px;font-size:0.9rem;" onclick="quickCopyNextUnusedCode()">📋 Lấy nhanh 1 mã chưa dùng</button>
+            <button type="button" class="icon-btn" onclick="exportCodesCSV()">📥 Xuất Excel (CSV)</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>STT</th>
+                  <th>Mã Nạp Xu</th>
+                  <th>Mệnh giá</th>
+                  <th>Trạng thái</th>
+                  <th>Ghi chú / Người mua</th>
+                  <th>Thời gian tạo</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="adminCodesTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: DANH SÁCH NGƯỜI CHƠI -->
+        <div id="adminTabPlayers" class="hidden">
+          <div class="toolbar-row">
+            <input id="playerSearchInput" class="text-input" style="max-width:280px;padding:9px 12px;font-size:0.9rem;" type="text" placeholder="🔍 Tìm họ tên hoặc ngày sinh..." oninput="renderAdminPlayersTable()" />
+            <button type="button" class="icon-btn" onclick="exportPlayersCSV()">📥 Xuất Excel Danh Sách Người Chơi (CSV)</button>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>STT</th>
+                  <th>Họ và tên</th>
+                  <th>Ngày sinh</th>
+                  <th>Lượt thứ</th>
+                  <th>Trạng thái</th>
+                  <th>Thời gian</th>
+                </tr>
+              </thead>
+              <tbody id="adminPlayersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: ĐỒNG BỘ GOOGLE SHEETS -->
+        <div id="adminTabSync" class="hidden">
+          <div class="story-box" style="margin-bottom:14px;">
+            <strong style="color:#fde047;">Trạng thái kết nối hiện tại:</strong> <span id="syncDetailText"></span><br/><br/>
+            • <strong>Khi CHƯA gắn Google Apps Script:</strong> Mã bạn tạo bằng nút <em>Tạo &amp; Xáo Trộn</em> được ký bằng thuật toán SHA-256 nên học sinh nhập ở <strong>bất kỳ điện thoại nào</strong> đều kích hoạt hợp lệ ngay lập tức, đồng thời danh sách mã được lưu trên trình duyệt quản trị của bạn để tránh trùng và dễ copy gửi Zalo.<br/><br/>
+            • <strong>Khi ĐÃ gắn Google Apps Script (Khuyên dùng):</strong> Toàn bộ N mã nạp xu (sheet <code>MaNapXu</code>) và danh sách người chơi theo STT (sheet <code>NguoiChoi</code>) được đồng bộ tập trung trên 1 file Google Sheets. Mỗi mã chỉ dùng được đúng <strong>1 lần duy nhất trên toàn cầu</strong> và hệ thống đếm chuẩn quá 3 lượt xuyên mọi thiết bị!
+          </div>
+          <div class="bank-box" style="margin-bottom:0;">
+            <div class="bank-row">
+              <span class="bank-label">File mã nguồn phía Google Sheets:</span>
+              <span class="bank-val">Code_Google_Apps_Script.gs</span>
+            </div>
+            <div class="bank-row">
+              <span class="bank-label">Dòng cấu hình trong index.html:</span>
+              <span class="bank-val" style="font-family:monospace;font-size:0.88rem;">const GOOGLE_SCRIPT_URL = "...";</span>
+            </div>
+            <div class="bank-row">
+              <span class="bank-label">Email nhận thông báo quản trị:</span>
+              <span class="bank-val">truonglamhubt@gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- MODAL CHÚC MỪNG SAU MỖI PHÒNG -->
+  <!-- MODAL ĐĂNG NHẬP QUẢN TRỊ VIÊN -->
+  <div id="adminLoginModal" class="modal-backdrop hidden">
+    <div class="modal-card blue-border">
+      <div class="modal-emoji">🛡️🔐</div>
+      <h2>Đăng Nhập Quản Trị Viên</h2>
+      <p style="margin-bottom:14px;">Khu vực riêng để tạo N mã nạp xu xáo trộn chống trùng và quản lý người chơi.</p>
+      <form onsubmit="handleAdminLogin(event)" style="text-align:left;">
+        <div class="form-group">
+          <label for="adminEmailInput">Email quản trị</label>
+          <input id="adminEmailInput" class="text-input" type="email" value="truonglamhubt@gmail.com" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="adminPassInput">Mật khẩu quản trị</label>
+          <input id="adminPassInput" class="text-input" type="password" placeholder="Nhập mật khẩu..." required autocomplete="current-password" />
+        </div>
+        <div id="adminLoginError" class="form-error"></div>
+        <div class="modal-btn-row">
+          <button type="button" class="btn-secondary" onclick="closeAdminLoginModal()">Hủy</button>
+          <button type="submit" class="btn-gold">🔓 Đăng nhập Quản trị</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 1: CHÚC MỪNG NHẬN QUÀ 100.000 VNĐ LÚC BẮT ĐẦU -->
+  <div id="giftModal" class="modal-backdrop hidden">
+    <div class="modal-card gold-border">
+      <div class="modal-emoji">🎁💰✨</div>
+      <h2>Chúc Mừng Nhận Quà Khởi Hành!</h2>
+      <p id="giftModalMsg"></p>
+      <button type="button" class="primary-btn" onclick="closeGiftModal()">🚀 Tiến Vào Pháo Đài 12 Ô Cửa!</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: XÁC NHẬN DÙNG GỢI Ý TRỪ TIỀN -->
+  <div id="hintConfirmModal" class="modal-backdrop hidden">
+    <div class="modal-card gold-border">
+      <div class="modal-emoji" id="hintConfirmEmoji">💡💰</div>
+      <h2 id="hintConfirmTitle">Xác Nhận Mở Gợi Ý</h2>
+      <p id="hintConfirmMsg"></p>
+      <div class="modal-btn-row">
+        <button type="button" class="btn-secondary" onclick="closeHintConfirmModal()">🧠 Để mình tự suy nghĩ tiếp</button>
+        <button type="button" class="btn-gold" id="hintConfirmOkBtn" onclick="confirmSpendForHint()">✔ Đồng ý mở gợi ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: NẠP XU / MỞ KHÓA LƯỢT CHƠI (ZALO + VPBANK) -->
+  <div id="topupModal" class="modal-backdrop hidden">
+    <div class="modal-card rose-border">
+      <div class="modal-emoji">💎🪙</div>
+      <h2 id="topupModalTitle">Nạp Xu Tiếp Sức Người Hùng</h2>
+      <p id="topupModalSubtitle" style="margin-bottom:14px;"></p>
+
+      <div class="bank-box">
+        <div class="bank-row">
+          <span class="bank-label">📱 Zalo hỗ trợ nạp xu:</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="bank-val">0941368888</span>
+            <a class="copy-mini-btn" href="https://zalo.me/0941368888" target="_blank" rel="noopener">Nhắn Zalo</a>
+            <button type="button" class="copy-mini-btn" onclick="copyText('0941368888', this)">Copy</button>
+          </div>
+        </div>
+        <div class="bank-row">
+          <span class="bank-label">🏦 Ngân hàng:</span>
+          <span class="bank-val">VPBank</span>
+        </div>
+        <div class="bank-row">
+          <span class="bank-label">💳 Số tài khoản:</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="bank-val">1366333666888</span>
+            <button type="button" class="copy-mini-btn" onclick="copyText('1366333666888', this)">Copy STK</button>
+          </div>
+        </div>
+        <div class="bank-row">
+          <span class="bank-label">👤 Chủ tài khoản:</span>
+          <span class="bank-val">Nguyễn Trường Lâm</span>
+        </div>
+        <div class="bank-row">
+          <span class="bank-label">📝 Nội dung nhắn / CK:</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="bank-val" id="transferNoteText" style="font-size:0.9rem;color:#7dd3fc;">NAP XU</span>
+            <button type="button" class="copy-mini-btn" onclick="copyTransferNote(this)">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="redeem-section">
+        <label for="topupCodeInput">🔑 Đã liên hệ Zalo và nhận Mã Nạp Xu từ thầy Lâm? Nhập mã tại đây:</label>
+        <div class="redeem-row">
+          <input id="topupCodeInput" class="text-input" style="padding:10px 12px;font-size:0.95rem;text-transform:uppercase;" type="text" placeholder="Ví dụ: LAM100-7K9PM3-E2" autocomplete="off" />
+          <button type="button" id="redeemBtn" class="btn-gold" style="padding:0 16px;white-space:nowrap;" onclick="redeemTopupCode()">Kích hoạt</button>
+        </div>
+        <div id="topupCodeFeedback" style="margin-top:6px;font-size:0.86rem;font-weight:700;min-height:18px;"></div>
+      </div>
+
+      <div class="modal-btn-row">
+        <button type="button" class="btn-secondary" onclick="closeTopupModal()">Đóng lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: CHÚC MỪNG SAU MỖI PHÒNG -->
   <div id="successModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-emoji">🎉🔓</div>
@@ -964,27 +1556,50 @@
   <script src="gameData.js"></script>
   <script>
     // =========================================================================
-    // TRẠNG THÁI GAME & LƯU TRỮ
+    // CẤU HÌNH QUẢN LÝ NGƯỜI CHƠI, EMAIL & ĐỒNG BỘ GOOGLE SHEETS
     // =========================================================================
-    const STORAGE_KEY = "mat_ma_hinh_hoc_v1";
+    const ADMIN_EMAIL = "truonglamhubt@gmail.com";
+    const STARTING_GIFT_VND = 100000;
+    const MAX_FREE_PLAYS = 3;
+
+    // Dán link Web App Google Apps Script vào đây (tạo từ file Code_Google_Apps_Script.gs)
+    // để đồng bộ kho N mã nạp xu & danh sách người chơi xuyên mọi điện thoại/máy tính.
+    const GOOGLE_SCRIPT_URL = "";
+
+    const STORAGE_KEY = "mat_ma_hinh_hoc_session_v3";
+    const REGISTRY_KEY = "mat_ma_hinh_hoc_registry_v3";
+    const ADMIN_SESSION_KEY = "mat_ma_hinh_hoc_admin_auth_v3";
+
     let state = {
-      player: null,        // { name, dobCode: "15082015", startTime }
+      player: null,
+      balance: STARTING_GIFT_VND,
+      totalHintsUsed: 0,
       unlockedUpTo: 1,
-      completed: [],       // [1, 2, ...]
-      foundByRoom: {},     // { "1": ["light", "paper"], ... }
+      completed: [],
+      foundByRoom: {},
+      unlockedHintsByRoom: {},
       soundOn: true
     };
 
     let currentRoomId = null;
-    let currentHintStep = 0;
+    let pendingHintAction = null;
+    let pendingBlockedLogin = null;
     let toastTimer = null;
     let audioCtx = null;
     let fwAnimId = null;
     let fwResizeHandler = null;
 
+    // Bộ nhớ tạm dữ liệu Admin (ưu tiên từ Google Sheets nếu đã nối, ngược lại dùng Local Registry)
+    let adminCodesCache = [];
+    let adminPlayersCache = [];
+
     // =========================================================================
-    // KIỂM TRA FILE DỮ LIỆU & NGÀY HỢP LỆ
+    // TIỆN ÍCH CƠ BẢN
     // =========================================================================
+    function formatVND(amount) {
+      return Number(amount || 0).toLocaleString("vi-VN") + " VNĐ";
+    }
+
     function hasGameData() {
       return typeof GAME_ROOMS !== "undefined" && Array.isArray(GAME_ROOMS) && GAME_ROOMS.length > 0;
     }
@@ -996,9 +1611,47 @@
       el.classList.remove("hidden");
     }
 
+    function normalizePlayerKey(name, dobCode) {
+      const cleanName = String(name || "")
+        .normalize("NFC")
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+      return `${cleanName}|${dobCode}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getRegistry() {
+      try {
+        const raw = localStorage.getItem(REGISTRY_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            nextStt: Number.isInteger(parsed.nextStt) ? parsed.nextStt : 1,
+            counts: parsed.counts && typeof parsed.counts === "object" ? parsed.counts : {},
+            logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+            usedCodes: Array.isArray(parsed.usedCodes) ? parsed.usedCodes : [],
+            adminCodes: Array.isArray(parsed.adminCodes) ? parsed.adminCodes : []
+          };
+        }
+      } catch (e) {}
+      return { nextStt: 1, counts: {}, logs: [], usedCodes: [], adminCodes: [] };
+    }
+
+    function saveRegistry(reg) {
+      try { localStorage.setItem(REGISTRY_KEY, JSON.stringify(reg)); } catch (e) {}
+    }
+
     function getMaxDaysInMonth(monthNum, yearNum) {
       if (!monthNum) return 31;
-      const y = yearNum || 2020; // mặc định năm nhuận nếu chưa chọn năm để vẫn chọn được 29/02
+      const y = yearNum || 2020;
       return new Date(y, monthNum, 0).getDate();
     }
 
@@ -1018,13 +1671,45 @@
         opt.hidden = val > maxDay;
       });
 
-      if (currentDay && currentDay > maxDay) {
-        dSel.value = "";
-      }
+      if (currentDay && currentDay > maxDay) dSel.value = "";
     }
 
     // =========================================================================
-    // HỆ THỐNG ÂM THANH TỔNG HỢP (WEB AUDIO API - AN TOÀN MỌI TRÌNH DUYỆT)
+    // KẾT NỐI GOOGLE APPS SCRIPT & EMAIL FORMSUBMIT
+    // =========================================================================
+    async function callGoogleScript(payload) {
+      if (!GOOGLE_SCRIPT_URL) return null;
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function sendEmailReport(subject, fields) {
+      try {
+        const body = Object.assign({
+          _subject: subject,
+          _template: "table",
+          _captcha: "false"
+        }, fields);
+
+        fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(body)
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // ÂM THANH WEB AUDIO API
     // =========================================================================
     function getAudioCtx() {
       try {
@@ -1032,13 +1717,9 @@
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
           if (AudioContextClass) audioCtx = new AudioContextClass();
         }
-        if (audioCtx && audioCtx.state === "suspended") {
-          audioCtx.resume();
-        }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
         return audioCtx;
-      } catch (e) {
-        return null;
-      }
+      } catch (e) { return null; }
     }
 
     function playSound(type) {
@@ -1056,12 +1737,20 @@
           osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
           gain.gain.setValueAtTime(0.18, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.12);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.12);
+        } else if (type === "coin") {
+          [880, 1174.66].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+            gain.gain.setValueAtTime(0.15, now + idx * 0.07);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.2);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + idx * 0.07); osc.stop(now + idx * 0.07 + 0.22);
+          });
         } else if (type === "static") {
-          // Tiếng xè ngắn rồi im bặt cho chiếc tai nghe hỏng ở Phòng 11
           const bufferSize = Math.max(1, Math.floor(ctx.sampleRate * 0.35));
           const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
           const data = buffer.getChannelData(0);
@@ -1080,10 +1769,8 @@
           osc.frequency.linearRampToValueAtTime(140, now + 0.22);
           gain.gain.setValueAtTime(0.14, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.24);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.24);
         } else if (type === "unlock") {
           [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
             const osc = ctx.createOscillator();
@@ -1092,15 +1779,11 @@
             osc.frequency.setValueAtTime(freq, now + idx * 0.08);
             gain.gain.setValueAtTime(0.16, now + idx * 0.08);
             gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.32);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now + idx * 0.08);
-            osc.stop(now + idx * 0.08 + 0.33);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.33);
           });
         }
-      } catch (e) {
-        // Bỏ qua lỗi audio trên trình duyệt chặn tự phát âm thanh
-      }
+      } catch (e) {}
     }
 
     function toggleSound() {
@@ -1110,12 +1793,10 @@
     }
 
     // =========================================================================
-    // LƯU & ĐỌC TIẾN TRÌNH
+    // LƯU & ĐỌC PHIÊN NGƯỜI CHƠI
     // =========================================================================
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
     function loadState() {
@@ -1125,28 +1806,24 @@
         const parsed = JSON.parse(raw);
         if (parsed && parsed.player && parsed.player.name && /^\d{8}$/.test(String(parsed.player.dobCode || ""))) {
           state.player = parsed.player;
+          state.balance = typeof parsed.balance === "number" ? Math.max(0, parsed.balance) : STARTING_GIFT_VND;
+          state.totalHintsUsed = Number.isInteger(parsed.totalHintsUsed) ? parsed.totalHintsUsed : 0;
           state.unlockedUpTo = Number.isInteger(parsed.unlockedUpTo) && parsed.unlockedUpTo >= 1 ? parsed.unlockedUpTo : 1;
           state.completed = Array.isArray(parsed.completed) ? parsed.completed : [];
           state.foundByRoom = parsed.foundByRoom && typeof parsed.foundByRoom === "object" ? parsed.foundByRoom : {};
+          state.unlockedHintsByRoom = parsed.unlockedHintsByRoom && typeof parsed.unlockedHintsByRoom === "object" ? parsed.unlockedHintsByRoom : {};
           state.soundOn = typeof parsed.soundOn === "boolean" ? parsed.soundOn : true;
         }
       } catch (e) {}
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
     // =========================================================================
-    // ĐĂNG NHẬP & CHUYỂN MÀN HÌNH
+    // ĐĂNG NHẬP NGƯỜI CHƠI, TẶNG 100.000 VNĐ & KIỂM TRA 3 LƯỢT MIỄN PHÍ
     // =========================================================================
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
       const errEl = document.getElementById("loginError");
+      const btn = document.getElementById("loginSubmitBtn");
       errEl.textContent = "";
 
       if (!hasGameData()) {
@@ -1154,7 +1831,7 @@
         return;
       }
 
-      const name = document.getElementById("playerNameInput").value.trim();
+      const name = document.getElementById("playerNameInput").value.trim().replace(/\s+/g, " ");
       const d = document.getElementById("dobDay").value;
       const m = document.getElementById("dobMonth").value;
       const y = document.getElementById("dobYear").value;
@@ -1170,26 +1847,141 @@
         return;
       }
 
-      // Định dạng duy nhất 8 chữ số DDMMYYYY (ví dụ: 15082015)
       const dobCode = `${d}${m}${y}`;
-      state.player = { name, dobCode, startTime: Date.now() };
+      const dobFormatted = `${d}/${m}/${y}`;
+      const playerKey = normalizePlayerKey(name, dobCode);
+      const timeStr = new Date().toLocaleString("vi-VN");
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Đang kiểm tra hồ sơ & chuẩn bị Quà 100.000 VNĐ...";
+
+      const reg = getRegistry();
+      let attemptNumber = (reg.counts[playerKey] || 0) + 1;
+      let stt = reg.nextStt;
+      let serverHandledEmail = false;
+
+      const serverRes = await callGoogleScript({
+        action: "register",
+        name, dobCode, dobFormatted, playerKey,
+        timestamp: timeStr
+      });
+
+      if (serverRes && serverRes.ok) {
+        attemptNumber = Math.max(attemptNumber, Number(serverRes.attemptCount) || attemptNumber);
+        if (serverRes.stt) stt = serverRes.stt;
+        serverHandledEmail = Boolean(serverRes.emailSent);
+      }
+
+      btn.disabled = false;
+      btn.textContent = "🎁 Nhận 100.000 VNĐ & Bắt Đầu Chinh Phục!";
+
+      if (attemptNumber > MAX_FREE_PLAYS) {
+        pendingBlockedLogin = { name, dobCode, dobFormatted, playerKey, attemptNumber, stt, timeStr };
+        if (!serverHandledEmail) {
+          sendEmailReport(
+            `[Mật Mã Hình Học] Lượt #${attemptNumber} (Cần nạp xu) - ${name}`,
+            {
+              STT_Ghi_Nhan: stt,
+              Ho_Ten_Nguoi_Choi: name,
+              Ngay_Sinh: dobFormatted,
+              Luot_Choi_Thu: `${attemptNumber} (Vượt quá ${MAX_FREE_PLAYS} lượt miễn phí)`,
+              Trang_Thai: "ĐÃ HẾT 3 LƯỢT MIỄN PHÍ — YÊU CẦU NẠP XU",
+              Thoi_Gian: timeStr
+            }
+          );
+        }
+        playSound("error");
+        openTopupModal("limit_reached", pendingBlockedLogin);
+        return;
+      }
+
+      reg.counts[playerKey] = attemptNumber;
+      reg.nextStt = Math.max(reg.nextStt + 1, stt + 1);
+      reg.logs.push({
+        stt, name, dob: dobFormatted, attempt: attemptNumber,
+        status: "Miễn phí (+100.000 VNĐ)", time: timeStr
+      });
+      saveRegistry(reg);
+
+      if (!serverHandledEmail) {
+        sendEmailReport(
+          `[Mật Mã Hình Học] #${stt} Đăng ký mới - ${name} (Lượt ${attemptNumber}/${MAX_FREE_PLAYS})`,
+          {
+            STT_Thu_Tu: stt,
+            Ho_Ten_Nguoi_Choi: name,
+            Ngay_Sinh: dobFormatted,
+            Ma_Ngay_Sinh_Phong_12: dobCode,
+            Luot_Choi_Thu: `${attemptNumber} / ${MAX_FREE_PLAYS} (Miễn phí)`,
+            Quy_Thuong_Khoi_Dau: formatVND(STARTING_GIFT_VND),
+            Thoi_Gian_Dang_Ky: timeStr
+          }
+        );
+      }
+
+      startPlayerSession({ name, dobCode, dobFormatted, attemptNumber, stt }, STARTING_GIFT_VND);
+    }
+
+    function startPlayerSession(info, startBalance) {
+      pendingBlockedLogin = null;
+      const initBal = typeof startBalance === "number" ? startBalance : STARTING_GIFT_VND;
+      state.player = {
+        name: info.name,
+        dobCode: info.dobCode,
+        dobFormatted: info.dobFormatted,
+        attemptNumber: info.attemptNumber,
+        stt: info.stt,
+        startTime: Date.now()
+      };
+      state.balance = initBal;
+      state.totalHintsUsed = 0;
       state.unlockedUpTo = 1;
       state.completed = [];
       state.foundByRoom = {};
+      state.unlockedHintsByRoom = {};
       saveState();
 
-      playSound("unlock");
+      playSound("coin");
       openMap();
+
+      const turnText = info.attemptNumber <= MAX_FREE_PLAYS
+        ? `Lượt miễn phí thứ <strong>${info.attemptNumber}/${MAX_FREE_PLAYS}</strong>`
+        : `Lượt nạp xu thứ <strong>${info.attemptNumber}</strong>`;
+
+      document.getElementById("giftModalMsg").innerHTML =
+        `Chào mừng Người Hùng <strong>${escapeHtml(info.name)}</strong> (${turnText})!<br/><br/>` +
+        `Học Viện Vũ Trụ vừa chuyển vào ví của bạn <strong style="color:#fde047;font-size:1.18rem;">+${formatVND(initBal)} Quỹ Trí Tuệ</strong>! 🎉<br/><br/>` +
+        `<span style="color:#a7f3d0;">💡 Nhớ nhé: Hãy tập trung suy nghĩ, tính toán cẩn thận và hạn chế dùng gợi ý để giữ trọn kho báu cho thử thách đặc biệt ở Cửa Cuối!</span>`;
+      document.getElementById("giftModal").classList.remove("hidden");
     }
 
-    function updateHeader() {
+    function closeGiftModal() {
+      document.getElementById("giftModal").classList.add("hidden");
+      playSound("click");
+    }
+
+    function updateHeader(animateWallet = false) {
       const topbar = document.getElementById("topbar");
       if (!state.player) {
         topbar.classList.add("hidden");
         return;
       }
       topbar.classList.remove("hidden");
-      document.getElementById("heroNamePill").textContent = `🦸 ${state.player.name}`;
+      const turnLabel = state.player.attemptNumber ? ` • Lượt ${state.player.attemptNumber}` : "";
+      document.getElementById("heroNamePill").textContent = `🦸 ${state.player.name}${turnLabel}`;
+
+      const walletEl = document.getElementById("walletPill");
+      walletEl.textContent = `💰 Quỹ: ${formatVND(state.balance)}`;
+      if (animateWallet) {
+        walletEl.classList.add("bump");
+        setTimeout(() => walletEl.classList.remove("bump"), 300);
+      }
+
+      const mapWalletBar = document.getElementById("mapWalletBar");
+      if (mapWalletBar) {
+        mapWalletBar.innerHTML =
+          `💰 Quỹ Trí Tuệ hiện có: <strong>${formatVND(state.balance)}</strong> — Hãy tập trung suy nghĩ, tính toán kỹ để giữ trọn kho báu nhé!`;
+      }
+
       const totalRooms = hasGameData() ? GAME_ROOMS.length : 12;
       const pct = Math.min(100, Math.round((state.completed.length / totalRooms) * 100));
       document.getElementById("energyFill").style.width = `${pct}%`;
@@ -1198,7 +1990,7 @@
     }
 
     function hideAllViews() {
-      ["loginView", "mapView", "roomView", "victoryView"].forEach((id) => {
+      ["loginView", "mapView", "roomView", "victoryView", "adminView"].forEach((id) => {
         document.getElementById(id).classList.add("hidden");
       });
       stopFireworks();
@@ -1219,9 +2011,9 @@
       container.innerHTML = "";
 
       const tiers = [
-        { id: 1, label: "🌟 Tầng 1: Hành Lang Khởi Nguyên (Phòng 01 – 04)" },
-        { id: 2, label: "⚡ Tầng 2: Khu Vực Kỹ Thuật Hình Học (Phòng 05 – 08)" },
-        { id: 3, label: "🔥 Tầng 3: Vùng Lõi Tối Thượng (Phòng 09 – 12)" }
+        { id: 1, label: "🌟 Tầng 1: Hành Lang Khởi Nguyên (Phòng 01 – 04 • Gợi ý 10.000đ)" },
+        { id: 2, label: "⚡ Tầng 2: Khu Vực Kỹ Thuật Hình Học (Phòng 05 – 08 • Gợi ý 10.000đ)" },
+        { id: 3, label: "🔥 Tầng 3: Vùng Lõi Tối Thượng (Phòng 09 – 12 • Độ khó tăng dần)" }
       ];
 
       tiers.forEach((tier) => {
@@ -1242,9 +2034,7 @@
             <div class="door-name">${room.title.replace(/^Phòng \d+:\s*/, "")}</div>
             <span class="door-badge">${isDone ? "✔ Đã phá khóa" : room.shapeBadge}</span>
           `;
-          if (isUnlocked) {
-            card.onclick = () => openRoom(room.id);
-          }
+          if (isUnlocked) card.onclick = () => openRoom(room.id);
           grid.appendChild(card);
         });
 
@@ -1254,7 +2044,7 @@
     }
 
     // =========================================================================
-    // XỬ LÝ ẢNH PHÒNG 12 (ƯU TIÊN images/phong12.png, TỰ DỰ PHÒNG SVG)
+    // PHÒNG 12: ẢNH AI & SVG DỰ PHÒNG
     // =========================================================================
     function setupRoom12Visual() {
       const img = document.getElementById("r12Photo");
@@ -1263,14 +2053,8 @@
 
       fallback.innerHTML = typeof ROOM12_FALLBACK_SVG !== "undefined" ? ROOM12_FALLBACK_SVG : "";
 
-      const showPhoto = () => {
-        img.style.display = "block";
-        fallback.style.display = "none";
-      };
-      const showFallback = () => {
-        img.style.display = "none";
-        fallback.style.display = "block";
-      };
+      const showPhoto = () => { img.style.display = "block"; fallback.style.display = "none"; };
+      const showFallback = () => { img.style.display = "none"; fallback.style.display = "block"; };
 
       img.onload = showPhoto;
       img.onerror = showFallback;
@@ -1284,18 +2068,24 @@
     }
 
     // =========================================================================
-    // HIỂN THỊ & TƯƠNG TÁC TRONG TỪNG CĂN PHÒNG
+    // TƯƠNG TÁC TRONG CĂN PHÒNG & GỢI Ý TRỪ TIỀN
     // =========================================================================
+    function getRoomHintCost(room) {
+      if (typeof room.hintCost === "number") return room.hintCost;
+      if (room.id === 10) return 20000;
+      if (room.id === 11) return 50000;
+      if (room.id === 12) return 100000;
+      return 10000;
+    }
+
     function openRoom(roomId) {
       if (!hasGameData()) return;
       const room = GAME_ROOMS.find((r) => r.id === roomId);
       if (!room) return;
 
       currentRoomId = roomId;
-      currentHintStep = 0;
-      if (!Array.isArray(state.foundByRoom[roomId])) {
-        state.foundByRoom[roomId] = [];
-      }
+      if (!Array.isArray(state.foundByRoom[roomId])) state.foundByRoom[roomId] = [];
+      if (typeof state.unlockedHintsByRoom[roomId] !== "number") state.unlockedHintsByRoom[roomId] = 0;
 
       hideAllViews();
       updateHeader();
@@ -1308,11 +2098,8 @@
       const codeInput = document.getElementById("codeInput");
       codeInput.value = "";
       document.getElementById("lockError").textContent = "";
-      document.getElementById("hintBox").classList.add("hidden");
-      document.getElementById("hintBox").textContent = "";
       document.getElementById("clueToast").classList.add("hidden");
 
-      // Thiết lập đặc biệt cho Phòng 12 (ẩn hoàn toàn gợi ý & không tiết lộ định dạng)
       const isRoom12 = Boolean(room.isDynamicDob);
       document.getElementById("hintSection").classList.toggle("hidden", Boolean(room.hideHints));
       document.getElementById("notebookPanel").classList.toggle("hidden", isRoom12);
@@ -1331,6 +2118,32 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function renderHintUI(room) {
+      if (room.hideHints) return;
+      const unlocked = state.unlockedHintsByRoom[room.id] || 0;
+      const totalHints = room.hints.length;
+      const cost = getRoomHintCost(room);
+      const hintBtn = document.getElementById("hintBtn");
+      const hintBox = document.getElementById("hintBox");
+
+      if (unlocked >= totalHints) {
+        hintBtn.disabled = true;
+        hintBtn.textContent = `✔ Đã mở hết ${totalHints}/${totalHints} gợi ý của phòng này`;
+      } else {
+        hintBtn.disabled = false;
+        hintBtn.textContent = `💡 Mở Gợi Ý ${unlocked + 1}/${totalHints} (-${formatVND(cost)})`;
+      }
+
+      if (unlocked > 0) {
+        const lines = room.hints.slice(0, unlocked).map((h, i) => `<strong>Gợi ý ${i + 1}:</strong> ${h}`);
+        hintBox.innerHTML = lines.join("<br/>");
+        hintBox.classList.remove("hidden");
+      } else {
+        hintBox.innerHTML = "";
+        hintBox.classList.add("hidden");
+      }
+    }
+
     function renderRoomState() {
       const room = GAME_ROOMS.find((r) => r.id === currentRoomId);
       if (!room) return;
@@ -1340,7 +2153,9 @@
 
       const total = room.requiredClues.length;
       const doneCount = room.requiredClues.filter((c) => found.includes(c)).length;
-      document.getElementById("clueProgressPill").textContent = `Manh mối: ${doneCount}/${total}`;
+      document.getElementById("clueProgressPill").textContent = room.isDynamicDob
+        ? (found.includes("heart") ? "💛 Đã mở Gợi ý Trái Tim" : (found.includes("silhouette") ? "✨ Đã bước vào vòng sáng" : "✨ Chạm hình bóng giữa phòng"))
+        : `Manh mối: ${doneCount}/${total}`;
 
       if (room.isDynamicDob) {
         document.getElementById("r12LetterBox").classList.toggle("hidden", !found.includes("silhouette"));
@@ -1361,6 +2176,7 @@
             }
           });
         }
+        renderHintUI(room);
       }
     }
 
@@ -1369,14 +2185,25 @@
       toast.innerHTML = htmlMsg;
       toast.classList.remove("hidden");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add("hidden"), 4800);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 5000);
     }
 
     function inspectClue(clueKey) {
       const room = GAME_ROOMS.find((r) => r.id === currentRoomId);
       if (!room) return;
-
       const found = state.foundByRoom[currentRoomId] || [];
+
+      if (room.isDynamicDob && clueKey === "heart") {
+        if (found.includes("heart")) {
+          const box = document.getElementById("r12FinalClueBox");
+          if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+          playSound("click");
+          return;
+        }
+        openHintConfirmModal({ type: "room12_heart", roomId: 12, cost: getRoomHintCost(room) });
+        return;
+      }
+
       if (!found.includes(clueKey)) {
         found.push(clueKey);
         state.foundByRoom[currentRoomId] = found;
@@ -1386,13 +2213,8 @@
       playSound(room.id === 11 && clueKey === "headphone" ? "static" : "click");
       renderRoomState();
 
-      if (room.isDynamicDob) {
-        if (clueKey === "silhouette") {
-          showToast("✨ Hãy đọc bức thư bên dưới và chạm vào Trái Tim Ánh Sáng...");
-        } else if (clueKey === "heart") {
-          const box = document.getElementById("r12FinalClueBox");
-          if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
+      if (room.isDynamicDob && clueKey === "silhouette") {
+        showToast("✨ Hãy lắng lòng đọc bức thư bên dưới và tự suy ngẫm (hoặc dùng Gợi ý Trái Tim -100.000 VNĐ)...");
       } else if (room.cluesInfo[clueKey]) {
         showToast(room.cluesInfo[clueKey]);
       }
@@ -1405,31 +2227,672 @@
       showToast(room.decoys[decoyKey]);
     }
 
-    function revealNextHint() {
+    function requestHint() {
       const room = GAME_ROOMS.find((r) => r.id === currentRoomId);
       if (!room || room.hideHints) return;
 
       const found = state.foundByRoom[currentRoomId] || [];
       const doneCount = room.requiredClues.filter((c) => found.includes(c)).length;
-      const hintBox = document.getElementById("hintBox");
-      hintBox.classList.remove("hidden");
 
       if (doneCount < room.requiredClues.length) {
-        hintBox.innerHTML = `🔎 <strong>Mẹo khám phá:</strong> Bạn mới tìm được ${doneCount}/${room.requiredClues.length} manh mối! Hãy bấm vào các đồ vật đang phát sáng lấp lánh trên tranh trước nhé.`;
+        const hintBox = document.getElementById("hintBox");
+        hintBox.classList.remove("hidden");
+        hintBox.innerHTML = `🔎 <strong>Mẹo khám phá miễn phí:</strong> Bạn mới tìm được ${doneCount}/${room.requiredClues.length} manh mối! Hãy bấm vào các đồ vật đang phát sáng lấp lánh trên tranh trước khi dùng gợi ý nhé.`;
         playSound("click");
         return;
       }
 
-      if (currentHintStep < room.hints.length) {
-        currentHintStep++;
+      const unlocked = state.unlockedHintsByRoom[room.id] || 0;
+      if (unlocked >= room.hints.length) return;
+
+      openHintConfirmModal({
+        type: "room_hint",
+        roomId: room.id,
+        nextHintNum: unlocked + 1,
+        cost: getRoomHintCost(room)
+      });
+    }
+
+    function openHintConfirmModal(action) {
+      pendingHintAction = action;
+      const cost = action.cost;
+      const isHeart = action.type === "room12_heart";
+
+      if (state.balance < cost) {
+        playSound("error");
+        openTopupModal("insufficient", {
+          needed: cost,
+          shortfall: cost - state.balance,
+          label: isHeart ? "Gợi ý Trái Tim (Phòng 12)" : `Gợi ý ${action.nextHintNum} (Phòng ${String(action.roomId).padStart(2, "0")})`
+        });
+        return;
       }
-      const lines = room.hints.slice(0, currentHintStep).map((h, i) => `<strong>Gợi ý ${i + 1}:</strong> ${h}`);
-      hintBox.innerHTML = lines.join("<br/>");
+
       playSound("click");
+      const remain = state.balance - cost;
+      document.getElementById("hintConfirmEmoji").textContent = isHeart ? "💛💎" : "💡💰";
+      document.getElementById("hintConfirmTitle").textContent = isHeart
+        ? "Mở Gợi Ý Trái Tim (Phòng 12)?"
+        : `Mở Gợi Ý ${action.nextHintNum} (Phòng ${String(action.roomId).padStart(2, "0")})?`;
+
+      document.getElementById("hintConfirmMsg").innerHTML =
+        `Phí mở gợi ý này là <strong style="color:#fde047;">-${formatVND(cost)}</strong>.<br/>` +
+        `Quỹ hiện tại: <strong>${formatVND(state.balance)}</strong> → Còn lại: <strong style="color:#86efac;">${formatVND(remain)}</strong>.<br/><br/>` +
+        `<span style="color:#bae6fd;">🧠 Lời khuyên Người Hùng: Hãy tập trung tư duy, tự suy nghĩ và tính toán thêm một chút để tiết kiệm Quỹ thưởng nhé!</span>`;
+
+      document.getElementById("hintConfirmOkBtn").textContent = `✔ Mở ngay (-${formatVND(cost)})`;
+      document.getElementById("hintConfirmModal").classList.remove("hidden");
+    }
+
+    function closeHintConfirmModal() {
+      pendingHintAction = null;
+      document.getElementById("hintConfirmModal").classList.add("hidden");
+    }
+
+    function confirmSpendForHint() {
+      if (!pendingHintAction) return;
+      const action = pendingHintAction;
+      closeHintConfirmModal();
+
+      if (state.balance < action.cost) {
+        openTopupModal("insufficient", { needed: action.cost, shortfall: action.cost - state.balance, label: "Gợi ý" });
+        return;
+      }
+
+      state.balance = Math.max(0, state.balance - action.cost);
+      state.totalHintsUsed += 1;
+
+      if (action.type === "room12_heart") {
+        const found = state.foundByRoom[12] || [];
+        if (!found.includes("heart")) found.push("heart");
+        state.foundByRoom[12] = found;
+        saveState();
+        updateHeader(true);
+        playSound("coin");
+        renderRoomState();
+        showToast(`💛 Đã mở Gợi ý Trái Tim (-${formatVND(action.cost)}). Quỹ còn lại: ${formatVND(state.balance)}`);
+        const box = document.getElementById("r12FinalClueBox");
+        if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        const cur = state.unlockedHintsByRoom[action.roomId] || 0;
+        state.unlockedHintsByRoom[action.roomId] = cur + 1;
+        saveState();
+        updateHeader(true);
+        playSound("coin");
+        renderRoomState();
+        showToast(`💡 Đã mở Gợi ý ${cur + 1} (-${formatVND(action.cost)}). Quỹ còn lại: ${formatVND(state.balance)}`);
+      }
     }
 
     // =========================================================================
-    // KIỂM TRA MẬT MÃ MỞ KHÓA
+    // MODAL NẠP XU (ZALO 0941368888 + VPBANK 1366333666888 + KÍCH HOẠT N MÃ)
+    // =========================================================================
+    function openTopupModal(reason, detail) {
+      const titleEl = document.getElementById("topupModalTitle");
+      const subEl = document.getElementById("topupModalSubtitle");
+      const fbEl = document.getElementById("topupCodeFeedback");
+      const inputEl = document.getElementById("topupCodeInput");
+
+      fbEl.textContent = "";
+      inputEl.value = "";
+
+      const activeName = (detail && detail.name) || (state.player && state.player.name) || "Ho Ten";
+      const activeDob = (detail && detail.dobCode) || (state.player && state.player.dobCode) || "NgaySinh";
+      document.getElementById("transferNoteText").textContent = `NAP XU ${activeName} ${activeDob}`;
+
+      if (reason === "limit_reached") {
+        titleEl.textContent = "🔒 Đã Hết 3 Lượt Chơi Miễn Phí!";
+        subEl.innerHTML =
+          `Hồ sơ <strong>${escapeHtml(activeName)}</strong> đã sử dụng đủ <strong>${MAX_FREE_PLAYS} lượt chơi miễn phí</strong>.<br/>` +
+          `Từ <strong>lượt thứ ${detail.attemptNumber}</strong> trở đi, bạn hãy nhắn Zalo hoặc chuyển khoản để <strong>nạp xu mở khóa lượt chơi mới</strong> và tiếp tục chinh phục kết quả nhé!`;
+      } else if (reason === "insufficient") {
+        titleEl.textContent = "🪙 Quỹ Thưởng Chưa Đủ Mở Gợi Ý!";
+        subEl.innerHTML =
+          `Để mở <strong>${escapeHtml(detail.label || "Gợi ý")}</strong> cần <strong style="color:#fde047;">${formatVND(detail.needed)}</strong>, nhưng Quỹ hiện tại của bạn chỉ còn <strong>${formatVND(state.balance)}</strong>.<br/>` +
+          `Bạn có thể tự suy nghĩ tiếp miễn phí, hoặc <strong>nạp thêm xu</strong> theo hướng dẫn dưới đây để mở gợi ý ngay!`;
+      } else {
+        titleEl.textContent = "💎 Nạp Xu Tiếp Sức Người Hùng";
+        subEl.innerHTML =
+          `Quỹ hiện tại của bạn là <strong style="color:#fde047;">${formatVND(state.balance)}</strong>. ` +
+          `Nếu muốn nạp thêm xu để mở gợi ý ở các câu khó hoặc chinh phục Trái Tim Phòng 12, hãy liên hệ Zalo và chuyển khoản theo thông tin bên dưới để nhận <strong>Mã Nạp Xu</strong>!`;
+      }
+
+      document.getElementById("topupModal").classList.remove("hidden");
+    }
+
+    function closeTopupModal() {
+      document.getElementById("topupModal").classList.add("hidden");
+    }
+
+    function copyText(text, btnEl) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (btnEl) {
+            const old = btnEl.textContent;
+            btnEl.textContent = "✔ Đã copy";
+            setTimeout(() => (btnEl.textContent = old), 1500);
+          }
+        }).catch(() => {});
+      }
+    }
+
+    function copyTransferNote(btnEl) {
+      copyText(document.getElementById("transferNoteText").textContent, btnEl);
+    }
+
+    async function redeemTopupCode() {
+      const inputEl = document.getElementById("topupCodeInput");
+      const fbEl = document.getElementById("topupCodeFeedback");
+      const btnEl = document.getElementById("redeemBtn");
+      const rawCode = inputEl.value.trim().toUpperCase();
+
+      if (!rawCode) {
+        fbEl.style.color = "#fda4af";
+        fbEl.textContent = "Vui lòng nhập Mã Nạp Xu bạn nhận được từ Zalo!";
+        playSound("error");
+        return;
+      }
+
+      if (typeof parseAndVerifyTopupCode !== "function") {
+        fbEl.style.color = "#fda4af";
+        fbEl.textContent = "Lỗi tải dữ liệu kiểm tra mã. Vui lòng tải lại trang!";
+        return;
+      }
+
+      // Kiểm tra chữ ký toán học SHA-256 trước
+      const parsed = parseAndVerifyTopupCode(rawCode);
+      if (!parsed.valid) {
+        fbEl.style.color = "#fda4af";
+        fbEl.textContent = "Mã nạp xu không hợp lệ! Hãy kiểm tra lại từng ký tự trong tin nhắn Zalo.";
+        playSound("error");
+        return;
+      }
+
+      const activeName = (pendingBlockedLogin && pendingBlockedLogin.name) || (state.player && state.player.name) || "Người chơi";
+      const activeDob = (pendingBlockedLogin && pendingBlockedLogin.dobFormatted) || (state.player && (state.player.dobFormatted || state.player.dobCode)) || "";
+      let grantedAmount = parsed.amount;
+      let serverHandledEmail = false;
+
+      // Nếu đã kết nối Google Apps Script: xác thực & khóa mã tập trung xuyên mọi thiết bị
+      if (GOOGLE_SCRIPT_URL) {
+        btnEl.disabled = true;
+        btnEl.textContent = "Đang kiểm tra...";
+        const serverRes = await callGoogleScript({
+          action: "redeem",
+          code: parsed.code,
+          playerName: activeName,
+          dobFormatted: activeDob,
+          timestamp: new Date().toLocaleString("vi-VN")
+        });
+        btnEl.disabled = false;
+        btnEl.textContent = "Kích hoạt";
+
+        if (!serverRes || !serverRes.ok) {
+          fbEl.style.color = "#fda4af";
+          fbEl.textContent = (serverRes && serverRes.error) || "Mã này không tồn tại trên hệ thống hoặc đã được sử dụng!";
+          playSound("error");
+          return;
+        }
+        grantedAmount = Number(serverRes.amount) || parsed.amount;
+        serverHandledEmail = Boolean(serverRes.emailSent);
+      } else {
+        // Chế độ Độc lập: kiểm tra không dùng lại mã trên thiết bị & cập nhật sổ quản trị cục bộ
+        const regCheck = getRegistry();
+        if (regCheck.usedCodes.includes(parsed.code)) {
+          fbEl.style.color = "#fda4af";
+          fbEl.textContent = "Mã nạp xu này đã được sử dụng trước đó!";
+          playSound("error");
+          return;
+        }
+        const matchedLocal = regCheck.adminCodes.find((item) => item.code === parsed.code);
+        if (matchedLocal && matchedLocal.status === "Đã dùng") {
+          fbEl.style.color = "#fda4af";
+          fbEl.textContent = "Mã nạp xu này đã được kích hoạt xong!";
+          playSound("error");
+          return;
+        }
+      }
+
+      // Đánh dấu mã đã sử dụng trong bộ nhớ cục bộ
+      const reg = getRegistry();
+      if (!reg.usedCodes.includes(parsed.code)) reg.usedCodes.push(parsed.code);
+      const localEntry = reg.adminCodes.find((item) => item.code === parsed.code);
+      if (localEntry) {
+        localEntry.status = "Đã dùng";
+        localEntry.usedBy = `${activeName} (${activeDob})`;
+        localEntry.usedAt = new Date().toLocaleString("vi-VN");
+      }
+
+      // Trường hợp 1: Mở khóa lượt chơi thứ 4+ đang bị chặn
+      if (pendingBlockedLogin) {
+        const info = pendingBlockedLogin;
+        reg.counts[info.playerKey] = info.attemptNumber;
+        reg.nextStt = Math.max(reg.nextStt + 1, info.stt + 1);
+        reg.logs.push({
+          stt: info.stt,
+          name: info.name,
+          dob: info.dobFormatted,
+          attempt: info.attemptNumber,
+          status: `Nạp mã ${parsed.code} (+${formatVND(grantedAmount)})`,
+          time: new Date().toLocaleString("vi-VN")
+        });
+        saveRegistry(reg);
+
+        if (!serverHandledEmail) {
+          sendEmailReport(
+            `[Mật Mã Hình Học] Kích hoạt Nạp Xu Lượt #${info.attemptNumber} - ${info.name}`,
+            {
+              Ho_Ten: info.name,
+              Ngay_Sinh: info.dobFormatted,
+              Luot_Choi_Thu: info.attemptNumber,
+              Ma_Nap_Xu: parsed.code,
+              Menh_Gia: formatVND(grantedAmount),
+              Thoi_Gian: new Date().toLocaleString("vi-VN")
+            }
+          );
+        }
+
+        closeTopupModal();
+        startPlayerSession(info, grantedAmount);
+        return;
+      }
+
+      // Trường hợp 2: Đang chơi trong game và nạp thêm xu
+      saveRegistry(reg);
+      state.balance += grantedAmount;
+      saveState();
+      updateHeader(true);
+      playSound("coin");
+
+      if (!serverHandledEmail && state.player) {
+        sendEmailReport(
+          `[Mật Mã Hình Học] Nạp Xu thành công - ${state.player.name}`,
+          {
+            Ho_Ten: state.player.name,
+            Ngay_Sinh: state.player.dobFormatted || state.player.dobCode,
+            Ma_Nap_Xu: parsed.code,
+            Menh_Gia: formatVND(grantedAmount),
+            So_Du_Moi: formatVND(state.balance),
+            Thoi_Gian: new Date().toLocaleString("vi-VN")
+          }
+        );
+      }
+
+      fbEl.style.color = "#86efac";
+      fbEl.textContent = `🎉 Kích hoạt thành công! Đã cộng +${formatVND(grantedAmount)} vào Quỹ Trí Tuệ!`;
+      setTimeout(() => {
+        closeTopupModal();
+        if (currentRoomId) showToast(`💰 Nạp xu thành công! Quỹ hiện tại: ${formatVND(state.balance)}`);
+      }, 1100);
+    }
+
+    // =========================================================================
+    // HỆ THỐNG QUẢN TRỊ VIÊN (ĐĂNG NHẬP, TẠO N MÃ XÁO TRỘN, QUẢN LÝ & XUẤT CSV)
+    // =========================================================================
+    function isAdminAuthenticated() {
+      try { return sessionStorage.getItem(ADMIN_SESSION_KEY) === ADMIN_AUTH_HASH; } catch (e) { return false; }
+    }
+
+    function openAdminLoginModal() {
+      if (isAdminAuthenticated()) {
+        openAdminView();
+        return;
+      }
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminLoginError").textContent = "";
+      document.getElementById("adminLoginModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("adminPassInput").focus(), 60);
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById("adminLoginModal").classList.add("hidden");
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("adminEmailInput").value.trim();
+      const pass = document.getElementById("adminPassInput").value;
+      const errEl = document.getElementById("adminLoginError");
+
+      if (typeof verifyAdminCredentials !== "function") {
+        errEl.textContent = "Chưa tải được gameData.js!";
+        return;
+      }
+
+      if (!verifyAdminCredentials(email, pass)) {
+        playSound("error");
+        errEl.textContent = "Sai email hoặc mật khẩu quản trị viên!";
+        return;
+      }
+
+      try { sessionStorage.setItem(ADMIN_SESSION_KEY, ADMIN_AUTH_HASH); } catch (ex) {}
+      playSound("unlock");
+      closeAdminLoginModal();
+      openAdminView();
+    }
+
+    function logoutAdmin() {
+      try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
+      exitAdminView();
+    }
+
+    function exitAdminView() {
+      hideAllViews();
+      if (state.player && hasGameData()) {
+        openMap();
+      } else {
+        updateHeader();
+        document.getElementById("loginView").classList.remove("hidden");
+      }
+    }
+
+    async function openAdminView() {
+      if (!isAdminAuthenticated()) {
+        openAdminLoginModal();
+        return;
+      }
+      hideAllViews();
+      document.getElementById("topbar").classList.add("hidden");
+      document.getElementById("adminView").classList.remove("hidden");
+
+      const synced = Boolean(GOOGLE_SCRIPT_URL);
+      document.getElementById("adminSyncBadge").textContent = synced
+        ? "🟢 Đang đồng bộ Google Sheets toàn cầu"
+        : "🟡 Chế độ Độc lập (Mã ký SHA-256 chạy mọi máy)";
+      document.getElementById("syncDetailText").innerHTML = synced
+        ? `<strong style="color:#86efac;">ĐÃ KẾT NỐI</strong> (${escapeHtml(GOOGLE_SCRIPT_URL)})`
+        : `<strong style="color:#fde047;">ĐANG CHẠY ĐỘC LẬP</strong> (chưa dán link Google Apps Script vào <code>GOOGLE_SCRIPT_URL</code>)`;
+
+      switchAdminTab("codes");
+      await refreshAdminData();
+    }
+
+    function switchAdminTab(tab) {
+      ["codes", "players", "sync"].forEach((name) => {
+        const cap = name.charAt(0).toUpperCase() + name.slice(1);
+        document.getElementById(`adminTab${cap}`).classList.toggle("hidden", name !== tab);
+        document.getElementById(`tabBtn${cap}`).classList.toggle("active", name === tab);
+      });
+    }
+
+    async function refreshAdminData() {
+      const fb = document.getElementById("adminActionFeedback");
+      const reg = getRegistry();
+
+      if (GOOGLE_SCRIPT_URL) {
+        fb.style.color = "#7dd3fc";
+        fb.textContent = "⏳ Đang đồng bộ dữ liệu từ Google Sheets...";
+        const res = await callGoogleScript({
+          action: "admin_list",
+          adminHash: ADMIN_AUTH_HASH
+        });
+        if (res && res.ok) {
+          adminCodesCache = Array.isArray(res.codes) ? res.codes : [];
+          adminPlayersCache = Array.isArray(res.players) ? res.players : [];
+          fb.style.color = "#86efac";
+          fb.textContent = `✔ Đã đồng bộ ${adminCodesCache.length} mã nạp xu và ${adminPlayersCache.length} lượt người chơi từ Google Sheets.`;
+        } else {
+          adminCodesCache = reg.adminCodes.slice();
+          adminPlayersCache = reg.logs.slice();
+          fb.style.color = "#fde047";
+          fb.textContent = "⚠️ Không kết nối được Google Sheets — đang hiển thị dữ liệu cục bộ trên máy.";
+        }
+      } else {
+        adminCodesCache = reg.adminCodes.slice();
+        adminPlayersCache = reg.logs.slice();
+        fb.textContent = "";
+      }
+
+      renderAdminCodesTable();
+      renderAdminPlayersTable();
+    }
+
+    async function handleGenerateCodes(e) {
+      e.preventDefault();
+      if (!isAdminAuthenticated()) return;
+
+      const count = Math.max(1, Math.min(500, parseInt(document.getElementById("genCountInput").value, 10) || 10));
+      const amount = parseInt(document.getElementById("genAmountInput").value, 10) || 100000;
+      const batchNote = document.getElementById("genBatchNoteInput").value.trim();
+      const btn = document.getElementById("genSubmitBtn");
+      const fb = document.getElementById("adminActionFeedback");
+
+      // Thu thập TOÀN BỘ mã đã từng tồn tại (kho hiện tại + lịch sử đã dùng) để chống trùng tuyệt đối
+      const reg = getRegistry();
+      const existingAll = new Set([
+        ...adminCodesCache.map((c) => c.code),
+        ...reg.adminCodes.map((c) => c.code),
+        ...reg.usedCodes
+      ]);
+
+      const newCodes = generateShuffledTopupCodes(count, amount, existingAll);
+      newCodes.forEach((item) => {
+        if (batchNote) item.note = batchNote;
+      });
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Đang lưu...";
+
+      if (GOOGLE_SCRIPT_URL) {
+        const res = await callGoogleScript({
+          action: "admin_add_codes",
+          adminHash: ADMIN_AUTH_HASH,
+          codes: newCodes
+        });
+        btn.disabled = false;
+        btn.textContent = "✨ Tạo & Xáo Trộn";
+
+        if (res && res.ok) {
+          adminCodesCache = [...newCodes, ...adminCodesCache];
+          reg.adminCodes = [...newCodes, ...reg.adminCodes];
+          saveRegistry(reg);
+          playSound("coin");
+          fb.style.color = "#86efac";
+          fb.textContent = `✔ Đã tạo & xáo trộn thành công ${newCodes.length} mã (${formatVND(amount)}) và đồng bộ lên Google Sheets!`;
+          renderAdminCodesTable();
+          return;
+        } else {
+          fb.style.color = "#fda4af";
+          fb.textContent = "⚠️ Lỗi đẩy lên Google Sheets, mã đã được lưu tạm trên máy này.";
+        }
+      } else {
+        btn.disabled = false;
+        btn.textContent = "✨ Tạo & Xáo Trộn";
+      }
+
+      reg.adminCodes = [...newCodes, ...reg.adminCodes];
+      saveRegistry(reg);
+      adminCodesCache = reg.adminCodes.slice();
+      playSound("coin");
+      fb.style.color = "#86efac";
+      fb.textContent = `✔ Đã tạo & xáo trộn thành công ${newCodes.length} mã mới (${formatVND(amount)}) — chống trùng 100%!`;
+      renderAdminCodesTable();
+    }
+
+    function renderAdminCodesTable() {
+      const search = (document.getElementById("codeSearchInput").value || "").trim().toLowerCase();
+      const filter = document.getElementById("codeFilterSelect").value;
+      const tbody = document.getElementById("adminCodesTbody");
+
+      // Thống kê tổng quan
+      const total = adminCodesCache.length;
+      const unused = adminCodesCache.filter((c) => c.status === "Chưa dùng").length;
+      const given = adminCodesCache.filter((c) => c.status === "Đã giao").length;
+      const used = adminCodesCache.filter((c) => c.status === "Đã dùng").length;
+
+      document.getElementById("statTotalCodes").textContent = total;
+      document.getElementById("statUnusedCodes").textContent = unused;
+      document.getElementById("statGivenCodes").textContent = given;
+      document.getElementById("statUsedCodes").textContent = used;
+
+      const filtered = adminCodesCache.filter((c) => {
+        if (filter !== "all" && c.status !== filter) return false;
+        if (!search) return true;
+        return (
+          String(c.code || "").toLowerCase().includes(search) ||
+          String(c.note || "").toLowerCase().includes(search) ||
+          String(c.usedBy || "").toLowerCase().includes(search)
+        );
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:24px;">Chưa có mã nạp xu nào phù hợp. Hãy nhập số lượng N ở trên và bấm <strong>✨ Tạo &amp; Xáo Trộn</strong>!</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((item, idx) => {
+        const cls = item.status === "Chưa dùng" ? "st-unused" : item.status === "Đã giao" ? "st-given" : "st-used";
+        const noteText = item.usedBy ? `${item.note ? item.note + " | " : ""}Kích hoạt: ${item.usedBy}` : (item.note || "—");
+        const safeCode = escapeHtml(item.code);
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><span class="code-mono">${safeCode}</span></td>
+            <td style="font-weight:700;color:#86efac;white-space:nowrap;">${formatVND(item.amount)}</td>
+            <td><span class="status-chip ${cls}">${escapeHtml(item.status)}</span></td>
+            <td style="color:#cbd5e1;max-width:220px;">${escapeHtml(noteText)}</td>
+            <td style="color:#94a3b8;white-space:nowrap;font-size:0.82rem;">${escapeHtml(item.createdAt || "")}</td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="copy-mini-btn" onclick="copyText('${safeCode}', this)">Copy</button>
+              ${item.status === "Chưa dùng" ? `<button type="button" class="copy-mini-btn" style="border-color:#facc15;color:#fde047;" onclick="markCodeGiven('${safeCode}')">Giao khách</button>` : ""}
+              ${item.status !== "Đã dùng" ? `<button type="button" class="btn-danger-mini" onclick="deleteAdminCode('${safeCode}')">Xóa</button>` : ""}
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    async function markCodeGiven(code) {
+      const buyer = prompt(`Nhập tên / SĐT Zalo khách mua mã ${code}:`, "");
+      if (buyer === null) return;
+      const buyerNote = buyer.trim() || "Đã giao qua Zalo";
+
+      const updateLocal = (list) => {
+        const found = list.find((c) => c.code === code);
+        if (found) {
+          found.status = "Đã giao";
+          found.note = buyerNote;
+        }
+      };
+      updateLocal(adminCodesCache);
+      const reg = getRegistry();
+      updateLocal(reg.adminCodes);
+      saveRegistry(reg);
+
+      if (GOOGLE_SCRIPT_URL) {
+        await callGoogleScript({
+          action: "admin_update_code",
+          adminHash: ADMIN_AUTH_HASH,
+          code,
+          status: "Đã giao",
+          note: buyerNote
+        });
+      }
+
+      playSound("click");
+      renderAdminCodesTable();
+    }
+
+    async function deleteAdminCode(code) {
+      if (!confirm(`Xóa mã ${code} khỏi kho quản lý?`)) return;
+      adminCodesCache = adminCodesCache.filter((c) => c.code !== code);
+      const reg = getRegistry();
+      reg.adminCodes = reg.adminCodes.filter((c) => c.code !== code);
+      saveRegistry(reg);
+
+      if (GOOGLE_SCRIPT_URL) {
+        await callGoogleScript({
+          action: "admin_update_code",
+          adminHash: ADMIN_AUTH_HASH,
+          code,
+          deleteCode: true
+        });
+      }
+
+      playSound("click");
+      renderAdminCodesTable();
+    }
+
+    function quickCopyNextUnusedCode() {
+      const next = adminCodesCache.find((c) => c.status === "Chưa dùng");
+      const fb = document.getElementById("adminActionFeedback");
+      if (!next) {
+        fb.style.color = "#fda4af";
+        fb.textContent = "⚠️ Kho mã chưa dùng đã hết! Hãy nhập số lượng N và tạo thêm mã mới ngay.";
+        playSound("error");
+        return;
+      }
+      copyText(next.code);
+      playSound("coin");
+      fb.style.color = "#fde047";
+      fb.textContent = `📋 Đã copy nhanh mã chưa dùng: ${next.code} (${formatVND(next.amount)}) — Bạn có thể dán gửi Zalo và bấm "Giao khách"!`;
+    }
+
+    function renderAdminPlayersTable() {
+      const search = (document.getElementById("playerSearchInput").value || "").trim().toLowerCase();
+      const tbody = document.getElementById("adminPlayersTbody");
+
+      const filtered = adminPlayersCache.filter((p) => {
+        if (!search) return true;
+        return (
+          String(p.name || "").toLowerCase().includes(search) ||
+          String(p.dob || "").toLowerCase().includes(search) ||
+          String(p.status || "").toLowerCase().includes(search)
+        );
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:24px;">Chưa có dữ liệu người chơi nào được ghi nhận.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.slice().reverse().map((p) => `
+        <tr>
+          <td>${escapeHtml(p.stt)}</td>
+          <td style="font-weight:700;color:#e0f2fe;">${escapeHtml(p.name)}</td>
+          <td>${escapeHtml(p.dob)}</td>
+          <td style="font-weight:800;color:#fde047;">Lượt ${escapeHtml(p.attempt)}</td>
+          <td>${escapeHtml(p.status)}</td>
+          <td style="color:#94a3b8;font-size:0.82rem;white-space:nowrap;">${escapeHtml(p.time)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function downloadCSV(filename, headers, rows) {
+      const esc = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+      const csvLines = [headers.map(esc).join(","), ...rows.map((r) => r.map(esc).join(","))];
+      const blob = new Blob(["\uFEFF" + csvLines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCodesCSV() {
+      const rows = adminCodesCache.map((c, i) => [
+        i + 1, c.code, c.amount, c.status, c.note || "", c.usedBy || "", c.createdAt || "", c.usedAt || ""
+      ]);
+      downloadCSV(
+        "Kho_Ma_Nap_Xu_Mat_Ma_Hinh_Hoc.csv",
+        ["STT", "Ma Nap Xu", "Menh Gia (VND)", "Trang Thai", "Ghi Chu / Nguoi Mua", "Nguoi Kich Hoat", "Thoi Gian Tao", "Thoi Gian Kich Hoat"],
+        rows
+      );
+    }
+
+    function exportPlayersCSV() {
+      const rows = adminPlayersCache.map((p) => [p.stt, p.name, p.dob, p.attempt, p.status, p.time]);
+      downloadCSV(
+        "Danh_Sach_Nguoi_Choi_Mat_Ma_Hinh_Hoc.csv",
+        ["STT", "Ho va Ten", "Ngay Sinh", "Luot Thu", "Trang Thai", "Thoi Gian"],
+        rows
+      );
+    }
+
+    // =========================================================================
+    // KIỂM TRA MẬT MÃ MỞ KHÓA CĂN PHÒNG
     // =========================================================================
     function submitRoomCode(e) {
       e.preventDefault();
@@ -1447,7 +2910,6 @@
 
       let isCorrect = false;
       if (room.isDynamicDob) {
-        // PHÒNG 12: CHỈ CHẤP NHẬN DUY NHẤT ĐỊNH DẠNG 8 CHỮ SỐ DDMMYYYY (VD: 15082015)
         isCorrect = rawInput.trim() === state.player.dobCode;
       } else {
         const normalized = rawInput.replace(/\s+/g, "");
@@ -1465,9 +2927,7 @@
       errEl.textContent = "";
       playSound("unlock");
 
-      if (!state.completed.includes(room.id)) {
-        state.completed.push(room.id);
-      }
+      if (!state.completed.includes(room.id)) state.completed.push(room.id);
       if (room.id + 1 > state.unlockedUpTo && room.id < GAME_ROOMS.length) {
         state.unlockedUpTo = room.id + 1;
       }
@@ -1489,15 +2949,12 @@
 
     function proceedAfterSuccess() {
       document.getElementById("successModal").classList.add("hidden");
-      if (currentRoomId < GAME_ROOMS.length) {
-        openRoom(currentRoomId + 1);
-      } else {
-        openMap();
-      }
+      if (currentRoomId < GAME_ROOMS.length) openRoom(currentRoomId + 1);
+      else openMap();
     }
 
     // =========================================================================
-    // MÀN HÌNH CHIẾN THẮNG & PHÁO HOA
+    // MÀN HÌNH CHIẾN THẮNG, PHÁO HOA & BÁO CÁO KẾT QUẢ VỀ EMAIL
     // =========================================================================
     function showVictoryScreen() {
       hideAllViews();
@@ -1508,8 +2965,26 @@
       const elapsedSec = Math.max(1, Math.round((Date.now() - (state.player.startTime || Date.now())) / 1000));
       const mins = Math.floor(elapsedSec / 60);
       const secs = elapsedSec % 60;
+      const durationText = `${mins} phút ${secs} giây`;
+
       document.getElementById("certTimeMeta").textContent =
-        `✔ Hoàn thành 12/12 Căn Phòng • Thời gian: ${mins} phút ${secs} giây`;
+        `✔ Hoàn thành 12/12 Căn Phòng • Thời gian: ${durationText}`;
+      document.getElementById("certWalletMeta").textContent =
+        `💰 Quỹ Trí Tuệ bảo toàn được: ${formatVND(state.balance)} • Số gợi ý đã dùng: ${state.totalHintsUsed}`;
+
+      sendEmailReport(
+        `[Mật Mã Hình Học] 🏆 HOÀN THÀNH 12/12 - ${state.player.name}`,
+        {
+          Ho_Ten_Nguoi_Choi: state.player.name,
+          Ngay_Sinh: state.player.dobFormatted || state.player.dobCode,
+          Luot_Choi_Thu: state.player.attemptNumber || 1,
+          Thoi_Gian_Hoan_Thanh: durationText,
+          Quy_Tri_Tue_Con_Lai: formatVND(state.balance),
+          Tong_So_Goi_Y_Da_Dung: state.totalHintsUsed,
+          Thoi_Diem_Ve_Dich: new Date().toLocaleString("vi-VN")
+        }
+      );
+
       startFireworks();
     }
 
@@ -1537,13 +3012,7 @@
         for (let i = 0; i < 42; i++) {
           const angle = (Math.PI * 2 * i) / 42;
           const speed = Math.random() * 4.5 + 1.5;
-          particles.push({
-            x: cx, y: cy,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            life: 1,
-            color
-          });
+          particles.push({ x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 1, color });
         }
       }
 
@@ -1558,10 +3027,7 @@
           p.y += p.vy;
           p.vy += 0.05;
           p.life -= 0.016;
-          if (p.life <= 0) {
-            particles.splice(i, 1);
-            continue;
-          }
+          if (p.life <= 0) { particles.splice(i, 1); continue; }
           ctx.globalAlpha = p.life;
           ctx.fillStyle = p.color;
           ctx.beginPath();
@@ -1576,25 +3042,22 @@
     }
 
     function stopFireworks() {
-      if (fwAnimId) {
-        cancelAnimationFrame(fwAnimId);
-        fwAnimId = null;
-      }
-      if (fwResizeHandler) {
-        window.removeEventListener("resize", fwResizeHandler);
-        fwResizeHandler = null;
-      }
+      if (fwAnimId) { cancelAnimationFrame(fwAnimId); fwAnimId = null; }
+      if (fwResizeHandler) { window.removeEventListener("resize", fwResizeHandler); fwResizeHandler = null; }
       const canvas = document.getElementById("fireworksCanvas");
       if (canvas) canvas.classList.add("hidden");
     }
 
     function resetGame() {
-      if (!confirm("Bạn muốn xóa tiến trình hiện tại và đăng nhập người chơi mới?")) return;
+      if (!confirm("Bạn muốn thoát phiên hiện tại và quay lại màn hình đăng ký? (Lưu ý: số lượt chơi miễn phí vẫn được hệ thống ghi nhớ)")) return;
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       state.player = null;
+      state.balance = STARTING_GIFT_VND;
+      state.totalHintsUsed = 0;
       state.unlockedUpTo = 1;
       state.completed = [];
       state.foundByRoom = {};
+      state.unlockedHintsByRoom = {};
       hideAllViews();
       updateHeader();
       document.getElementById("loginForm").reset();
@@ -1604,15 +3067,21 @@
     }
 
     // =========================================================================
-    // KHỞI CHẠY
+    // KHỞI CHẠY (HỖ TRỢ TRUY CẬP NHANH ?admin=1)
     // =========================================================================
     function bootApp() {
       syncDaysInMonth();
       if (!hasGameData()) {
         showSystemAlert("⚠️ Chưa tải được file gameData.js! Hãy đảm bảo file gameData.js nằm cùng thư mục gốc với index.html.");
+        return;
       }
       loadState();
-      if (state.player && hasGameData()) {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("admin") === "1") {
+        openAdminLoginModal();
+        return;
+      }
+      if (state.player) {
         openMap();
       }
     }
