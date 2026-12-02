@@ -44,7 +44,7 @@
       flex-wrap: wrap;
       gap: 12px;
       padding: 14px 24px;
-      background: rgba(10, 24, 48, 0.88);
+      background: rgba(10, 24, 48, 0.9);
       border-bottom: 2px solid rgba(56, 189, 248, 0.25);
       position: sticky;
       top: 0;
@@ -122,6 +122,19 @@
       padding: 24px 18px 60px;
     }
 
+    .system-alert {
+      max-width: 600px;
+      margin: 0 auto 18px;
+      background: rgba(239, 68, 68, 0.18);
+      border: 2px solid #f87171;
+      color: #fecaca;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: center;
+    }
+
     /* ===== LOGIN SCREEN ===== */
     .login-card {
       max-width: 600px;
@@ -182,13 +195,23 @@
       padding: 13px 16px;
       border-radius: 14px;
       border: 2px solid #334155;
-      background: #0b1629;
-      color: #fff;
+      background-color: #0b1629;
+      color: #ffffff;
       font-family: inherit;
       font-size: 1rem;
       font-weight: 700;
       outline: none;
       transition: border-color 0.2s;
+    }
+
+    .select-input {
+      color-scheme: dark;
+      cursor: pointer;
+    }
+
+    .select-input option {
+      background-color: #0b1629;
+      color: #ffffff;
     }
 
     .text-input:focus, .select-input:focus {
@@ -199,6 +222,19 @@
       display: grid;
       grid-template-columns: 1fr 1fr 1.2fr;
       gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .dob-row { grid-template-columns: 1fr; }
+    }
+
+    .form-error {
+      color: #fda4af;
+      font-size: 0.92rem;
+      font-weight: 700;
+      min-height: 22px;
+      margin-bottom: 10px;
+      text-align: left;
     }
 
     .primary-btn {
@@ -523,6 +559,7 @@
 
     .lock-input {
       flex: 1;
+      min-width: 0;
       padding: 13px 16px;
       border-radius: 14px;
       border: 2px solid #38bdf8;
@@ -546,6 +583,7 @@
       font-size: 1.15rem;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
       transition: transform 0.15s;
     }
 
@@ -678,12 +716,14 @@
         <div class="energy-bar"><div class="energy-fill" id="energyFill"></div></div>
         <span id="energyText" style="font-size:0.86rem;font-weight:800;color:#fde047;">0%</span>
       </div>
-      <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()">🔊 Âm thanh</button>
-      <button class="icon-btn" onclick="resetGame()">🔄 Chơi mới</button>
+      <button type="button" class="icon-btn" id="soundToggleBtn" onclick="toggleSound()">🔊 Âm thanh</button>
+      <button type="button" class="icon-btn" onclick="resetGame()">🔄 Chơi mới</button>
     </div>
   </header>
 
   <main class="container">
+    <div id="systemAlert" class="system-alert hidden"></div>
+
     <!-- 1. MÀN HÌNH ĐĂNG NHẬP -->
     <section id="loginView">
       <div class="login-card">
@@ -696,18 +736,131 @@
         <form id="loginForm" onsubmit="handleLogin(event)">
           <div class="form-group">
             <label for="playerNameInput">Họ và tên Người Hùng</label>
-            <input id="playerNameInput" class="text-input" type="text" placeholder="Ví dụ: Nguyễn Minh Khôi" required maxlength="50" />
+            <input id="playerNameInput" class="text-input" type="text" placeholder="Ví dụ: Nguyễn Minh Khôi" required maxlength="50" autocomplete="name" />
           </div>
 
           <div class="form-group">
-            <label>Ngày – Tháng – Năm sinh</label>
+            <label for="dobDay">Ngày – Tháng – Năm sinh</label>
             <div class="dob-row">
-              <select id="dobDay" class="select-input" required></select>
-              <select id="dobMonth" class="select-input" required></select>
-              <select id="dobYear" class="select-input" required></select>
+              <select id="dobDay" class="select-input" aria-label="Ngày sinh" required>
+                <option value="">Ngày</option>
+                <option value="01">Ngày 01</option>
+                <option value="02">Ngày 02</option>
+                <option value="03">Ngày 03</option>
+                <option value="04">Ngày 04</option>
+                <option value="05">Ngày 05</option>
+                <option value="06">Ngày 06</option>
+                <option value="07">Ngày 07</option>
+                <option value="08">Ngày 08</option>
+                <option value="09">Ngày 09</option>
+                <option value="10">Ngày 10</option>
+                <option value="11">Ngày 11</option>
+                <option value="12">Ngày 12</option>
+                <option value="13">Ngày 13</option>
+                <option value="14">Ngày 14</option>
+                <option value="15">Ngày 15</option>
+                <option value="16">Ngày 16</option>
+                <option value="17">Ngày 17</option>
+                <option value="18">Ngày 18</option>
+                <option value="19">Ngày 19</option>
+                <option value="20">Ngày 20</option>
+                <option value="21">Ngày 21</option>
+                <option value="22">Ngày 22</option>
+                <option value="23">Ngày 23</option>
+                <option value="24">Ngày 24</option>
+                <option value="25">Ngày 25</option>
+                <option value="26">Ngày 26</option>
+                <option value="27">Ngày 27</option>
+                <option value="28">Ngày 28</option>
+                <option value="29">Ngày 29</option>
+                <option value="30">Ngày 30</option>
+                <option value="31">Ngày 31</option>
+              </select>
+              <select id="dobMonth" class="select-input" aria-label="Tháng sinh" onchange="syncDaysInMonth()" required>
+                <option value="">Tháng</option>
+                <option value="01">Tháng 01</option>
+                <option value="02">Tháng 02</option>
+                <option value="03">Tháng 03</option>
+                <option value="04">Tháng 04</option>
+                <option value="05">Tháng 05</option>
+                <option value="06">Tháng 06</option>
+                <option value="07">Tháng 07</option>
+                <option value="08">Tháng 08</option>
+                <option value="09">Tháng 09</option>
+                <option value="10">Tháng 10</option>
+                <option value="11">Tháng 11</option>
+                <option value="12">Tháng 12</option>
+              </select>
+              <select id="dobYear" class="select-input" aria-label="Năm sinh" onchange="syncDaysInMonth()" required>
+                <option value="">Năm sinh</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+                <option value="2019">2019</option>
+                <option value="2018">2018</option>
+                <option value="2017">2017</option>
+                <option value="2016">2016</option>
+                <option value="2015">2015</option>
+                <option value="2014">2014</option>
+                <option value="2013">2013</option>
+                <option value="2012">2012</option>
+                <option value="2011">2011</option>
+                <option value="2010">2010</option>
+                <option value="2009">2009</option>
+                <option value="2008">2008</option>
+                <option value="2007">2007</option>
+                <option value="2006">2006</option>
+                <option value="2005">2005</option>
+                <option value="2004">2004</option>
+                <option value="2003">2003</option>
+                <option value="2002">2002</option>
+                <option value="2001">2001</option>
+                <option value="2000">2000</option>
+                <option value="1999">1999</option>
+                <option value="1998">1998</option>
+                <option value="1997">1997</option>
+                <option value="1996">1996</option>
+                <option value="1995">1995</option>
+                <option value="1994">1994</option>
+                <option value="1993">1993</option>
+                <option value="1992">1992</option>
+                <option value="1991">1991</option>
+                <option value="1990">1990</option>
+                <option value="1989">1989</option>
+                <option value="1988">1988</option>
+                <option value="1987">1987</option>
+                <option value="1986">1986</option>
+                <option value="1985">1985</option>
+                <option value="1984">1984</option>
+                <option value="1983">1983</option>
+                <option value="1982">1982</option>
+                <option value="1981">1981</option>
+                <option value="1980">1980</option>
+                <option value="1979">1979</option>
+                <option value="1978">1978</option>
+                <option value="1977">1977</option>
+                <option value="1976">1976</option>
+                <option value="1975">1975</option>
+                <option value="1974">1974</option>
+                <option value="1973">1973</option>
+                <option value="1972">1972</option>
+                <option value="1971">1971</option>
+                <option value="1970">1970</option>
+                <option value="1969">1969</option>
+                <option value="1968">1968</option>
+                <option value="1967">1967</option>
+                <option value="1966">1966</option>
+                <option value="1965">1965</option>
+                <option value="1964">1964</option>
+                <option value="1963">1963</option>
+                <option value="1962">1962</option>
+                <option value="1961">1961</option>
+                <option value="1960">1960</option>
+              </select>
             </div>
           </div>
 
+          <div id="loginError" class="form-error"></div>
           <button type="submit" class="primary-btn">⚡ Bắt Đầu Sứ Mệnh Giải Cứu</button>
         </form>
       </div>
@@ -726,7 +879,7 @@
     <section id="roomView" class="hidden">
       <div class="room-nav">
         <div class="room-title-bar">
-          <button class="icon-btn" onclick="openMap()">⬅ Bản đồ 12 phòng</button>
+          <button type="button" class="icon-btn" onclick="openMap()">⬅ Bản đồ 12 phòng</button>
           <h2 id="roomTitle">Phòng 01</h2>
           <span class="pill" id="roomShapeBadge">Hình Vuông</span>
         </div>
@@ -750,13 +903,7 @@
         </div>
 
         <div id="r12FinalClueBox" class="r12-final-clue hidden">
-          <img
-            src="images/phong12.png"
-            alt="Khoảnh khắc chào đời"
-            class="r12-photo"
-            onload="this.style.display='block'; document.getElementById('r12FallbackWrap').style.display='none';"
-            onerror="this.style.display='none'; document.getElementById('r12FallbackWrap').style.display='block';"
-          />
+          <img id="r12Photo" src="images/phong12.png" alt="Khoảnh khắc chào đời" class="r12-photo" />
           <div id="r12FallbackWrap"></div>
           <div class="r12-player-name" id="r12PlayerNameDisplay"></div>
         </div>
@@ -797,8 +944,8 @@
           Không chỉ làm chủ Hình học, đôi mắt quan sát tinh anh và trí tuệ suy luận sắc bén, bạn còn chạm được tới mật mã thiêng liêng nhất vũ trụ: <strong>yêu thương gia đình và trân trọng chính cuộc đời mình!</strong>
         </p>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-          <button class="primary-btn" style="max-width:260px;" onclick="openMap()">🗺️ Xem lại 12 phòng</button>
-          <button class="icon-btn" style="padding:14px 22px;font-size:1rem;" onclick="resetGame()">🔄 Bắt đầu hành trình mới</button>
+          <button type="button" class="primary-btn" style="max-width:260px;" onclick="openMap()">🗺️ Xem lại 12 phòng</button>
+          <button type="button" class="icon-btn" style="padding:14px 22px;font-size:1rem;" onclick="resetGame()">🔄 Bắt đầu hành trình mới</button>
         </div>
       </div>
     </section>
@@ -810,7 +957,7 @@
       <div class="modal-emoji">🎉🔓</div>
       <h2 id="modalTitle">Mở Khóa Thành Công!</h2>
       <p id="modalMessage"></p>
-      <button class="primary-btn" id="modalNextBtn" onclick="proceedAfterSuccess()">Tiếp tục hành trình ➡</button>
+      <button type="button" class="primary-btn" id="modalNextBtn" onclick="proceedAfterSuccess()">Tiếp tục hành trình ➡</button>
     </div>
   </div>
 
@@ -832,51 +979,649 @@
     let currentHintStep = 0;
     let toastTimer = null;
     let audioCtx = null;
+    let fwAnimId = null;
+    let fwResizeHandler = null;
 
     // =========================================================================
-    // HỆ THỐNG ÂM THANH TỔNG HỢP (WEB AUDIO API - KHÔNG CẦN FILE RỜI)
+    // KIỂM TRA FILE DỮ LIỆU & NGÀY HỢP LỆ
+    // =========================================================================
+    function hasGameData() {
+      return typeof GAME_ROOMS !== "undefined" && Array.isArray(GAME_ROOMS) && GAME_ROOMS.length > 0;
+    }
+
+    function showSystemAlert(message) {
+      const el = document.getElementById("systemAlert");
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove("hidden");
+    }
+
+    function getMaxDaysInMonth(monthNum, yearNum) {
+      if (!monthNum) return 31;
+      const y = yearNum || 2020; // mặc định năm nhuận nếu chưa chọn năm để vẫn chọn được 29/02
+      return new Date(y, monthNum, 0).getDate();
+    }
+
+    function syncDaysInMonth() {
+      const dSel = document.getElementById("dobDay");
+      const mVal = parseInt(document.getElementById("dobMonth").value, 10);
+      const yVal = parseInt(document.getElementById("dobYear").value, 10);
+      if (!dSel) return;
+
+      const maxDay = getMaxDaysInMonth(mVal, yVal);
+      const currentDay = parseInt(dSel.value, 10);
+
+      Array.from(dSel.options).forEach((opt) => {
+        const val = parseInt(opt.value, 10);
+        if (!val) return;
+        opt.disabled = val > maxDay;
+        opt.hidden = val > maxDay;
+      });
+
+      if (currentDay && currentDay > maxDay) {
+        dSel.value = "";
+      }
+    }
+
+    // =========================================================================
+    // HỆ THỐNG ÂM THANH TỔNG HỢP (WEB AUDIO API - AN TOÀN MỌI TRÌNH DUYỆT)
     // =========================================================================
     function getAudioCtx() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) audioCtx = new AudioContext();
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) audioCtx = new AudioContextClass();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
       }
-      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
-      return audioCtx;
     }
 
     function playSound(type) {
       if (!state.soundOn) return;
-      const ctx = getAudioCtx();
-      if (!ctx) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
 
-      const now = ctx.currentTime;
-
-      if (type === "click") {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(now); osc.stop(now + 0.12);
-      } else if (type === "static") {
-        // Tiếng xè ngắn rồi im bặt cho chiếc tai nghe hỏng ở Phòng 11
-        const bufferSize = ctx.sampleRate * 0.35;
-        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize) * 0.25;
+        if (type === "click") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } else if (type === "static") {
+          // Tiếng xè ngắn rồi im bặt cho chiếc tai nghe hỏng ở Phòng 11
+          const bufferSize = Math.max(1, Math.floor(ctx.sampleRate * 0.35));
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize) * 0.25;
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          noise.connect(ctx.destination);
+          noise.start(now);
+        } else if (type === "error") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.22);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === "unlock") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.16, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.32);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.33);
+          });
         }
-        const noise = ctx.createBufferSource();
-        noise.buffer = buffer;
-        noise.connect(ctx.destination);
-        noise.start(now);
-      } else if (type === "error") {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(210, now);
-        osc.frequency.linearRampToValueAtTime
+      } catch (e) {
+        // Bỏ qua lỗi audio trên trình duyệt chặn tự phát âm thanh
+      }
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      saveState();
+      document.getElementById("soundToggleBtn").textContent = state.soundOn ? "🔊 Âm thanh" : "🔇 Đã tắt";
+    }
+
+    // =========================================================================
+    // LƯU & ĐỌC TIẾN TRÌNH
+    // =========================================================================
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.player && parsed.player.name && /^\d{8}$/.test(String(parsed.player.dobCode || ""))) {
+          state.player = parsed.player;
+          state.unlockedUpTo = Number.isInteger(parsed.unlockedUpTo) && parsed.unlockedUpTo >= 1 ? parsed.unlockedUpTo : 1;
+          state.completed = Array.isArray(parsed.completed) ? parsed.completed : [];
+          state.foundByRoom = parsed.foundByRoom && typeof parsed.foundByRoom === "object" ? parsed.foundByRoom : {};
+          state.soundOn = typeof parsed.soundOn === "boolean" ? parsed.soundOn : true;
+        }
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // ĐĂNG NHẬP & CHUYỂN MÀN HÌNH
+    // =========================================================================
+    function handleLogin(e) {
+      e.preventDefault();
+      const errEl = document.getElementById("loginError");
+      errEl.textContent = "";
+
+      if (!hasGameData()) {
+        errEl.textContent = "Không tải được file gameData.js! Hãy kiểm tra file gameData.js nằm cùng thư mục với index.html.";
+        return;
+      }
+
+      const name = document.getElementById("playerNameInput").value.trim();
+      const d = document.getElementById("dobDay").value;
+      const m = document.getElementById("dobMonth").value;
+      const y = document.getElementById("dobYear").value;
+
+      if (!name || !d || !m || !y) {
+        errEl.textContent = "Vui lòng nhập đầy đủ họ tên và ngày, tháng, năm sinh!";
+        return;
+      }
+
+      const maxDay = getMaxDaysInMonth(parseInt(m, 10), parseInt(y, 10));
+      if (parseInt(d, 10) > maxDay) {
+        errEl.textContent = `Tháng ${m} năm ${y} chỉ có tối đa ${maxDay} ngày!`;
+        return;
+      }
+
+      // Định dạng duy nhất 8 chữ số DDMMYYYY (ví dụ: 15082015)
+      const dobCode = `${d}${m}${y}`;
+      state.player = { name, dobCode, startTime: Date.now() };
+      state.unlockedUpTo = 1;
+      state.completed = [];
+      state.foundByRoom = {};
+      saveState();
+
+      playSound("unlock");
+      openMap();
+    }
+
+    function updateHeader() {
+      const topbar = document.getElementById("topbar");
+      if (!state.player) {
+        topbar.classList.add("hidden");
+        return;
+      }
+      topbar.classList.remove("hidden");
+      document.getElementById("heroNamePill").textContent = `🦸 ${state.player.name}`;
+      const totalRooms = hasGameData() ? GAME_ROOMS.length : 12;
+      const pct = Math.min(100, Math.round((state.completed.length / totalRooms) * 100));
+      document.getElementById("energyFill").style.width = `${pct}%`;
+      document.getElementById("energyText").textContent = `${pct}%`;
+      document.getElementById("soundToggleBtn").textContent = state.soundOn ? "🔊 Âm thanh" : "🔇 Đã tắt";
+    }
+
+    function hideAllViews() {
+      ["loginView", "mapView", "roomView", "victoryView"].forEach((id) => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      stopFireworks();
+    }
+
+    function openMap() {
+      if (!hasGameData()) {
+        showSystemAlert("⚠️ Không tải được dữ liệu game (gameData.js). Hãy kiểm tra lại file gameData.js trên GitHub!");
+        return;
+      }
+      hideAllViews();
+      updateHeader();
+      document.getElementById("mapView").classList.remove("hidden");
+      document.getElementById("mapGreeting").innerHTML =
+        `Chào Người Hùng <strong>${escapeHtml(state.player.name)}</strong>! Hãy mở lần lượt từng cánh cửa bí ẩn để cứu lấy Trái Đất.`;
+
+      const container = document.getElementById("tiersContainer");
+      container.innerHTML = "";
+
+      const tiers = [
+        { id: 1, label: "🌟 Tầng 1: Hành Lang Khởi Nguyên (Phòng 01 – 04)" },
+        { id: 2, label: "⚡ Tầng 2: Khu Vực Kỹ Thuật Hình Học (Phòng 05 – 08)" },
+        { id: 3, label: "🔥 Tầng 3: Vùng Lõi Tối Thượng (Phòng 09 – 12)" }
+      ];
+
+      tiers.forEach((tier) => {
+        const sec = document.createElement("div");
+        sec.className = "tier-section";
+        sec.innerHTML = `<div class="tier-title">${tier.label}</div>`;
+        const grid = document.createElement("div");
+        grid.className = "doors-grid";
+
+        GAME_ROOMS.filter((r) => r.tier === tier.id).forEach((room) => {
+          const isDone = state.completed.includes(room.id);
+          const isUnlocked = room.id <= state.unlockedUpTo || isDone;
+          const card = document.createElement("div");
+          card.className = `door-card ${isDone ? "completed" : isUnlocked ? "unlocked" : "locked"}`;
+          card.innerHTML = `
+            <div class="door-icon">${isDone ? "🔓" : isUnlocked ? (room.id === 12 ? "💛" : "🚪") : "🔒"}</div>
+            <div class="door-num">Ô Cửa ${String(room.id).padStart(2, "0")}</div>
+            <div class="door-name">${room.title.replace(/^Phòng \d+:\s*/, "")}</div>
+            <span class="door-badge">${isDone ? "✔ Đã phá khóa" : room.shapeBadge}</span>
+          `;
+          if (isUnlocked) {
+            card.onclick = () => openRoom(room.id);
+          }
+          grid.appendChild(card);
+        });
+
+        sec.appendChild(grid);
+        container.appendChild(sec);
+      });
+    }
+
+    // =========================================================================
+    // XỬ LÝ ẢNH PHÒNG 12 (ƯU TIÊN images/phong12.png, TỰ DỰ PHÒNG SVG)
+    // =========================================================================
+    function setupRoom12Visual() {
+      const img = document.getElementById("r12Photo");
+      const fallback = document.getElementById("r12FallbackWrap");
+      if (!img || !fallback) return;
+
+      fallback.innerHTML = typeof ROOM12_FALLBACK_SVG !== "undefined" ? ROOM12_FALLBACK_SVG : "";
+
+      const showPhoto = () => {
+        img.style.display = "block";
+        fallback.style.display = "none";
+      };
+      const showFallback = () => {
+        img.style.display = "none";
+        fallback.style.display = "block";
+      };
+
+      img.onload = showPhoto;
+      img.onerror = showFallback;
+
+      if (img.complete) {
+        if (img.naturalWidth > 0) showPhoto();
+        else showFallback();
+      } else {
+        showFallback();
+      }
+    }
+
+    // =========================================================================
+    // HIỂN THỊ & TƯƠNG TÁC TRONG TỪNG CĂN PHÒNG
+    // =========================================================================
+    function openRoom(roomId) {
+      if (!hasGameData()) return;
+      const room = GAME_ROOMS.find((r) => r.id === roomId);
+      if (!room) return;
+
+      currentRoomId = roomId;
+      currentHintStep = 0;
+      if (!Array.isArray(state.foundByRoom[roomId])) {
+        state.foundByRoom[roomId] = [];
+      }
+
+      hideAllViews();
+      updateHeader();
+      document.getElementById("roomView").classList.remove("hidden");
+
+      document.getElementById("roomTitle").textContent = room.title;
+      document.getElementById("roomShapeBadge").textContent = room.shapeBadge;
+      document.getElementById("roomIntro").textContent = room.intro;
+
+      const codeInput = document.getElementById("codeInput");
+      codeInput.value = "";
+      document.getElementById("lockError").textContent = "";
+      document.getElementById("hintBox").classList.add("hidden");
+      document.getElementById("hintBox").textContent = "";
+      document.getElementById("clueToast").classList.add("hidden");
+
+      // Thiết lập đặc biệt cho Phòng 12 (ẩn hoàn toàn gợi ý & không tiết lộ định dạng)
+      const isRoom12 = Boolean(room.isDynamicDob);
+      document.getElementById("hintSection").classList.toggle("hidden", Boolean(room.hideHints));
+      document.getElementById("notebookPanel").classList.toggle("hidden", isRoom12);
+      document.getElementById("roomBottomGrid").style.gridTemplateColumns = isRoom12 ? "1fr" : "";
+      document.getElementById("lockPanelTitle").textContent = isRoom12 ? "💛 Ổ Khóa Cánh Cửa Cuối Cùng" : "🔐 Ổ Khóa Cánh Cửa";
+      codeInput.placeholder = isRoom12 ? "" : "Nhập mật mã...";
+      codeInput.setAttribute("inputmode", isRoom12 ? "numeric" : "text");
+      document.getElementById("r12SpecialArea").classList.toggle("hidden", !isRoom12);
+
+      if (isRoom12) {
+        setupRoom12Visual();
+        document.getElementById("r12PlayerNameDisplay").textContent = state.player.name;
+      }
+
+      renderRoomState();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderRoomState() {
+      const room = GAME_ROOMS.find((r) => r.id === currentRoomId);
+      if (!room) return;
+      const found = state.foundByRoom[currentRoomId] || [];
+
+      document.getElementById("svgStage").innerHTML = room.renderSVG(found, state.player);
+
+      const total = room.requiredClues.length;
+      const doneCount = room.requiredClues.filter((c) => found.includes(c)).length;
+      document.getElementById("clueProgressPill").textContent = `Manh mối: ${doneCount}/${total}`;
+
+      if (room.isDynamicDob) {
+        document.getElementById("r12LetterBox").classList.toggle("hidden", !found.includes("silhouette"));
+        document.getElementById("r12FinalClueBox").classList.toggle("hidden", !found.includes("heart"));
+      } else {
+        document.getElementById("notebookCount").textContent = `${doneCount}/${total} đã tìm thấy`;
+        const list = document.getElementById("clueList");
+        list.innerHTML = "";
+        if (doneCount === 0) {
+          list.innerHTML = `<li class="clue-empty">Chưa có manh mối nào. Hãy bấm vào các đồ vật phát sáng trong phòng để khám phá!</li>`;
+        } else {
+          room.requiredClues.forEach((key) => {
+            if (found.includes(key)) {
+              const li = document.createElement("li");
+              li.className = "clue-item";
+              li.innerHTML = room.cluesInfo[key];
+              list.appendChild(li);
+            }
+          });
+        }
+      }
+    }
+
+    function showToast(htmlMsg) {
+      const toast = document.getElementById("clueToast");
+      toast.innerHTML = htmlMsg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 4800);
+    }
+
+    function inspectClue(clueKey) {
+      const room = GAME_ROOMS.find((r) => r.id === currentRoomId);
+      if (!room) return;
+
+      const found = state.foundByRoom[currentRoomId] || [];
+      if (!found.includes(clueKey)) {
+        found.push(clueKey);
+        state.foundByRoom[currentRoomId] = found;
+        saveState();
+      }
+
+      playSound(room.id === 11 && clueKey === "headphone" ? "static" : "click");
+      renderRoomState();
+
+      if (room.isDynamicDob) {
+        if (clueKey === "silhouette") {
+          showToast("✨ Hãy đọc bức thư bên dưới và chạm vào Trái Tim Ánh Sáng...");
+        } else if (clueKey === "heart") {
+          const box = document.getElementById("r12FinalClueBox");
+          if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      } else if (room.cluesInfo[clueKey]) {
+        showToast(room.cluesInfo[clueKey]);
+      }
+    }
+
+    function inspectDecoy(decoyKey) {
+      const room = GAME_ROOMS.find((r) => r.id === currentRoomId);
+      if (!room || !room.decoys || !room.decoys[decoyKey]) return;
+      playSound("click");
+      showToast(room.decoys[decoyKey]);
+    }
+
+    function revealNextHint() {
+      const room = GAME_ROOMS.find((r) => r.id === currentRoomId);
+      if (!room || room.hideHints) return;
+
+      const found = state.foundByRoom[currentRoomId] || [];
+      const doneCount = room.requiredClues.filter((c) => found.includes(c)).length;
+      const hintBox = document.getElementById("hintBox");
+      hintBox.classList.remove("hidden");
+
+      if (doneCount < room.requiredClues.length) {
+        hintBox.innerHTML = `🔎 <strong>Mẹo khám phá:</strong> Bạn mới tìm được ${doneCount}/${room.requiredClues.length} manh mối! Hãy bấm vào các đồ vật đang phát sáng lấp lánh trên tranh trước nhé.`;
+        playSound("click");
+        return;
+      }
+
+      if (currentHintStep < room.hints.length) {
+        currentHintStep++;
+      }
+      const lines = room.hints.slice(0, currentHintStep).map((h, i) => `<strong>Gợi ý ${i + 1}:</strong> ${h}`);
+      hintBox.innerHTML = lines.join("<br/>");
+      playSound("click");
+    }
+
+    // =========================================================================
+    // KIỂM TRA MẬT MÃ MỞ KHÓA
+    // =========================================================================
+    function submitRoomCode(e) {
+      e.preventDefault();
+      const room = GAME_ROOMS.find((r) => r.id === currentRoomId);
+      if (!room) return;
+
+      const rawInput = document.getElementById("codeInput").value;
+      const errEl = document.getElementById("lockError");
+
+      if (!rawInput.trim()) {
+        errEl.textContent = "Bạn chưa nhập mật mã!";
+        playSound("error");
+        return;
+      }
+
+      let isCorrect = false;
+      if (room.isDynamicDob) {
+        // PHÒNG 12: CHỈ CHẤP NHẬN DUY NHẤT ĐỊNH DẠNG 8 CHỮ SỐ DDMMYYYY (VD: 15082015)
+        isCorrect = rawInput.trim() === state.player.dobCode;
+      } else {
+        const normalized = rawInput.replace(/\s+/g, "");
+        isCorrect = verifyEncodedAnswer(normalized, room.encodedAnswer, Boolean(room.allowDecimalComma));
+      }
+
+      if (!isCorrect) {
+        playSound("error");
+        errEl.textContent = room.isDynamicDob
+          ? "Cánh cửa vẫn chưa mở... Hãy lắng lại và suy ngẫm thêm."
+          : "Chưa đúng mật mã rồi! Hãy kiểm tra lại phép tính hoặc các manh mối nhé.";
+        return;
+      }
+
+      errEl.textContent = "";
+      playSound("unlock");
+
+      if (!state.completed.includes(room.id)) {
+        state.completed.push(room.id);
+      }
+      if (room.id + 1 > state.unlockedUpTo && room.id < GAME_ROOMS.length) {
+        state.unlockedUpTo = room.id + 1;
+      }
+      saveState();
+      updateHeader();
+
+      if (room.id === 12) {
+        showVictoryScreen();
+      } else {
+        const msg = room.successMsg.replace(/\{name\}/g, escapeHtml(state.player.name));
+        document.getElementById("modalTitle").textContent = `🔓 Đã Mở ${room.title}!`;
+        document.getElementById("modalMessage").innerHTML = msg;
+        const nextBtn = document.getElementById("modalNextBtn");
+        nextBtn.textContent = `Tiến vào Phòng ${String(room.id + 1).padStart(2, "0")} ➡`;
+        document.getElementById("successModal").classList.remove("hidden");
+        nextBtn.focus();
+      }
+    }
+
+    function proceedAfterSuccess() {
+      document.getElementById("successModal").classList.add("hidden");
+      if (currentRoomId < GAME_ROOMS.length) {
+        openRoom(currentRoomId + 1);
+      } else {
+        openMap();
+      }
+    }
+
+    // =========================================================================
+    // MÀN HÌNH CHIẾN THẮNG & PHÁO HOA
+    // =========================================================================
+    function showVictoryScreen() {
+      hideAllViews();
+      updateHeader();
+      document.getElementById("victoryView").classList.remove("hidden");
+      document.getElementById("certPlayerName").textContent = state.player.name;
+
+      const elapsedSec = Math.max(1, Math.round((Date.now() - (state.player.startTime || Date.now())) / 1000));
+      const mins = Math.floor(elapsedSec / 60);
+      const secs = elapsedSec % 60;
+      document.getElementById("certTimeMeta").textContent =
+        `✔ Hoàn thành 12/12 Căn Phòng • Thời gian: ${mins} phút ${secs} giây`;
+      startFireworks();
+    }
+
+    function startFireworks() {
+      stopFireworks();
+      const canvas = document.getElementById("fireworksCanvas");
+      canvas.classList.remove("hidden");
+      const ctx = canvas.getContext("2d");
+
+      const resize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      };
+      resize();
+      fwResizeHandler = resize;
+      window.addEventListener("resize", fwResizeHandler);
+
+      const particles = [];
+      const colors = ["#fde047", "#38bdf8", "#22c55e", "#fb7185", "#c084fc", "#fb923c"];
+
+      function spawnBurst() {
+        const cx = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+        const cy = Math.random() * canvas.height * 0.45 + canvas.height * 0.08;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 42; i++) {
+          const angle = (Math.PI * 2 * i) / 42;
+          const speed = Math.random() * 4.5 + 1.5;
+          particles.push({
+            x: cx, y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            color
+          });
+        }
+      }
+
+      let frame = 0;
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (frame % 32 === 0) spawnBurst();
+        frame++;
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.05;
+          p.life -= 0.016;
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        fwAnimId = requestAnimationFrame(loop);
+      }
+      spawnBurst();
+      loop();
+    }
+
+    function stopFireworks() {
+      if (fwAnimId) {
+        cancelAnimationFrame(fwAnimId);
+        fwAnimId = null;
+      }
+      if (fwResizeHandler) {
+        window.removeEventListener("resize", fwResizeHandler);
+        fwResizeHandler = null;
+      }
+      const canvas = document.getElementById("fireworksCanvas");
+      if (canvas) canvas.classList.add("hidden");
+    }
+
+    function resetGame() {
+      if (!confirm("Bạn muốn xóa tiến trình hiện tại và đăng nhập người chơi mới?")) return;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state.player = null;
+      state.unlockedUpTo = 1;
+      state.completed = [];
+      state.foundByRoom = {};
+      hideAllViews();
+      updateHeader();
+      document.getElementById("loginForm").reset();
+      syncDaysInMonth();
+      document.getElementById("loginError").textContent = "";
+      document.getElementById("loginView").classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // KHỞI CHẠY
+    // =========================================================================
+    function bootApp() {
+      syncDaysInMonth();
+      if (!hasGameData()) {
+        showSystemAlert("⚠️ Chưa tải được file gameData.js! Hãy đảm bảo file gameData.js nằm cùng thư mục gốc với index.html.");
+      }
+      loadState();
+      if (state.player && hasGameData()) {
+        openMap();
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
