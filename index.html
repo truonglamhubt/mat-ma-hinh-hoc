@@ -269,6 +269,243 @@
       color: #e0f2fe;
     }
 
+
+    /* ===== COUNTDOWN TIMER PILL ===== */
+    .timer-pill {
+      background: rgba(14, 165, 233, 0.18);
+      border: 1.5px solid #38bdf8;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-family: 'Baloo 2', cursive;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.5px;
+      min-width: 96px;
+      justify-content: center;
+    }
+
+    .timer-pill.warn {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #f59e0b;
+      color: #fde047;
+    }
+
+    .timer-pill.danger {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: #ef4444;
+      color: #fecaca;
+      animation: timerPulse 1s infinite ease-in-out;
+    }
+
+    @keyframes timerPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(239, 68, 68, 0); }
+      50% { transform: scale(1.06); box-shadow: 0 0 14px rgba(239, 68, 68, 0.55); }
+    }
+
+    .wallet-pill.clickable {
+      cursor: pointer;
+    }
+
+    .wallet-pill.clickable:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+
+    /* ===== LEADERBOARD CARD & TABLE ===== */
+    .leaderboard-card {
+      max-width: 680px;
+      margin: 18px auto 0;
+      background: linear-gradient(160deg, rgba(16, 35, 64, 0.95), rgba(8, 18, 35, 0.98));
+      border: 2px solid rgba(250, 204, 21, 0.45);
+      border-radius: 24px;
+      padding: 22px 20px;
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.42);
+    }
+
+    .lb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .lb-header h2, .lb-header h3 {
+      font-size: 1.38rem;
+      color: #fde047;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-prizes-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .lb-prizes-strip { grid-template-columns: 1fr; }
+    }
+
+    .lb-prize-chip {
+      background: rgba(8, 18, 33, 0.85);
+      border: 1.5px solid rgba(250, 204, 21, 0.35);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .lb-prize-chip.p1 { border-color: #facc15; color: #fde047; background: rgba(250, 204, 21, 0.14); }
+    .lb-prize-chip.p2 { border-color: #cbd5e1; color: #e2e8f0; background: rgba(148, 163, 184, 0.14); }
+    .lb-prize-chip.p3 { border-color: #fb923c; color: #fed7aa; background: rgba(249, 115, 22, 0.14); }
+
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(8, 18, 33, 0.78);
+      border: 1.5px solid rgba(56, 189, 248, 0.22);
+      border-radius: 14px;
+      padding: 9px 13px;
+      transition: transform 0.15s;
+    }
+
+    .lb-row.rank-1 {
+      border-color: #facc15;
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.16), rgba(8, 18, 33, 0.86));
+    }
+
+    .lb-row.rank-2 {
+      border-color: #cbd5e1;
+      background: linear-gradient(90deg, rgba(203, 213, 225, 0.14), rgba(8, 18, 33, 0.86));
+    }
+
+    .lb-row.rank-3 {
+      border-color: #fb923c;
+      background: linear-gradient(90deg, rgba(251, 146, 60, 0.14), rgba(8, 18, 33, 0.86));
+    }
+
+    .lb-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .lb-rank-badge {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.05rem;
+      font-weight: 800;
+      min-width: 44px;
+      text-align: center;
+      color: #94a3b8;
+    }
+
+    .lb-row.rank-1 .lb-rank-badge { color: #fde047; font-size: 1.2rem; }
+    .lb-row.rank-2 .lb-rank-badge { color: #e2e8f0; font-size: 1.15rem; }
+    .lb-row.rank-3 .lb-rank-badge { color: #fdba74; font-size: 1.12rem; }
+
+    .lb-player-name {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lb-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lb-time-chip {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .lb-reward-chip {
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid #22c55e;
+      color: #86efac;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .lb-empty {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.92rem;
+      font-style: italic;
+      padding: 16px 8px;
+    }
+
+    /* ===== VICTORY REWARD BANNER ===== */
+    .cert-reward-banner {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.24), rgba(34, 197, 94, 0.2));
+      border: 2px solid #facc15;
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin: 14px auto 18px;
+      max-width: 560px;
+      color: #fef9c3;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.28);
+    }
+
+    .wallet-history-list {
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .wallet-tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(8, 18, 33, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .tx-pos { color: #86efac; font-weight: 800; white-space: nowrap; }
+    .tx-neg { color: #fda4af; font-weight: 800; white-space: nowrap; }
+
     /* ===== MAIN CONTAINER ===== */
     .container {
       max-width: 1120px;
@@ -1308,8 +1545,10 @@
     <div class="brand">🛡️ Mật Mã Không Gian Hình Học</div>
     <div class="hero-stats">
       <span class="pill hero-name-pill" id="heroNamePill">Người hùng</span>
-      <span class="wallet-pill" id="walletPill">💰 Quỹ: 100.000 VNĐ</span>
+      <span class="timer-pill" id="timerPill" title="Thời gian đếm ngược còn lại (30 phút)">⏱️ 30:00</span>
+      <button type="button" class="wallet-pill clickable" id="walletPill" onclick="openWalletHistoryModal()" title="Bấm xem lịch sử Ví số dư dùng chung">💰 Ví: 100.000 VNĐ</button>
       <button type="button" class="topup-btn" onclick="openTopupModal('manual')">💎 Nạp Xu</button>
+      <button type="button" class="icon-btn" onclick="openLeaderboardModal()" title="Xem Bảng Xếp Hạng Top 3">🏆 Xếp hạng</button>
       <div class="energy-wrap">
         <span style="font-size:0.84rem;font-weight:700;color:#86efac;">🌍</span>
         <div class="energy-bar"><div class="energy-fill" id="energyFill"></div></div>
@@ -1348,10 +1587,10 @@
             <strong>Quỹ Trí Tuệ 100.000 VNĐ</strong>. Nếu bận giữa chừng, hệ thống sẽ <strong>tự động lưu tiến trình</strong> để lần sau bạn đăng nhập lại chơi tiếp đúng căn phòng đang dừng!
           </p>
           <div class="rules-strip">
-            <div class="rule-chip">💡 Phòng 01–09: 10.000đ / gợi ý</div>
-            <div class="rule-chip">🔎 Phòng 10: 20.000đ / gợi ý</div>
-            <div class="rule-chip">🎧 Phòng 11: 50.000đ / gợi ý</div>
-            <div class="rule-chip">💛 Phòng 12 (Trái Tim): 100.000đ</div>
+            <div class="rule-chip">⏱️ Thời gian: 30 phút (+10p = 10.000đ)</div>
+            <div class="rule-chip">🏆 Top 3: +300k / +200k / +100k Ví</div>
+            <div class="rule-chip">💡 Gợi ý P1–9: 10k • P10: 20k</div>
+            <div class="rule-chip">🎧 P11: 50k • 💛 Trái Tim P12: 100k</div>
           </div>
         </div>
 
@@ -1519,6 +1758,23 @@
           <button type="button" class="admin-entry-btn" onclick="openAdminLoginModal()">⚙️ Đăng nhập Quản trị viên (Tạo &amp; Quản lý Mã Nạp Xu)</button>
         </div>
       </div>
+
+      <!-- BẢNG XẾP HẠNG CÔNG KHAI NGAY TRANG CHỦ (CHỈ HIỆN AVATAR + TÊN, KHÔNG HIỆN NĂM SINH) -->
+      <div class="leaderboard-card">
+        <div class="lb-header">
+          <h2>🏆 Bảng Vàng Tốc Độ (12/12 Căn Phòng)</h2>
+          <span style="font-size:0.82rem;color:#94a3b8;font-weight:700;">Xếp theo thời gian nhanh nhất</span>
+        </div>
+        <div class="lb-prizes-strip">
+          <div class="lb-prize-chip p1">🥇 Top 1: +300.000 VNĐ</div>
+          <div class="lb-prize-chip p2">🥈 Top 2: +200.000 VNĐ</div>
+          <div class="lb-prize-chip p3">🥉 Top 3: +100.000 VNĐ</div>
+        </div>
+        <div style="font-size:0.82rem;color:#a7f3d0;margin-bottom:10px;text-align:center;">
+          ✨ Thưởng Top 3 tự động cộng thẳng vào <strong>Ví tài khoản</strong> để dùng tiếp cho các ứng dụng giải đố khác!
+        </div>
+        <div id="loginLeaderboardList" class="lb-list"></div>
+      </div>
     </section>
 
     <!-- 2. BẢN ĐỒ 12 Ô CỬA BÍ ẨN -->
@@ -1606,12 +1862,20 @@
         <div class="cert-name" id="certPlayerName"></div>
         <div><span class="cert-meta" id="certTimeMeta"></span></div>
         <div><span class="cert-wallet-badge" id="certWalletMeta"></span></div>
+        <div id="certRewardBanner" class="cert-reward-banner hidden"></div>
         <p style="color:#fef3c7;line-height:1.75;font-size:1.05rem;max-width:540px;margin:0 auto 26px;">
           Không chỉ làm chủ Hình học, đôi mắt quan sát tinh anh và trí tuệ suy luận sắc bén, bạn còn chạm được tới mật mã thiêng liêng nhất vũ trụ: <strong>yêu thương gia đình và trân trọng chính cuộc đời mình!</strong>
         </p>
-        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:22px;">
           <button type="button" class="primary-btn" style="max-width:260px;" onclick="openMap()">🗺️ Xem lại 12 phòng</button>
           <button type="button" class="icon-btn" style="padding:14px 22px;font-size:1rem;" onclick="finishAndGoLogin()">🔄 Về màn hình chính</button>
+        </div>
+        <div style="text-align:left;border-top:1px solid rgba(250,204,21,0.3);padding-top:18px;">
+          <div class="lb-header" style="margin-bottom:10px;">
+            <h3>🏆 Bảng Xếp Hạng Nhanh Nhất</h3>
+            <span style="font-size:0.8rem;color:#94a3b8;">Top 1–3 tự động cộng thưởng Ví</span>
+          </div>
+          <div id="victoryLeaderboardList" class="lb-list"></div>
         </div>
       </div>
     </section>
@@ -1637,6 +1901,7 @@
         <div class="admin-tabs">
           <button type="button" class="admin-tab active" id="tabBtnCodes" onclick="switchAdminTab('codes')">🎟️ Kho Mã Nạp Xu (Tạo N mã)</button>
           <button type="button" class="admin-tab" id="tabBtnPlayers" onclick="switchAdminTab('players')">👥 Danh Sách Người Chơi</button>
+          <button type="button" class="admin-tab" id="tabBtnLeaderboard" onclick="switchAdminTab('leaderboard')">🏆 Bảng Xếp Hạng</button>
           <button type="button" class="admin-tab" id="tabBtnSync" onclick="switchAdminTab('sync')">☁️ Đồng Bộ Google Sheets</button>
         </div>
 
@@ -1729,6 +1994,29 @@
           </div>
         </div>
 
+        <!-- TAB MỚI: BẢNG XẾP HẠNG TRONG QUẢN TRỊ -->
+        <div id="adminTabLeaderboard" class="hidden">
+          <div class="toolbar-row">
+            <button type="button" class="icon-btn" onclick="exportLeaderboardCSV()">📥 Xuất Excel Bảng Xếp Hạng (CSV)</button>
+            <span style="font-size:0.85rem;color:#94a3b8;">Top 1: +300.000đ • Top 2: +200.000đ • Top 3: +100.000đ (không hiển thị năm sinh)</span>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Hạng</th>
+                  <th>Avatar</th>
+                  <th>Tên Người Hùng</th>
+                  <th>Thời gian 12 câu</th>
+                  <th>Thưởng Top 3 đã cộng</th>
+                  <th>Hoàn thành lúc</th>
+                </tr>
+              </thead>
+              <tbody id="adminLeaderboardTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
         <!-- TAB 3: ĐỒNG BỘ GOOGLE SHEETS -->
         <div id="adminTabSync" class="hidden">
           <div class="story-box" style="margin-bottom:14px;">
@@ -1751,6 +2039,59 @@
     </section>
   </main>
 
+
+
+  <!-- MODAL: HẾT 30 PHÚT -> MUA THÊM 10 PHÚT = 10.000 VNĐ -->
+  <div id="timeUpModal" class="modal-backdrop hidden">
+    <div class="modal-card rose-border">
+      <div class="modal-avatar-wrap" id="timeUpAvatar"></div>
+      <h2>⏰ Đã Hết Thời Gian Chơi!</h2>
+      <p id="timeUpMsg"></p>
+      <div class="modal-btn-row" style="flex-direction:column;gap:10px;">
+        <button type="button" class="btn-gold" id="buyExtraTimeBtn" style="padding:14px 20px;font-size:1.12rem;" onclick="buyExtraTime()">
+          ⏱️ Mua Thêm 10 Phút (-10.000 VNĐ)
+        </button>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="copy-mini-btn" style="padding:10px 16px;font-size:0.9rem;" onclick="openTopupFromTimeUp()">💎 Nạp thêm xu vào Ví</button>
+          <button type="button" class="btn-secondary" onclick="confirmSaveAndExitFromTimeUp()">💾 Lưu &amp; Thoát ra</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: XEM BẢNG XẾP HẠNG BẤT CỨ LÚC NÀO -->
+  <div id="leaderboardModal" class="modal-backdrop hidden">
+    <div class="modal-card gold-border" style="max-width:620px;">
+      <div class="modal-emoji">🏆✨</div>
+      <h2>Bảng Xếp Hạng 12 Căn Phòng</h2>
+      <div class="lb-prizes-strip">
+        <div class="lb-prize-chip p1">🥇 Top 1: +300.000đ</div>
+        <div class="lb-prize-chip p2">🥈 Top 2: +200.000đ</div>
+        <div class="lb-prize-chip p3">🥉 Top 3: +100.000đ</div>
+      </div>
+      <div id="modalLeaderboardList" class="lb-list" style="max-height:340px;overflow-y:auto;margin-bottom:16px;text-align:left;"></div>
+      <div class="modal-btn-row">
+        <button type="button" class="btn-secondary" onclick="closeLeaderboardModal()">Đóng lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LỊCH SỬ VÍ SỐ DƯ ẢO DÙNG CHUNG -->
+  <div id="walletHistoryModal" class="modal-backdrop hidden">
+    <div class="modal-card gold-border" style="max-width:560px;">
+      <div class="modal-avatar-wrap" id="walletModalAvatar"></div>
+      <h2>💰 Ví Tài Khoản Người Chơi</h2>
+      <div id="walletModalBalanceLine" style="font-family:'Baloo 2',cursive;font-size:1.6rem;font-weight:800;color:#fde047;margin-bottom:6px;"></div>
+      <p style="font-size:0.88rem;color:#a7f3d0;margin-bottom:14px;">
+        ✨ Số dư ví này được lưu tự động cho riêng tài khoản của bạn và có thể <strong>dùng tiếp cho các ứng dụng giải đố khác</strong> cùng hệ thống!
+      </p>
+      <div id="walletHistoryList" class="wallet-history-list"></div>
+      <div class="modal-btn-row">
+        <button type="button" class="btn-gold" onclick="closeWalletHistoryModal(); openTopupModal('manual');">💎 Nạp thêm xu</button>
+        <button type="button" class="btn-secondary" onclick="closeWalletHistoryModal()">Đóng</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL: XÁC NHẬN THOÁT & LƯU TIẾN TRÌNH -->
   <div id="exitSaveModal" class="modal-backdrop hidden">
@@ -1905,11 +2246,22 @@
     const STARTING_GIFT_VND = 100000;
     const MAX_FREE_PLAYS = 3;
 
+    // Cơ chế thời gian: 30 phút đếm ngược; hết giờ mua thêm 10 phút = 10.000 VNĐ
+    const INITIAL_TIME_LIMIT_MS = 30 * 60 * 1000;
+    const EXTRA_TIME_MS = 10 * 60 * 1000;
+    const EXTRA_TIME_COST_VND = 10000;
+
+    // Phần thưởng Top 3 Bảng Xếp Hạng (tự động cộng vào ví dùng chung các ứng dụng giải đố)
+    const TOP_REWARDS = [300000, 200000, 100000];
+
     // Dán link Web App Google Apps Script của bạn vào giữa 2 dấu ngoặc kép bên dưới:
     const GOOGLE_SCRIPT_URL = "";
 
-    const STORAGE_KEY = "mat_ma_hinh_hoc_session_v4";
-    const PROGRESS_MAP_KEY = "mat_ma_hinh_hoc_progress_map_v4"; // Lưu lịch sử từng người chơi theo Họ tên + Ngày sinh
+    // Khóa Ví Tài Khoản DÙNG CHUNG cho tất cả các ứng dụng giải đố trên truonglamhubt.github.io
+    const SHARED_WALLETS_KEY = "truonglam_puzzle_wallets_v1";
+    const LEADERBOARD_KEY = "mat_ma_hinh_hoc_leaderboard_v1";
+    const STORAGE_KEY = "mat_ma_hinh_hoc_session_v5";
+    const PROGRESS_MAP_KEY = "mat_ma_hinh_hoc_progress_map_v5";
     const REGISTRY_KEY = "mat_ma_hinh_hoc_registry_v3";
     const ADMIN_SESSION_KEY = "mat_ma_hinh_hoc_admin_auth_v3";
 
@@ -1923,10 +2275,20 @@
       foundByRoom: {},
       unlockedHintsByRoom: {},
       elapsedMs: 0,
+      timeRemainingMs: INITIAL_TIME_LIMIT_MS,
+      extraTimePurchases: 0,
+      isTimeUp: false,
+      leaderboardRecorded: false,
+      lastRank: 0,
+      lastRewardCredited: 0,
       sessionResumedAt: null,
       isFinished: false,
       soundOn: true
     };
+
+    let countdownTimerId = null;
+    let lastTimerTickAt = null;
+    let timerAutosaveCounter = 0;
 
     let selectedAvatarId = "boy_astro";
     let loginMode = "new"; // "new" | "relogin"
@@ -2214,23 +2576,552 @@
       renderAvatarPicker();
     }
 
+
+    // =========================================================================
+    // VÍ SỐ DƯ ẢO DÙNG CHUNG CHO TỪNG NGƯỜI CHƠI (LƯU TRONG LOCALSTORAGE)
+    // Dùng chung xuyên suốt với các ứng dụng giải đố khác trên truonglamhubt.github.io
+    // =========================================================================
+    function getSharedWallets() {
+      try {
+        const raw = localStorage.getItem(SHARED_WALLETS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") return parsed;
+        }
+      } catch (e) {}
+      return {};
+    }
+
+    function saveSharedWallets(walletsObj) {
+      try { localStorage.setItem(SHARED_WALLETS_KEY, JSON.stringify(walletsObj)); } catch (e) {}
+    }
+
+    function getOrInitPlayerWallet(playerKey, name, avatarId) {
+      const wallets = getSharedWallets();
+      if (!wallets[playerKey]) {
+        wallets[playerKey] = {
+          playerKey,
+          name: name || "Người Hùng",
+          avatarId: avatarId || "boy_astro",
+          balance: 0,
+          totalRewardsEarned: 0,
+          history: [],
+          updatedAt: new Date().toLocaleString("vi-VN")
+        };
+        saveSharedWallets(wallets);
+      }
+      return wallets[playerKey];
+    }
+
+    function adjustPlayerWallet(playerKey, delta, reason, options = {}) {
+      if (!playerKey) return 0;
+      const wallets = getSharedWallets();
+      const current = wallets[playerKey] || {
+        playerKey,
+        name: (state.player && state.player.name) || options.name || "Người Hùng",
+        avatarId: (state.player && state.player.avatarId) || options.avatarId || "boy_astro",
+        balance: 0,
+        totalRewardsEarned: 0,
+        history: [],
+        updatedAt: ""
+      };
+
+      if (options.name) current.name = options.name;
+      if (options.avatarId) current.avatarId = options.avatarId;
+
+      const numericDelta = Number(delta) || 0;
+      current.balance = Math.max(0, (Number(current.balance) || 0) + numericDelta);
+      if (options.isReward && numericDelta > 0) {
+        current.totalRewardsEarned = (Number(current.totalRewardsEarned) || 0) + numericDelta;
+      }
+      current.updatedAt = new Date().toLocaleString("vi-VN");
+
+      if (!Array.isArray(current.history)) current.history = [];
+      current.history.unshift({
+        time: current.updatedAt,
+        delta: numericDelta,
+        reason: String(reason || "Cập nhật số dư"),
+        app: "Mật Mã Hình Học",
+        balanceAfter: current.balance
+      });
+      if (current.history.length > 50) current.history = current.history.slice(0, 50);
+
+      wallets[playerKey] = current;
+      saveSharedWallets(wallets);
+
+      if (state.player && state.player.playerKey === playerKey) {
+        state.balance = current.balance;
+      }
+
+      if (GOOGLE_SCRIPT_URL && options.syncCloud !== false) {
+        callGoogleScript({
+          action: "sync_wallet",
+          playerKey,
+          name: current.name,
+          avatarId: current.avatarId,
+          balance: current.balance,
+          delta: numericDelta,
+          reason: String(reason || ""),
+          updatedAt: current.updatedAt
+        });
+      }
+
+      return current.balance;
+    }
+
+    function openWalletHistoryModal() {
+      if (!state.player) return;
+      const w = getOrInitPlayerWallet(state.player.playerKey, state.player.name, state.player.avatarId);
+      state.balance = w.balance;
+      updateHeader(false);
+
+      document.getElementById("walletModalAvatar").innerHTML = getSafeAvatarHTML(state.player.avatarId, 68);
+      document.getElementById("walletModalBalanceLine").textContent = formatVND(w.balance);
+
+      const listEl = document.getElementById("walletHistoryList");
+      const hist = Array.isArray(w.history) ? w.history : [];
+      if (hist.length === 0) {
+        listEl.innerHTML = `<div class="lb-empty">Chưa có giao dịch nào trong ví.</div>`;
+      } else {
+        listEl.innerHTML = hist.map((tx) => {
+          const isPos = tx.delta >= 0;
+          const sign = isPos ? "+" : "";
+          return `
+            <div class="wallet-tx-item">
+              <div>
+                <div style="font-weight:700;color:#e0f2fe;">${escapeHtml(tx.reason)}</div>
+                <div style="font-size:0.75rem;color:#94a3b8;">${escapeHtml(tx.time)} • Số dư: ${formatVND(tx.balanceAfter)}</div>
+              </div>
+              <div class="${isPos ? "tx-pos" : "tx-neg"}">${sign}${formatVND(tx.delta)}</div>
+            </div>`;
+        }).join("");
+      }
+
+      playSound("click");
+      document.getElementById("walletHistoryModal").classList.remove("hidden");
+    }
+
+    function closeWalletHistoryModal() {
+      document.getElementById("walletHistoryModal").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // BỘ ĐẾM NGƯỢC 30 PHÚT & MUA THÊM 10 PHÚT = 10.000 VNĐ
+    // =========================================================================
+    function formatCountdownMMSS(ms) {
+      const totalSec = Math.max(0, Math.ceil(Number(ms || 0) / 1000));
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function formatDurationText(totalSec) {
+      const safe = Math.max(1, Math.round(Number(totalSec) || 1));
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      if (mins === 0) return `${secs} giây`;
+      return `${mins} phút ${String(secs).padStart(2, "0")} giây`;
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById("timerPill");
+      if (!el) return;
+      const rem = Math.max(0, Number(state.timeRemainingMs) || 0);
+      el.textContent = `⏱️ ${formatCountdownMMSS(rem)}`;
+      el.classList.remove("warn", "danger");
+      if (rem <= 60 * 1000) {
+        el.classList.add("danger");
+      } else if (rem <= 5 * 60 * 1000) {
+        el.classList.add("warn");
+      }
+    }
+
+    function isBlockingPauseModalOpen() {
+      const blockingIds = ["giftModal", "exitSaveModal", "timeUpModal", "topupModal", "adminLoginModal"];
+      return blockingIds.some((id) => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains("hidden");
+      });
+    }
+
+    function isActivePlayView() {
+      const mapEl = document.getElementById("mapView");
+      const roomEl = document.getElementById("roomView");
+      return (mapEl && !mapEl.classList.contains("hidden")) || (roomEl && !roomEl.classList.contains("hidden"));
+    }
+
+    function startCountdownTimer() {
+      stopCountdownTimer();
+      if (!state.player || state.isFinished) return;
+      if (state.timeRemainingMs <= 0 || state.isTimeUp) {
+        state.timeRemainingMs = 0;
+        state.isTimeUp = true;
+        updateTimerUI();
+        openTimeUpModal();
+        return;
+      }
+
+      lastTimerTickAt = Date.now();
+      timerAutosaveCounter = 0;
+      updateTimerUI();
+
+      countdownTimerId = setInterval(() => {
+        const now = Date.now();
+        if (!state.player || state.isFinished) {
+          stopCountdownTimer();
+          return;
+        }
+        // Tạm dừng đồng hồ khi đang mở modal tạm dừng / hết giờ / không ở màn hình chơi
+        if (!isActivePlayView() || isBlockingPauseModalOpen()) {
+          lastTimerTickAt = now;
+          return;
+        }
+
+        const delta = Math.max(0, Math.min(5000, now - (lastTimerTickAt || now)));
+        lastTimerTickAt = now;
+
+        state.elapsedMs = (Number(state.elapsedMs) || 0) + delta;
+        state.timeRemainingMs = Math.max(0, (Number(state.timeRemainingMs) || 0) - delta);
+        updateTimerUI();
+
+        timerAutosaveCounter++;
+        if (timerAutosaveCounter >= 10) {
+          timerAutosaveCounter = 0;
+          saveState(false);
+        }
+
+        if (state.timeRemainingMs <= 0) {
+          state.timeRemainingMs = 0;
+          state.isTimeUp = true;
+          stopCountdownTimer();
+          saveState(true);
+          playSound("error");
+          openTimeUpModal();
+        }
+      }, 1000);
+    }
+
+    function stopCountdownTimer() {
+      if (countdownTimerId) {
+        clearInterval(countdownTimerId);
+        countdownTimerId = null;
+      }
+      lastTimerTickAt = null;
+    }
+
+    function openTimeUpModal() {
+      if (!state.player) return;
+      stopCountdownTimer();
+      const w = getOrInitPlayerWallet(state.player.playerKey, state.player.name, state.player.avatarId);
+      state.balance = w.balance;
+      updateHeader(false);
+
+      const roomNum = String(currentRoomId || state.lastRoomId || state.unlockedUpTo || 1).padStart(2, "0");
+      document.getElementById("timeUpAvatar").innerHTML = getSafeAvatarHTML(state.player.avatarId, 74);
+      document.getElementById("timeUpMsg").innerHTML =
+        `Người Hùng <strong>${escapeHtml(state.player.name)}</strong> đang ở <strong style="color:#fde047;">Phòng ${roomNum}</strong> (${state.completed.length}/12 phòng) nhưng đồng hồ <strong>30 phút</strong> đã về <strong>00:00</strong>!<br/><br/>` +
+        `💰 Số dư Ví tài khoản hiện tại: <strong style="color:#86efac;font-size:1.1rem;">${formatVND(state.balance)}</strong><br/>` +
+        `Bạn có thể <strong>mua thêm 10 phút chỉ với 10.000 VNĐ</strong> (trừ trực tiếp vào Ví) để tiếp tục chinh phục ngay!`;
+
+      const buyBtn = document.getElementById("buyExtraTimeBtn");
+      buyBtn.textContent = state.balance >= EXTRA_TIME_COST_VND
+        ? `⏱️ Mua Thêm 10 Phút (-${formatVND(EXTRA_TIME_COST_VND)})`
+        : `🪙 Ví chưa đủ 10.000 VNĐ — Bấm Nạp Xu`;
+
+      document.getElementById("timeUpModal").classList.remove("hidden");
+    }
+
+    function closeTimeUpModal() {
+      document.getElementById("timeUpModal").classList.add("hidden");
+    }
+
+    function buyExtraTime() {
+      if (!state.player) return;
+      const w = getOrInitPlayerWallet(state.player.playerKey, state.player.name, state.player.avatarId);
+      state.balance = w.balance;
+
+      if (state.balance < EXTRA_TIME_COST_VND) {
+        playSound("error");
+        openTopupFromTimeUp();
+        return;
+      }
+
+      adjustPlayerWallet(
+        state.player.playerKey,
+        -EXTRA_TIME_COST_VND,
+        `⏱️ Mua thêm 10 phút chơi (Lần ${state.extraTimePurchases + 1})`
+      );
+      state.timeRemainingMs = EXTRA_TIME_MS;
+      state.extraTimePurchases = (Number(state.extraTimePurchases) || 0) + 1;
+      state.isTimeUp = false;
+
+      closeTimeUpModal();
+      updateHeader(true);
+      updateTimerUI();
+      saveState(true);
+      playSound("coin");
+      startCountdownTimer();
+
+      if (currentRoomId) {
+        showToast(`⏱️ Đã mua thêm 10 phút (-${formatVND(EXTRA_TIME_COST_VND)})! Số dư Ví còn: ${formatVND(state.balance)}`);
+      }
+    }
+
+    function openTopupFromTimeUp() {
+      openTopupModal("time_up", {
+        needed: EXTRA_TIME_COST_VND,
+        label: "Mua thêm 10 phút chơi"
+      });
+    }
+
+    async function confirmSaveAndExitFromTimeUp() {
+      closeTimeUpModal();
+      await saveState(true);
+      finishAndGoLogin();
+    }
+
+    // =========================================================================
+    // BẢNG XẾP HẠNG 12 CÂU & TỰ ĐỘNG CỘNG THƯỞNG TOP 3 (300k - 200k - 100k)
+    // CHỈ HIỂN THỊ AVATAR + TÊN + THỜI GIAN (KHÔNG HIỂN THỊ NĂM SINH)
+    // =========================================================================
+    function getLeaderboard() {
+      try {
+        const raw = localStorage.getItem(LEADERBOARD_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return sortLeaderboard(parsed);
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveLeaderboard(list) {
+      try { localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(sortLeaderboard(list))); } catch (e) {}
+    }
+
+    function sortLeaderboard(list) {
+      return list.slice().sort((a, b) => {
+        const ta = Number(a.elapsedSec) || 999999;
+        const tb = Number(b.elapsedSec) || 999999;
+        if (ta !== tb) return ta - tb;
+        return (Number(a.completedTs) || 0) - (Number(b.completedTs) || 0);
+      });
+    }
+
+    function recordCompletionAndAwardTop3(elapsedSec) {
+      if (!state.player) return { rank: 0, rewardCredited: 0, targetPrize: 0 };
+
+      const pKey = state.player.playerKey || normalizePlayerKey(state.player.name, state.player.dobCode);
+      const safeSec = Math.max(1, Math.round(Number(elapsedSec) || 1));
+      const nowTs = Date.now();
+      const nowStr = new Date(nowTs).toLocaleString("vi-VN");
+
+      let lb = getLeaderboard();
+      let entry = lb.find((item) => item.playerKey === pKey);
+
+      if (entry) {
+        // Giữ thành tích thời gian nhanh nhất của người chơi
+        if (safeSec < entry.elapsedSec) {
+          entry.elapsedSec = safeSec;
+          entry.durationText = formatDurationText(safeSec);
+          entry.completedAt = nowStr;
+          entry.completedTs = nowTs;
+        }
+        entry.name = state.player.name;
+        entry.avatarId = state.player.avatarId || entry.avatarId || "boy_astro";
+      } else {
+        entry = {
+          playerKey: pKey,
+          name: state.player.name,
+          avatarId: state.player.avatarId || "boy_astro",
+          elapsedSec: safeSec,
+          durationText: formatDurationText(safeSec),
+          completedAt: nowStr,
+          completedTs: nowTs,
+          bestRewardCredited: 0
+        };
+        lb.push(entry);
+      }
+
+      lb = sortLeaderboard(lb);
+      const rankIdx = lb.findIndex((item) => item.playerKey === pKey);
+      const rank = rankIdx + 1;
+
+      let targetPrize = 0;
+      let deltaReward = 0;
+
+      if (rank >= 1 && rank <= 3) {
+        targetPrize = TOP_REWARDS[rank - 1];
+        const prevCredited = Number(entry.bestRewardCredited) || 0;
+        deltaReward = Math.max(0, targetPrize - prevCredited);
+        if (deltaReward > 0) {
+          adjustPlayerWallet(
+            pKey,
+            deltaReward,
+            `🏆 Thưởng Top ${rank} Bảng Xếp Hạng (dùng chung các app giải đố)`,
+            { isReward: true, name: state.player.name, avatarId: state.player.avatarId }
+          );
+          entry.bestRewardCredited = targetPrize;
+        }
+      }
+
+      saveLeaderboard(lb);
+
+      // Đồng bộ bảng xếp hạng lên Google Sheets (không gửi năm sinh vào bảng hiển thị công khai)
+      if (GOOGLE_SCRIPT_URL) {
+        callGoogleScript({
+          action: "submit_leaderboard",
+          playerKey: pKey,
+          name: state.player.name,
+          avatarId: state.player.avatarId || "boy_astro",
+          elapsedSec: entry.elapsedSec,
+          durationText: entry.durationText,
+          rank: rank,
+          rewardCredited: entry.bestRewardCredited || 0,
+          completedAt: entry.completedAt,
+          completedTs: entry.completedTs
+        });
+      }
+
+      renderAllLeaderboards();
+      return { rank, rewardCredited: deltaReward, targetPrize };
+    }
+
+    async function syncLeaderboardFromCloud() {
+      if (!GOOGLE_SCRIPT_URL) return;
+      const res = await callGoogleScript({ action: "get_leaderboard" }, 6500);
+      if (!res || !res.ok || !Array.isArray(res.leaderboard)) return;
+
+      const localLb = getLeaderboard();
+      const mergedMap = {};
+      localLb.forEach((item) => { mergedMap[item.playerKey] = item; });
+
+      res.leaderboard.forEach((cItem) => {
+        if (!cItem || !cItem.playerKey || !cItem.name) return;
+        const existing = mergedMap[cItem.playerKey];
+        if (!existing || Number(cItem.elapsedSec) < Number(existing.elapsedSec)) {
+          mergedMap[cItem.playerKey] = {
+            playerKey: cItem.playerKey,
+            name: cItem.name,
+            avatarId: cItem.avatarId || "boy_astro",
+            elapsedSec: Number(cItem.elapsedSec) || 9999,
+            durationText: cItem.durationText || formatDurationText(cItem.elapsedSec),
+            completedAt: cItem.completedAt || "",
+            completedTs: Number(cItem.completedTs) || 0,
+            bestRewardCredited: Math.max(Number(cItem.rewardCredited) || 0, existing ? (Number(existing.bestRewardCredited) || 0) : 0)
+          };
+        }
+      });
+
+      saveLeaderboard(Object.values(mergedMap));
+      renderAllLeaderboards();
+    }
+
+    function buildLeaderboardRowsHTML(limit = 10) {
+      const lb = getLeaderboard().slice(0, limit);
+      if (lb.length === 0) {
+        return `<div class="lb-empty">Chưa có Người Hùng nào hoàn thành 12/12 căn phòng. Hãy là người đầu tiên ghi danh Top 1 (+300.000 VNĐ)!</div>`;
+      }
+
+      return lb.map((item, idx) => {
+        const rank = idx + 1;
+        const rankCls = rank <= 3 ? `rank-${rank}` : "";
+        const rankIcon = rank === 1 ? "🥇 #1" : rank === 2 ? "🥈 #2" : rank === 3 ? "🥉 #3" : `#${rank}`;
+        const prizeTag = rank <= 3
+          ? `<span class="lb-reward-chip">+${(TOP_REWARDS[rank - 1] / 1000).toLocaleString("vi-VN")}k</span>`
+          : "";
+        // CHỈ HIỂN THỊ AVATAR + TÊN + THỜI GIAN (KHÔNG HIỂN THỊ NĂM SINH)
+        return `
+          <div class="lb-row ${rankCls}">
+            <div class="lb-left">
+              <span class="lb-rank-badge">${rankIcon}</span>
+              ${getSafeAvatarHTML(item.avatarId, 40)}
+              <div class="lb-player-name">${escapeHtml(item.name)}</div>
+            </div>
+            <div class="lb-right">
+              <span class="lb-time-chip">⏱️ ${escapeHtml(item.durationText || formatDurationText(item.elapsedSec))}</span>
+              ${prizeTag}
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderAllLeaderboards() {
+      const htmlTop10 = buildLeaderboardRowsHTML(10);
+      const htmlTop20 = buildLeaderboardRowsHTML(20);
+      const loginEl = document.getElementById("loginLeaderboardList");
+      const vicEl = document.getElementById("victoryLeaderboardList");
+      const modalEl = document.getElementById("modalLeaderboardList");
+
+      if (loginEl) loginEl.innerHTML = htmlTop10;
+      if (vicEl) vicEl.innerHTML = htmlTop10;
+      if (modalEl) modalEl.innerHTML = htmlTop20;
+
+      renderAdminLeaderboardTable();
+    }
+
+    function openLeaderboardModal() {
+      renderAllLeaderboards();
+      syncLeaderboardFromCloud();
+      playSound("click");
+      document.getElementById("leaderboardModal").classList.remove("hidden");
+    }
+
+    function closeLeaderboardModal() {
+      document.getElementById("leaderboardModal").classList.add("hidden");
+    }
+
+    function renderAdminLeaderboardTable() {
+      const tbody = document.getElementById("adminLeaderboardTbody");
+      if (!tbody) return;
+      const lb = getLeaderboard();
+      if (lb.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:24px;">Chưa có người chơi nào hoàn thành 12 câu.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = lb.map((item, idx) => {
+        const rank = idx + 1;
+        const badge = rank === 1 ? "🥇 Top 1" : rank === 2 ? "🥈 Top 2" : rank === 3 ? "🥉 Top 3" : `#${rank}`;
+        return `
+          <tr>
+            <td style="font-weight:800;color:#fde047;">${badge}</td>
+            <td>${getSafeAvatarHTML(item.avatarId, 34)}</td>
+            <td style="font-weight:700;color:#e0f2fe;">${escapeHtml(item.name)}</td>
+            <td style="font-weight:800;color:#7dd3fc;">${escapeHtml(item.durationText || formatDurationText(item.elapsedSec))}</td>
+            <td style="font-weight:700;color:#86efac;">${item.bestRewardCredited ? formatVND(item.bestRewardCredited) : "—"}</td>
+            <td style="color:#94a3b8;font-size:0.82rem;">${escapeHtml(item.completedAt || "")}</td>
+          </tr>`;
+      }).join("");
+    }
+
+    function exportLeaderboardCSV() {
+      const lb = getLeaderboard();
+      const rows = lb.map((item, i) => [
+        i + 1, item.name, item.durationText || formatDurationText(item.elapsedSec), item.bestRewardCredited || 0, item.completedAt || ""
+      ]);
+      downloadCSV(
+        "Bang_Xep_Hang_Mat_Ma_Hinh_Hoc.csv",
+        ["Hang", "Ten Nguoi Hung", "Thoi Gian Hoan Thanh", "Thuong Top 3 (VND)", "Thoi Diem Hoan Thanh"],
+        rows
+      );
+    }
+
     // =========================================================================
     // HỆ THỐNG LƯU & KHÔI PHỤC LỊCH SỬ NGƯỜI CHƠI (LOCAL + GOOGLE SHEETS)
     // =========================================================================
     function getCurrentElapsedMs() {
-      const base = Number(state.elapsedMs) || 0;
-      if (state.sessionResumedAt && !state.isFinished) {
-        return base + Math.max(0, Date.now() - state.sessionResumedAt);
-      }
-      return base;
+      return Math.max(0, Number(state.elapsedMs) || 0);
     }
 
     function buildProgressSnapshot() {
       if (!state.player) return null;
       const nowMs = Date.now();
-      const totalElapsed = getCurrentElapsedMs();
+      const pKey = state.player.playerKey || normalizePlayerKey(state.player.name, state.player.dobCode);
+      const w = getOrInitPlayerWallet(pKey, state.player.name, state.player.avatarId);
+      state.balance = w.balance;
+
       return {
-        playerKey: state.player.playerKey || normalizePlayerKey(state.player.name, state.player.dobCode),
+        playerKey: pKey,
         name: state.player.name,
         dobCode: state.player.dobCode,
         dobFormatted: state.player.dobFormatted || state.player.dobCode,
@@ -2244,7 +3135,13 @@
         lastRoomId: currentRoomId || state.lastRoomId || state.unlockedUpTo || 1,
         foundByRoom: state.foundByRoom,
         unlockedHintsByRoom: state.unlockedHintsByRoom,
-        elapsedMs: totalElapsed,
+        elapsedMs: getCurrentElapsedMs(),
+        timeRemainingMs: Math.max(0, Number(state.timeRemainingMs) || 0),
+        extraTimePurchases: Number(state.extraTimePurchases) || 0,
+        isTimeUp: Boolean(state.isTimeUp),
+        leaderboardRecorded: Boolean(state.leaderboardRecorded),
+        lastRank: Number(state.lastRank) || 0,
+        lastRewardCredited: Number(state.lastRewardCredited) || 0,
         isFinished: Boolean(state.isFinished),
         updatedAt: new Date(nowMs).toLocaleString("vi-VN"),
         updatedTs: nowMs
@@ -2303,7 +3200,8 @@
           state.player = parsed.player;
           if (!state.player.avatarId) state.player.avatarId = "boy_astro";
           if (!state.player.playerKey) state.player.playerKey = normalizePlayerKey(state.player.name, state.player.dobCode);
-          state.balance = typeof parsed.balance === "number" ? Math.max(0, parsed.balance) : STARTING_GIFT_VND;
+          const w = getOrInitPlayerWallet(state.player.playerKey, state.player.name, state.player.avatarId);
+          state.balance = w.balance;
           state.totalHintsUsed = Number.isInteger(parsed.totalHintsUsed) ? parsed.totalHintsUsed : 0;
           state.unlockedUpTo = Number.isInteger(parsed.unlockedUpTo) && parsed.unlockedUpTo >= 1 ? parsed.unlockedUpTo : 1;
           state.completed = Array.isArray(parsed.completed) ? parsed.completed : [];
@@ -2311,6 +3209,12 @@
           state.foundByRoom = parsed.foundByRoom && typeof parsed.foundByRoom === "object" ? parsed.foundByRoom : {};
           state.unlockedHintsByRoom = parsed.unlockedHintsByRoom && typeof parsed.unlockedHintsByRoom === "object" ? parsed.unlockedHintsByRoom : {};
           state.elapsedMs = typeof parsed.elapsedMs === "number" ? parsed.elapsedMs : 0;
+          state.timeRemainingMs = typeof parsed.timeRemainingMs === "number" ? Math.max(0, parsed.timeRemainingMs) : INITIAL_TIME_LIMIT_MS;
+          state.extraTimePurchases = Number.isInteger(parsed.extraTimePurchases) ? parsed.extraTimePurchases : 0;
+          state.isTimeUp = Boolean(parsed.isTimeUp) || state.timeRemainingMs <= 0;
+          state.leaderboardRecorded = Boolean(parsed.leaderboardRecorded);
+          state.lastRank = Number.isInteger(parsed.lastRank) ? parsed.lastRank : 0;
+          state.lastRewardCredited = typeof parsed.lastRewardCredited === "number" ? parsed.lastRewardCredited : 0;
           state.isFinished = Boolean(parsed.isFinished);
           state.sessionResumedAt = state.isFinished ? null : Date.now();
           state.soundOn = typeof parsed.soundOn === "boolean" ? parsed.soundOn : true;
@@ -2345,7 +3249,7 @@
               ${getSafeAvatarHTML(snap.avatarId, 44)}
               <div class="saved-session-meta">
                 <div class="saved-session-name">${escapeHtml(snap.name)} <span style="font-size:0.78rem;color:#94a3b8;">(${escapeHtml(snap.dobFormatted || "")})</span></div>
-                <div>📍 Đang ở <strong>Phòng ${roomNum}</strong> (${snap.completed.length}/12) • 💰 <strong style="color:#fde047;">${formatVND(snap.balance)}</strong></div>
+                <div>📍 Đang ở <strong>Phòng ${roomNum}</strong> (${snap.completed.length}/12) • ⏱️ <strong>${formatCountdownMMSS(typeof snap.timeRemainingMs === "number" ? snap.timeRemainingMs : INITIAL_TIME_LIMIT_MS)}</strong> • 💰 <strong style="color:#fde047;">${formatVND(getOrInitPlayerWallet(snap.playerKey, snap.name, snap.avatarId).balance)}</strong></div>
                 <div style="font-size:0.76rem;color:#94a3b8;">Lưu lúc: ${escapeHtml(snap.updatedAt || "")}</div>
               </div>
             </div>
@@ -2375,7 +3279,15 @@
         attemptNumber: snap.attemptNumber || 1,
         stt: snap.stt || 1
       };
-      state.balance = typeof snap.balance === "number" ? Math.max(0, snap.balance) : STARTING_GIFT_VND;
+      const wallets = getSharedWallets();
+      if (!wallets[state.player.playerKey]) {
+        const seedBal = typeof snap.balance === "number" ? Math.max(0, snap.balance) : STARTING_GIFT_VND;
+        adjustPlayerWallet(state.player.playerKey, seedBal, "Khôi phục số dư ví từ bản lưu", {
+          name: state.player.name, avatarId: chosenAvatar, syncCloud: false
+        });
+      }
+      const liveWallet = getOrInitPlayerWallet(state.player.playerKey, state.player.name, chosenAvatar);
+      state.balance = liveWallet.balance;
       state.totalHintsUsed = Number.isInteger(snap.totalHintsUsed) ? snap.totalHintsUsed : 0;
       state.unlockedUpTo = Number.isInteger(snap.unlockedUpTo) && snap.unlockedUpTo >= 1 ? snap.unlockedUpTo : 1;
       state.completed = Array.isArray(snap.completed) ? snap.completed.slice() : [];
@@ -2383,6 +3295,12 @@
       state.foundByRoom = snap.foundByRoom && typeof snap.foundByRoom === "object" ? snap.foundByRoom : {};
       state.unlockedHintsByRoom = snap.unlockedHintsByRoom && typeof snap.unlockedHintsByRoom === "object" ? snap.unlockedHintsByRoom : {};
       state.elapsedMs = typeof snap.elapsedMs === "number" ? snap.elapsedMs : 0;
+      state.timeRemainingMs = typeof snap.timeRemainingMs === "number" ? Math.max(0, snap.timeRemainingMs) : INITIAL_TIME_LIMIT_MS;
+      state.extraTimePurchases = Number.isInteger(snap.extraTimePurchases) ? snap.extraTimePurchases : 0;
+      state.isTimeUp = Boolean(snap.isTimeUp) || state.timeRemainingMs <= 0;
+      state.leaderboardRecorded = false;
+      state.lastRank = 0;
+      state.lastRewardCredited = 0;
       state.isFinished = false;
       state.sessionResumedAt = Date.now();
 
@@ -2391,7 +3309,12 @@
 
       const targetRoom = Math.min(state.lastRoomId || state.unlockedUpTo || 1, state.unlockedUpTo);
       openRoom(targetRoom);
-      showToast(`⏯️ Chào mừng ${escapeHtml(state.player.name)} quay lại! Tiếp tục từ Phòng ${String(targetRoom).padStart(2, "0")} nhé!`);
+      if (state.isTimeUp) {
+        openTimeUpModal();
+      } else {
+        startCountdownTimer();
+        showToast(`⏯️ Chào mừng ${escapeHtml(state.player.name)} quay lại! Tiếp tục từ Phòng ${String(targetRoom).padStart(2, "0")} (${formatCountdownMMSS(state.timeRemainingMs)})!`);
+      }
     }
 
     function openResumeModal(snap, freshInput) {
@@ -2660,8 +3583,9 @@
       const initBal = typeof startBalance === "number" ? startBalance : STARTING_GIFT_VND;
       const avatarId = info.avatarId || selectedAvatarId || "boy_astro";
 
+      const pKey = info.playerKey || normalizePlayerKey(info.name, info.dobCode);
       state.player = {
-        playerKey: info.playerKey || normalizePlayerKey(info.name, info.dobCode),
+        playerKey: pKey,
         name: info.name,
         dobCode: info.dobCode,
         dobFormatted: info.dobFormatted,
@@ -2669,7 +3593,17 @@
         attemptNumber: info.attemptNumber,
         stt: info.stt
       };
-      state.balance = initBal;
+
+      // Cộng quà khởi hành vào Ví Tài Khoản cá nhân (bảo toàn số dư & thưởng Top 3 từ trước!)
+      const grantReason = info.attemptNumber <= MAX_FREE_PLAYS
+        ? `🎁 Quà khởi hành Lượt ${info.attemptNumber}/${MAX_FREE_PLAYS}`
+        : `💎 Nạp xu mở khóa Lượt ${info.attemptNumber}`;
+      const newBalance = adjustPlayerWallet(pKey, initBal, grantReason, {
+        name: info.name,
+        avatarId: avatarId
+      });
+
+      state.balance = newBalance;
       state.totalHintsUsed = 0;
       state.unlockedUpTo = 1;
       state.completed = [];
@@ -2677,6 +3611,12 @@
       state.foundByRoom = {};
       state.unlockedHintsByRoom = {};
       state.elapsedMs = 0;
+      state.timeRemainingMs = INITIAL_TIME_LIMIT_MS;
+      state.extraTimePurchases = 0;
+      state.isTimeUp = false;
+      state.leaderboardRecorded = false;
+      state.lastRank = 0;
+      state.lastRewardCredited = 0;
       state.isFinished = false;
       state.sessionResumedAt = Date.now();
       currentRoomId = null;
@@ -2694,14 +3634,16 @@
       document.getElementById("giftModalAvatar").innerHTML = getSafeAvatarHTML(avatarId, 76);
       document.getElementById("giftModalMsg").innerHTML =
         `Chào mừng <strong>${escapeHtml(av.name)} ${escapeHtml(info.name)}</strong> (${turnText})!<br/><br/>` +
-        `Học Viện Vũ Trụ vừa trao vào ví của bạn <strong style="color:#fde047;font-size:1.18rem;">+${formatVND(initBal)} Quỹ Trí Tuệ</strong>! 🎉<br/><br/>` +
-        `<span style="color:#a7f3d0;">💾 Tiến trình chơi sẽ được tự động lưu lại sau mỗi căn phòng để bạn có thể dừng và chơi tiếp bất cứ lúc nào!</span>`;
+        `Học Viện Vũ Trụ vừa cộng <strong style="color:#fde047;font-size:1.15rem;">+${formatVND(initBal)}</strong> vào Ví tài khoản của bạn! ` +
+        `(Tổng số dư Ví: <strong style="color:#86efac;">${formatVND(state.balance)}</strong>)<br/><br/>` +
+        `⏱️ <strong>Thử thách 30 phút đếm ngược</strong> sẽ bắt đầu ngay khi bạn đóng hộp thoại này! Giải nhanh nhất lọt <strong>Top 3</strong> nhận ngay <strong>300k / 200k / 100k</strong> vào Ví dùng chung!`;
       document.getElementById("giftModal").classList.remove("hidden");
     }
 
     function closeGiftModal() {
       document.getElementById("giftModal").classList.add("hidden");
       playSound("click");
+      startCountdownTimer();
     }
 
     function updateHeader(animateWallet = false) {
@@ -2716,7 +3658,8 @@
         `${getSafeAvatarHTML(state.player.avatarId, 28)}<span>${escapeHtml(state.player.name)}${turnLabel}</span>`;
 
       const walletEl = document.getElementById("walletPill");
-      walletEl.textContent = `💰 Quỹ: ${formatVND(state.balance)}`;
+      walletEl.textContent = `💰 Ví: ${formatVND(state.balance)}`;
+      updateTimerUI();
       if (animateWallet) {
         walletEl.classList.add("bump");
         setTimeout(() => walletEl.classList.remove("bump"), 300);
@@ -2940,6 +3883,7 @@
     }
 
     function inspectClue(clueKey) {
+      if (state.isTimeUp && !state.isFinished) { openTimeUpModal(); return; }
       const room = GAME_ROOMS.find((r) => r.id === currentRoomId);
       if (!room) return;
       const found = state.foundByRoom[currentRoomId] || [];
@@ -3050,7 +3994,10 @@
         return;
       }
 
-      state.balance = Math.max(0, state.balance - action.cost);
+      const spendLabel = action.type === "room12_heart"
+        ? "💛 Mở Gợi ý Trái Tim (Phòng 12)"
+        : `💡 Mở Gợi ý ${action.nextHintNum} (Phòng ${String(action.roomId).padStart(2, "0")})`;
+      adjustPlayerWallet(state.player.playerKey, -action.cost, spendLabel);
       state.totalHintsUsed += 1;
 
       if (action.type === "room12_heart") {
@@ -3101,6 +4048,11 @@
         subEl.innerHTML =
           `Để mở <strong>${escapeHtml(detail.label || "Gợi ý")}</strong> cần <strong style="color:#fde047;">${formatVND(detail.needed)}</strong>, nhưng Quỹ hiện tại của bạn chỉ còn <strong>${formatVND(state.balance)}</strong>.<br/>` +
           `Bạn có thể tự suy nghĩ tiếp miễn phí, hoặc <strong>nạp thêm xu</strong> theo hướng dẫn dưới đây để mở gợi ý ngay!`;
+      } else if (reason === "time_up") {
+        titleEl.textContent = "⏰ Nạp Xu Để Mua Thêm 10 Phút!";
+        subEl.innerHTML =
+          `Để mua thêm <strong>10 phút chơi</strong> cần <strong style="color:#fde047;">${formatVND(EXTRA_TIME_COST_VND)}</strong>, nhưng Ví tài khoản của bạn hiện chỉ còn <strong>${formatVND(state.balance)}</strong>.<br/>` +
+          `Hãy nạp thêm xu theo thông tin bên dưới, kích hoạt mã xong bạn sẽ mua được thêm 10 phút ngay lập tức!`;
       } else {
         titleEl.textContent = "💎 Nạp Xu Tiếp Sức Người Hùng";
         subEl.innerHTML =
@@ -3244,7 +4196,11 @@
       }
 
       saveRegistry(reg);
-      state.balance += grantedAmount;
+      if (state.player) {
+        adjustPlayerWallet(state.player.playerKey, grantedAmount, `💎 Kích hoạt mã nạp xu ${parsed.code}`);
+      } else {
+        state.balance += grantedAmount;
+      }
       saveState(true);
       updateHeader(true);
       playSound("coin");
@@ -3267,7 +4223,11 @@
       fbEl.textContent = `🎉 Kích hoạt thành công! Đã cộng +${formatVND(grantedAmount)} vào Quỹ Trí Tuệ!`;
       setTimeout(() => {
         closeTopupModal();
-        if (currentRoomId) showToast(`💰 Nạp xu thành công! Quỹ hiện tại: ${formatVND(state.balance)}`);
+        if (state.isTimeUp) {
+          openTimeUpModal();
+        } else if (currentRoomId) {
+          showToast(`💰 Nạp xu thành công! Số dư Ví hiện tại: ${formatVND(state.balance)}`);
+        }
       }, 1100);
     }
 
@@ -3326,9 +4286,11 @@
       hideAllViews();
       if (state.player && hasGameData()) {
         openMap();
+        if (!state.isFinished) startCountdownTimer();
       } else {
         updateHeader();
         renderSavedSessionsOnLogin();
+      renderAllLeaderboards();
         document.getElementById("loginView").classList.remove("hidden");
       }
     }
@@ -3338,6 +4300,7 @@
         openAdminLoginModal();
         return;
       }
+      stopCountdownTimer();
       hideAllViews();
       document.getElementById("topbar").classList.add("hidden");
       document.getElementById("adminView").classList.remove("hidden");
@@ -3355,7 +4318,7 @@
     }
 
     function switchAdminTab(tab) {
-      ["codes", "players", "sync"].forEach((name) => {
+      ["codes", "players", "leaderboard", "sync"].forEach((name) => {
         const cap = name.charAt(0).toUpperCase() + name.slice(1);
         document.getElementById(`adminTab${cap}`).classList.toggle("hidden", name !== tab);
         document.getElementById(`tabBtn${cap}`).classList.toggle("active", name === tab);
@@ -3633,6 +4596,7 @@
     // =========================================================================
     function submitRoomCode(e) {
       e.preventDefault();
+      if (state.isTimeUp && !state.isFinished) { openTimeUpModal(); return; }
       const room = GAME_ROOMS.find((r) => r.id === currentRoomId);
       if (!room) return;
 
@@ -3671,11 +4635,19 @@
       }
       if (room.id === 12) {
         state.isFinished = true;
+        stopCountdownTimer();
+        if (!state.leaderboardRecorded) {
+          const finalSec = Math.max(1, Math.round(getCurrentElapsedMs() / 1000));
+          const rankResult = recordCompletionAndAwardTop3(finalSec);
+          state.leaderboardRecorded = true;
+          state.lastRank = rankResult.rank;
+          state.lastRewardCredited = rankResult.rewardCredited;
+        }
       }
 
       // Lưu tiến trình và đồng bộ lên Google Sheets ngay khi vượt qua mỗi phòng!
       saveState(true);
-      updateHeader();
+      updateHeader(room.id === 12 && state.lastRewardCredited > 0);
 
       if (room.id === 12) {
         showVictoryScreen();
@@ -3701,6 +4673,7 @@
     // MÀN HÌNH CHIẾN THẮNG, PHÁO HOA & BÁO CÁO KẾT QUẢ VỀ EMAIL
     // =========================================================================
     function showVictoryScreen() {
+      stopCountdownTimer();
       hideAllViews();
       updateHeader();
       document.getElementById("victoryView").classList.remove("hidden");
@@ -3708,14 +4681,31 @@
       document.getElementById("certPlayerName").textContent = state.player.name;
 
       const elapsedSec = Math.max(1, Math.round(getCurrentElapsedMs() / 1000));
-      const mins = Math.floor(elapsedSec / 60);
-      const secs = elapsedSec % 60;
-      const durationText = `${mins} phút ${secs} giây`;
+      const durationText = formatDurationText(elapsedSec);
 
       document.getElementById("certTimeMeta").textContent =
-        `✔ Hoàn thành 12/12 Căn Phòng • Tổng thời gian: ${durationText}`;
+        `✔ Hoàn thành 12/12 Căn Phòng • Thời gian: ${durationText}${state.lastRank ? ` • Hạng #${state.lastRank}` : ""}`;
       document.getElementById("certWalletMeta").textContent =
-        `💰 Quỹ Trí Tuệ bảo toàn được: ${formatVND(state.balance)} • Số gợi ý đã dùng: ${state.totalHintsUsed}`;
+        `💰 Số dư Ví tài khoản hiện tại: ${formatVND(state.balance)} • Gợi ý đã dùng: ${state.totalHintsUsed}`;
+
+      const rewardBanner = document.getElementById("certRewardBanner");
+      if (state.lastRank >= 1 && state.lastRank <= 3) {
+        const medal = state.lastRank === 1 ? "🥇 TOP 1" : state.lastRank === 2 ? "🥈 TOP 2" : "🥉 TOP 3";
+        const prizeAmt = TOP_REWARDS[state.lastRank - 1];
+        if (state.lastRewardCredited > 0) {
+          rewardBanner.innerHTML =
+            `🎉 <strong>XUẤT SẮC ĐẠT ${medal} BẢNG XẾP HẠNG!</strong><br/>` +
+            `Hệ thống vừa tự động cộng thưởng <strong style="color:#fde047;font-size:1.15rem;">+${formatVND(state.lastRewardCredited)}</strong> vào <strong>Ví Tài Khoản</strong> của bạn để dùng tiếp cho các ứng dụng giải đố khác!`;
+        } else {
+          rewardBanner.innerHTML =
+            `🏅 <strong>BẠN ĐANG GIỮ VỮNG ${medal} BẢNG XẾP HẠNG!</strong> (Mức thưởng ${formatVND(prizeAmt)} đã được cộng vào Ví tài khoản dùng chung của bạn.)`;
+        }
+        rewardBanner.classList.remove("hidden");
+      } else {
+        rewardBanner.classList.add("hidden");
+      }
+
+      renderAllLeaderboards();
 
       sendEmailReport(
         `[Mật Mã Hình Học] 🏆 HOÀN THÀNH 12/12 - ${state.player.name}`,
@@ -3810,7 +4800,8 @@
       document.getElementById("exitSummaryBox").innerHTML =
         `👤 Người hùng: <strong>${escapeHtml(state.player.name)}</strong> (${escapeHtml(state.player.dobFormatted || "")})<br/>` +
         `📍 Đang dừng tại: <strong style="color:#fde047;">Phòng ${roomNum}</strong> (đã qua <strong>${state.completed.length}/12 phòng</strong>)<br/>` +
-        `💰 Quỹ Trí Tuệ bảo lưu: <strong style="color:#86efac;">${formatVND(state.balance)}</strong>`;
+        `⏱️ Thời gian còn lại: <strong style="color:#7dd3fc;">${formatCountdownMMSS(state.timeRemainingMs)}</strong><br/>` +
+        `💰 Số dư Ví tài khoản: <strong style="color:#86efac;">${formatVND(state.balance)}</strong>`;
 
       const confirmBtn = document.getElementById("exitConfirmBtn");
       confirmBtn.disabled = false;
@@ -3857,6 +4848,7 @@
     }
 
     function finishAndGoLogin() {
+      stopCountdownTimer();
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       state.player = null;
       state.balance = STARTING_GIFT_VND;
@@ -3867,6 +4859,12 @@
       state.foundByRoom = {};
       state.unlockedHintsByRoom = {};
       state.elapsedMs = 0;
+      state.timeRemainingMs = INITIAL_TIME_LIMIT_MS;
+      state.extraTimePurchases = 0;
+      state.isTimeUp = false;
+      state.leaderboardRecorded = false;
+      state.lastRank = 0;
+      state.lastRewardCredited = 0;
       state.sessionResumedAt = null;
       state.isFinished = false;
       currentRoomId = null;
@@ -3877,6 +4875,7 @@
       syncDaysInMonth();
       renderAvatarPicker();
       renderSavedSessionsOnLogin();
+      renderAllLeaderboards();
       document.getElementById("loginError").textContent = "";
       document.getElementById("loginView").classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3901,6 +4900,7 @@
       renderAvatarPicker();
       loadActiveSession();
       renderSavedSessionsOnLogin();
+      renderAllLeaderboards();
 
       const params = new URLSearchParams(window.location.search);
       if (params.get("admin") === "1") {
@@ -3908,13 +4908,20 @@
         return;
       }
 
+      syncLeaderboardFromCloud();
+
       if (state.player) {
         if (state.isFinished) {
           showVictoryScreen();
         } else {
-          // Tự động mở thẳng lại căn phòng đang chơi dở nếu có, hoặc bản đồ
           const targetRoom = Math.min(state.lastRoomId || state.unlockedUpTo || 1, state.unlockedUpTo);
           openRoom(targetRoom);
+          if (state.isTimeUp || state.timeRemainingMs <= 0) {
+            state.isTimeUp = true;
+            openTimeUpModal();
+          } else {
+            startCountdownTimer();
+          }
         }
       }
     }
