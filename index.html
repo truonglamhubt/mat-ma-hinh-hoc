@@ -2367,7 +2367,7 @@
     };
 
     // Dán link Web App Google Apps Script của bạn vào giữa 2 dấu ngoặc kép bên dưới:
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxLux4Bs5z5xvUIwLnGNMaG7y-tQ2Eghjd2vrHT-MkOkC2Wm_a4EatEVoQ4XmDN4cXk/exec";
+    const GOOGLE_SCRIPT_URL = "";
 
     // Khóa Ví Tài Khoản DÙNG CHUNG cho tất cả các ứng dụng giải đố trên truonglamhubt.github.io
     const SHARED_WALLETS_KEY = "truonglam_puzzle_wallets_v1";
@@ -3266,11 +3266,12 @@
       copyText(text, btnEl);
     }
 
-    function findReferrerByCode(codeUpper) {
+    function findReferrerByCode(codeUpper, fallbackName = "") {
+      const cleanCode = String(codeUpper || "").trim().toUpperCase();
       const pMap = getProgressMap();
       for (const snap of Object.values(pMap)) {
         if (!snap || !snap.playerKey) continue;
-        if (getPlayerReferralCode(snap.playerKey).toUpperCase() === codeUpper) {
+        if (getPlayerReferralCode(snap.playerKey).toUpperCase() === cleanCode) {
           return {
             playerKey: snap.playerKey,
             name: snap.name,
@@ -3282,13 +3283,43 @@
       const wallets = getSharedWallets();
       for (const w of Object.values(wallets)) {
         if (!w || !w.playerKey) continue;
-        if (getPlayerReferralCode(w.playerKey).toUpperCase() === codeUpper) {
+        if (getPlayerReferralCode(w.playerKey).toUpperCase() === cleanCode) {
           return {
             playerKey: w.playerKey,
             name: w.name || "Cộng tác viên",
             avatarId: w.avatarId || "boy_astro"
           };
         }
+      }
+
+      const reg = getRegistry();
+      if (Array.isArray(reg.logs)) {
+        for (const lg of reg.logs) {
+          if (!lg || !lg.name || !lg.dob) continue;
+          const parts = String(lg.dob).split("/");
+          if (parts.length === 3) {
+            const dobCode = `${parts[0].padStart(2, "0")}${parts[1].padStart(2, "0")}${parts[2].trim()}`;
+            const candKey = normalizePlayerKey(lg.name, dobCode);
+            if (getPlayerReferralCode(candKey).toUpperCase() === cleanCode) {
+              return {
+                playerKey: candKey,
+                name: lg.name,
+                avatarId: "boy_astro"
+              };
+            }
+          }
+        }
+      }
+
+      // Nếu người giới thiệu chơi ở trình duyệt/máy khác nhưng có nhập tên người giới thiệu:
+      const cleanFallback = String(fallbackName || "").trim().replace(/\s+/g, " ");
+      if (cleanFallback) {
+        const refKeyByName = `ctv_name|${stripVietnameseAccents(cleanFallback).trim().replace(/\s+/g, " ").toLowerCase()}`;
+        return {
+          playerKey: refKeyByName,
+          name: cleanFallback,
+          avatarId: "boy_astro"
+        };
       }
 
       return null;
@@ -3304,7 +3335,7 @@
         refCodeCheck = verifyReferralCodeFormat(cleanRefCode);
       }
 
-      const matchedRef = cleanRefCode ? findReferrerByCode(cleanRefCode) : null;
+      const matchedRef = cleanRefCode ? findReferrerByCode(cleanRefCode, cleanRefName) : null;
       const resolvedReferrerName =
         cleanRefName ||
         (matchedRef && matchedRef.name) ||
@@ -3333,6 +3364,12 @@
             `🤝 Thưởng giới thiệu người chơi mới: ${newPlayerInfo.name} (${cleanRefCode})`,
             { isReward: true, name: matchedRef.name, avatarId: matchedRef.avatarId }
           );
+          // Nếu người giới thiệu đang là phiên hoạt động hiện tại, cập nhật ngay số dư trên thanh trên cùng
+          if (state.player && state.player.playerKey === matchedRef.playerKey) {
+            state.balance = getOrInitPlayerWallet(matchedRef.playerKey, matchedRef.name, matchedRef.avatarId).balance;
+            updateHeader(true);
+            saveState(true);
+          }
         }
       } else if (duplicateCheck) {
         statusLabel = "Đã ghi nhận trước đó (tránh cộng trùng)";
