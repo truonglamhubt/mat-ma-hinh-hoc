@@ -506,6 +506,32 @@
     .tx-pos { color: #86efac; font-weight: 800; white-space: nowrap; }
     .tx-neg { color: #fda4af; font-weight: 800; white-space: nowrap; }
 
+
+    /* ===== STREAK MILESTONE REWARD MODAL ===== */
+    .streak-reward-box {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.24), rgba(34, 197, 94, 0.2));
+      border: 2px solid #facc15;
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin: 12px 0 18px;
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.28);
+    }
+
+    .streak-amount-big {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #fde047;
+      line-height: 1.2;
+      margin: 4px 0;
+    }
+
+    .streak-balance-line {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #86efac;
+    }
+
     /* ===== MAIN CONTAINER ===== */
     .container {
       max-width: 1120px;
@@ -2227,6 +2253,23 @@
     </div>
   </div>
 
+
+  <!-- MODAL: CHÚC MỪNG THƯỞNG MỐC CÂU KHÔNG DÙNG GỢI Ý (3 / 6 / 9 / 12 CÂU) -->
+  <div id="streakRewardModal" class="modal-backdrop hidden">
+    <div class="modal-card gold-border">
+      <div class="modal-avatar-wrap" id="streakModalAvatar"></div>
+      <div class="hero-badge" id="streakMilestoneBadge">🏅 MỐC 3 CÂU LIÊN TIẾP KHÔNG GỢI Ý</div>
+      <h2 id="streakModalTitle">Chúc Mừng Nhận Thưởng Trí Tuệ!</h2>
+      <div class="streak-reward-box">
+        <div style="font-size:0.92rem;color:#fef9c3;font-weight:700;" id="streakReasonText"></div>
+        <div class="streak-amount-big" id="streakAmountText">+10.000 VNĐ</div>
+        <div class="streak-balance-line" id="streakBalanceText"></div>
+      </div>
+      <p id="streakEncouragementMsg" style="font-size:0.95rem;color:#e2e8f0;margin-bottom:18px;"></p>
+      <button type="button" class="primary-btn" id="streakContinueBtn" onclick="closeStreakRewardModal()">Tiếp tục hành trình ➡</button>
+    </div>
+  </div>
+
   <!-- MODAL 4: CHÚC MỪNG SAU MỖI PHÒNG -->
   <div id="successModal" class="modal-backdrop hidden">
     <div class="modal-card">
@@ -2254,8 +2297,20 @@
     // Phần thưởng Top 3 Bảng Xếp Hạng (tự động cộng vào ví dùng chung các ứng dụng giải đố)
     const TOP_REWARDS = [300000, 200000, 100000];
 
+    // Mốc thưởng không dùng sự trợ giúp (gợi ý):
+    // 3 câu liên tiếp không gợi ý = +10.000 VNĐ
+    // 6 câu không gợi ý = +20.000 VNĐ
+    // 9 câu không gợi ý = +30.000 VNĐ
+    // 12 câu không gợi ý = +100.000 VNĐ
+    const NO_HINT_MILESTONE_REWARDS = {
+      3: 10000,
+      6: 20000,
+      9: 30000,
+      12: 100000
+    };
+
     // Dán link Web App Google Apps Script của bạn vào giữa 2 dấu ngoặc kép bên dưới:
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxLux4Bs5z5xvUIwLnGNMaG7y-tQ2Eghjd2vrHT-MkOkC2Wm_a4EatEVoQ4XmDN4cXk/exec";
+    const GOOGLE_SCRIPT_URL = "";
 
     // Khóa Ví Tài Khoản DÙNG CHUNG cho tất cả các ứng dụng giải đố trên truonglamhubt.github.io
     const SHARED_WALLETS_KEY = "truonglam_puzzle_wallets_v1";
@@ -2278,6 +2333,10 @@
       timeRemainingMs: INITIAL_TIME_LIMIT_MS,
       extraTimePurchases: 0,
       isTimeUp: false,
+      noHintStreak: 0,
+      noHintTotalSolved: 0,
+      claimedStreakMilestones: [],
+      pendingStreakReward: null,
       leaderboardRecorded: false,
       lastRank: 0,
       lastRewardCredited: 0,
@@ -2737,7 +2796,7 @@
     }
 
     function isBlockingPauseModalOpen() {
-      const blockingIds = ["giftModal", "exitSaveModal", "timeUpModal", "topupModal", "adminLoginModal"];
+      const blockingIds = ["giftModal", "exitSaveModal", "timeUpModal", "topupModal", "adminLoginModal", "streakRewardModal"];
       return blockingIds.some((id) => {
         const el = document.getElementById(id);
         return el && !el.classList.contains("hidden");
@@ -3139,6 +3198,10 @@
         timeRemainingMs: Math.max(0, Number(state.timeRemainingMs) || 0),
         extraTimePurchases: Number(state.extraTimePurchases) || 0,
         isTimeUp: Boolean(state.isTimeUp),
+        noHintStreak: Number(state.noHintStreak) || 0,
+        noHintTotalSolved: Number(state.noHintTotalSolved) || 0,
+        claimedStreakMilestones: Array.isArray(state.claimedStreakMilestones) ? state.claimedStreakMilestones.slice() : [],
+        pendingStreakReward: state.pendingStreakReward || null,
         leaderboardRecorded: Boolean(state.leaderboardRecorded),
         lastRank: Number(state.lastRank) || 0,
         lastRewardCredited: Number(state.lastRewardCredited) || 0,
@@ -3212,6 +3275,10 @@
           state.timeRemainingMs = typeof parsed.timeRemainingMs === "number" ? Math.max(0, parsed.timeRemainingMs) : INITIAL_TIME_LIMIT_MS;
           state.extraTimePurchases = Number.isInteger(parsed.extraTimePurchases) ? parsed.extraTimePurchases : 0;
           state.isTimeUp = Boolean(parsed.isTimeUp) || state.timeRemainingMs <= 0;
+          state.noHintStreak = Number.isInteger(parsed.noHintStreak) ? parsed.noHintStreak : 0;
+          state.noHintTotalSolved = Number.isInteger(parsed.noHintTotalSolved) ? parsed.noHintTotalSolved : 0;
+          state.claimedStreakMilestones = Array.isArray(parsed.claimedStreakMilestones) ? parsed.claimedStreakMilestones : [];
+          state.pendingStreakReward = parsed.pendingStreakReward && typeof parsed.pendingStreakReward === "object" ? parsed.pendingStreakReward : null;
           state.leaderboardRecorded = Boolean(parsed.leaderboardRecorded);
           state.lastRank = Number.isInteger(parsed.lastRank) ? parsed.lastRank : 0;
           state.lastRewardCredited = typeof parsed.lastRewardCredited === "number" ? parsed.lastRewardCredited : 0;
@@ -3298,6 +3365,10 @@
       state.timeRemainingMs = typeof snap.timeRemainingMs === "number" ? Math.max(0, snap.timeRemainingMs) : INITIAL_TIME_LIMIT_MS;
       state.extraTimePurchases = Number.isInteger(snap.extraTimePurchases) ? snap.extraTimePurchases : 0;
       state.isTimeUp = Boolean(snap.isTimeUp) || state.timeRemainingMs <= 0;
+      state.noHintStreak = Number.isInteger(snap.noHintStreak) ? snap.noHintStreak : 0;
+      state.noHintTotalSolved = Number.isInteger(snap.noHintTotalSolved) ? snap.noHintTotalSolved : 0;
+      state.claimedStreakMilestones = Array.isArray(snap.claimedStreakMilestones) ? snap.claimedStreakMilestones.slice() : [];
+      state.pendingStreakReward = snap.pendingStreakReward && typeof snap.pendingStreakReward === "object" ? snap.pendingStreakReward : null;
       state.leaderboardRecorded = false;
       state.lastRank = 0;
       state.lastRewardCredited = 0;
@@ -3614,6 +3685,10 @@
       state.timeRemainingMs = INITIAL_TIME_LIMIT_MS;
       state.extraTimePurchases = 0;
       state.isTimeUp = false;
+      state.noHintStreak = 0;
+      state.noHintTotalSolved = 0;
+      state.claimedStreakMilestones = [];
+      state.pendingStreakReward = null;
       state.leaderboardRecorded = false;
       state.lastRank = 0;
       state.lastRewardCredited = 0;
@@ -4591,6 +4666,117 @@
       );
     }
 
+
+    // =========================================================================
+    // CƠ CHẾ THƯỞNG KHÔNG DÙNG GỢI Ý (3 CÂU: 10K | 6 CÂU: 20K | 9 CÂU: 30K | 12 CÂU: 100K)
+    // =========================================================================
+    function roomUsedAnyHint(roomId) {
+      const usedCount = Number(state.unlockedHintsByRoom[roomId]) || 0;
+      const found = Array.isArray(state.foundByRoom[roomId]) ? state.foundByRoom[roomId] : [];
+      const usedRoom12Heart = Number(roomId) === 12 && found.includes("heart");
+      return usedCount > 0 || usedRoom12Heart;
+    }
+
+    function evaluateNoHintRewardsAfterSolve(roomId) {
+      const usedHint = roomUsedAnyHint(roomId);
+      if (usedHint) {
+        state.noHintStreak = 0;
+      } else {
+        state.noHintStreak = (Number(state.noHintStreak) || 0) + 1;
+        state.noHintTotalSolved = (Number(state.noHintTotalSolved) || 0) + 1;
+      }
+
+      if (!Array.isArray(state.claimedStreakMilestones)) {
+        state.claimedStreakMilestones = [];
+      }
+
+      // Kiểm tra các mốc 3, 6, 9, 12 theo chuỗi liên tiếp không dùng gợi ý (và cả mốc 12 nếu đủ 12 câu không gợi ý)
+      const milestonesToCheck = [3, 6, 9, 12];
+      let newlyAwarded = null;
+
+      for (const m of milestonesToCheck) {
+        if (state.claimedStreakMilestones.includes(m)) continue;
+        const qualifies = (m === 12)
+          ? (state.noHintStreak >= 12 || state.noHintTotalSolved >= 12)
+          : (state.noHintStreak >= m);
+
+        if (qualifies) {
+          const prize = NO_HINT_MILESTONE_REWARDS[m] || 0;
+          if (prize > 0 && state.player) {
+            state.claimedStreakMilestones.push(m);
+            const reasonText = (m === 3)
+              ? "🏅 Trả lời 3 câu liên tiếp không dùng gợi ý!"
+              : (m === 12
+                ? "👑 Chinh phục 12/12 câu không sử dụng sự trợ giúp!"
+                : `🌟 Hoàn thành ${m} câu không sử dụng sự trợ giúp!`);
+
+            const newBal = adjustPlayerWallet(
+              state.player.playerKey,
+              prize,
+              reasonText,
+              { isReward: true }
+            );
+            state.balance = newBal;
+            newlyAwarded = {
+              milestone: m,
+              amount: prize,
+              reasonText: reasonText,
+              balanceAfter: newBal
+            };
+            break;
+          }
+        }
+      }
+
+      return newlyAwarded;
+    }
+
+    function openStreakRewardModal(rewardInfo) {
+      if (!rewardInfo || !state.player) return;
+      state.pendingStreakReward = rewardInfo;
+      saveState(false);
+
+      document.getElementById("streakModalAvatar").innerHTML = getSafeAvatarHTML(state.player.avatarId, 76);
+      document.getElementById("streakMilestoneBadge").textContent = `🎉 PHẦN THƯỞNG MỐC ${rewardInfo.milestone} CÂU`;
+      document.getElementById("streakModalTitle").textContent = "Chúc Mừng Nhận Thưởng Lớn!";
+      document.getElementById("streakReasonText").textContent = rewardInfo.reasonText;
+      document.getElementById("streakAmountText").textContent = `+${formatVND(rewardInfo.amount)}`;
+      document.getElementById("streakBalanceText").textContent =
+        `💰 Số dư hiện tại: ${formatVND(rewardInfo.balanceAfter)} (đã cộng trực tiếp vào Ví ở trên)`;
+
+      let encMsg = "Tuyệt vời! Bạn đang tự tin làm chủ tư duy hình học mà không cần trợ giúp.";
+      if (rewardInfo.milestone === 3) {
+        encMsg = "Khởi đầu cực kỳ xuất sắc! Tiếp tục giữ vững mạch suy luận để chạm mốc 6 câu (+20.000 VNĐ) nhé!";
+      } else if (rewardInfo.milestone === 6) {
+        encMsg = "Bản lĩnh thật đáng nể! Đã đi được nửa chặng đường — hướng tới mốc 9 câu (+30.000 VNĐ) nào!";
+      } else if (rewardInfo.milestone === 9) {
+        encMsg = "Chỉ còn 3 căn phòng cuối cùng! Giữ trọn phong độ để nhận thêm thưởng lớn ở mốc 12 câu (+100.000 VNĐ)!";
+      } else if (rewardInfo.milestone === 12) {
+        encMsg = "KỲ TÍCH TRÍ TUỆ! Bạn đã hoàn thành trọn vẹn 12 câu mà không cần nhờ sự trợ giúp nào!";
+      }
+      document.getElementById("streakEncouragementMsg").textContent = encMsg;
+
+      playSound("coin");
+      document.getElementById("streakRewardModal").classList.remove("hidden");
+      document.getElementById("streakContinueBtn").focus();
+    }
+
+    function closeStreakRewardModal() {
+      const wasLastRoom = state.isFinished || currentRoomId === 12;
+      state.pendingStreakReward = null;
+      saveState(false);
+      document.getElementById("streakRewardModal").classList.add("hidden");
+      playSound("click");
+
+      if (wasLastRoom && state.isFinished) {
+        showVictoryScreen();
+      } else if (currentRoomId && currentRoomId < GAME_ROOMS.length) {
+        openRoom(currentRoomId + 1);
+      } else {
+        openMap();
+      }
+    }
+
     // =========================================================================
     // KIỂM TRA MẬT MÃ MỞ KHÓA CĂN PHÒNG
     // =========================================================================
@@ -4628,11 +4814,17 @@
       errEl.textContent = "";
       playSound("unlock");
 
-      if (!state.completed.includes(room.id)) state.completed.push(room.id);
+      const isFirstTimeSolve = !state.completed.includes(room.id);
+      if (isFirstTimeSolve) {
+        state.completed.push(room.id);
+      }
       if (room.id + 1 > state.unlockedUpTo && room.id < GAME_ROOMS.length) {
         state.unlockedUpTo = room.id + 1;
         state.lastRoomId = room.id + 1;
       }
+
+      const streakAward = isFirstTimeSolve ? evaluateNoHintRewardsAfterSolve(room.id) : null;
+
       if (room.id === 12) {
         state.isFinished = true;
         stopCountdownTimer();
@@ -4647,9 +4839,11 @@
 
       // Lưu tiến trình và đồng bộ lên Google Sheets ngay khi vượt qua mỗi phòng!
       saveState(true);
-      updateHeader(room.id === 12 && state.lastRewardCredited > 0);
+      updateHeader(Boolean(streakAward) || (room.id === 12 && state.lastRewardCredited > 0));
 
-      if (room.id === 12) {
+      if (streakAward) {
+        openStreakRewardModal(streakAward);
+      } else if (room.id === 12) {
         showVictoryScreen();
       } else {
         const msg = room.successMsg.replace(/\{name\}/g, escapeHtml(state.player.name));
@@ -4862,6 +5056,10 @@
       state.timeRemainingMs = INITIAL_TIME_LIMIT_MS;
       state.extraTimePurchases = 0;
       state.isTimeUp = false;
+      state.noHintStreak = 0;
+      state.noHintTotalSolved = 0;
+      state.claimedStreakMilestones = [];
+      state.pendingStreakReward = null;
       state.leaderboardRecorded = false;
       state.lastRank = 0;
       state.lastRewardCredited = 0;
