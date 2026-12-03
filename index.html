@@ -183,6 +183,92 @@
 
     .save-exit-btn:hover { background: #059669; color: #fff; }
 
+
+    /* ===== LOGIN MODE TABS (CHƠI MỚI vs ĐĂNG NHẬP LẠI) ===== */
+    .login-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+      background: rgba(8, 18, 33, 0.78);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(56, 189, 248, 0.32);
+    }
+
+    .login-mode-tab {
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    .login-mode-tab:hover {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .login-mode-tab.active-new {
+      background: linear-gradient(135deg, #0ea5e9, #22c55e);
+      color: #04111f;
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.3);
+    }
+
+    .login-mode-tab.active-resume {
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #1e1b4b;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.32);
+    }
+
+    .relogin-info-box {
+      background: rgba(250, 204, 21, 0.12);
+      border: 1.5px dashed rgba(250, 204, 21, 0.55);
+      border-radius: 14px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      text-align: left;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #fef3c7;
+    }
+
+    .exit-saved-banner {
+      background: rgba(34, 197, 94, 0.18);
+      border: 2px solid #22c55e;
+      color: #bbf7d0;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .primary-btn.resume-mode-btn {
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #1e1b4b;
+      box-shadow: 0 10px 25px rgba(249, 115, 22, 0.35);
+    }
+
+    .exit-summary-box {
+      background: rgba(8, 18, 33, 0.82);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      text-align: left;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: #e0f2fe;
+    }
+
     /* ===== MAIN CONTAINER ===== */
     .container {
       max-width: 1120px;
@@ -1231,7 +1317,7 @@
       </div>
       <button type="button" class="icon-btn" id="soundToggleBtn" onclick="toggleSound()">🔊 Âm thanh</button>
       <button type="button" class="icon-btn" onclick="openAdminLoginModal()" title="Quản trị viên">⚙️</button>
-      <button type="button" class="icon-btn save-exit-btn" onclick="pauseAndExitGame()" title="Lưu tiến trình đang chơi và quay lại màn hình đăng nhập">💾 Lưu &amp; Thoát</button>
+      <button type="button" class="icon-btn save-exit-btn" onclick="openExitSaveModal()" title="Lưu tiến trình đang chơi và thoát ra màn hình đăng nhập">🚪 Thoát &amp; Lưu</button>
     </div>
   </header>
 
@@ -1243,6 +1329,9 @@
       <div class="login-card">
         <div class="hero-badge">🚀 CHIẾN DỊCH GIẢI CỨU TRÁI ĐẤT • TOÁN HÌNH HỌC LỚP 5</div>
         <h1>12 Căn Phòng Mật Mã Bí Ẩn</h1>
+
+        <!-- THÔNG BÁO XÁC NHẬN VỪA LƯU TIẾN TRÌNH KHI THOÁT -->
+        <div id="exitSavedBanner" class="exit-saved-banner hidden"></div>
 
         <!-- DANH SÁCH HỒ SƠ ĐANG CHƠI DỞ TRÊN MÁY (TỰ ĐỘNG HIỆN KHI CÓ) -->
         <div id="savedSessionsBox" class="saved-sessions-box hidden">
@@ -1270,9 +1359,19 @@
           Thực thể bóng tối <strong>Hắc Ám Vô Cực</strong> vừa khóa chặt nguồn năng lượng sự sống của Trái Đất bên trong <strong>Pháo Đài 12 Căn Phòng Hình Học</strong>. Chỉ có trí tuệ, đôi mắt quan sát và trái tim dũng cảm của <strong>BẠN</strong> mới giải mã được tất cả các ô cửa để cứu nhân loại!
         </div>
 
+        <!-- HAI CHẾ ĐỘ RÕ RÀNG: ĐĂNG KÝ CHƠI MỚI vs ĐĂNG NHẬP LẠI CHƠI TIẾP -->
+        <div class="login-mode-tabs">
+          <button type="button" id="modeTabNew" class="login-mode-tab active-new" onclick="setLoginMode('new')">🆕 Đăng Ký Chơi Mới</button>
+          <button type="button" id="modeTabRelogin" class="login-mode-tab" onclick="setLoginMode('relogin')">🔑 Đăng Nhập Lại (Chơi Tiếp)</button>
+        </div>
+
+        <div id="reloginInfoBox" class="relogin-info-box hidden">
+          🔑 <strong>Chế độ Đăng Nhập Lại để Chơi Tiếp:</strong> Nhập đúng <strong>Họ và tên</strong> cùng <strong>Ngày – Tháng – Năm sinh</strong> của lần chơi trước để tiếp tục ngay tại căn phòng đang dừng (giữ nguyên Quỹ tiền, Manh mối &amp; Avatar). <strong>KHÔNG bị tính là lượt đăng nhập thứ 2!</strong>
+        </div>
+
         <form id="loginForm" onsubmit="handleLogin(event)">
-          <!-- CHỌN AVATAR (4 NAM + 4 NỮ) -->
-          <div class="form-group">
+          <!-- CHỌN AVATAR (4 NAM + 4 NỮ) - CHỈ HIỆN KHI ĐĂNG KÝ CHƠI MỚI -->
+          <div class="form-group" id="avatarPickerGroup">
             <label>🎭 Chọn Avatar Người Hùng của bạn (4 Nam • 4 Nữ)</label>
             <div class="avatar-picker-wrap">
               <div class="avatar-group-label">👦 Phong cách Nam</div>
@@ -1442,7 +1541,10 @@
           <h2 id="roomTitle">Phòng 01</h2>
           <span class="pill" id="roomShapeBadge">Hình Vuông</span>
         </div>
-        <span class="pill" id="clueProgressPill">Manh mối: 0/2</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="pill" id="clueProgressPill">Manh mối: 0/2</span>
+          <button type="button" class="icon-btn save-exit-btn" onclick="openExitSaveModal()">🚪 Thoát &amp; Lưu</button>
+        </div>
       </div>
 
       <div class="room-intro-banner" id="roomIntro"></div>
@@ -1649,6 +1751,23 @@
     </section>
   </main>
 
+
+  <!-- MODAL: XÁC NHẬN THOÁT & LƯU TIẾN TRÌNH -->
+  <div id="exitSaveModal" class="modal-backdrop hidden">
+    <div class="modal-card blue-border">
+      <div class="modal-avatar-wrap" id="exitModalAvatar"></div>
+      <h2>🚪 Thoát &amp; Lưu Tiến Trình?</h2>
+      <div id="exitSummaryBox" class="exit-summary-box"></div>
+      <p style="font-size:0.92rem;color:#a7f3d0;margin-bottom:16px;">
+        ✅ Hệ thống sẽ lưu toàn bộ dữ liệu hiện tại (phòng đang chơi, manh mối, gợi ý đã mở và Quỹ tiền). Lần sau bạn chỉ cần chọn <strong>🔑 Đăng Nhập Lại (Chơi Tiếp)</strong> để chơi tiếp ngay mà <strong>KHÔNG bị tính lượt mới</strong>!
+      </p>
+      <div class="modal-btn-row">
+        <button type="button" class="btn-secondary" id="exitCancelBtn" onclick="closeExitSaveModal()">Ở lại chơi tiếp</button>
+        <button type="button" class="btn-gold" id="exitConfirmBtn" onclick="confirmSaveAndExit()">💾 Lưu &amp; Thoát ra</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: PHÁT HIỆN HÀNH TRÌNH ĐANG CHƠI DỞ (TIẾP TỤC HAY CHƠI LẠI) -->
   <div id="resumeModal" class="modal-backdrop hidden">
     <div class="modal-card blue-border">
@@ -1810,6 +1929,7 @@
     };
 
     let selectedAvatarId = "boy_astro";
+    let loginMode = "new"; // "new" | "relogin"
     let currentRoomId = null;
     let pendingHintAction = null;
     let pendingBlockedLogin = null;
@@ -1840,7 +1960,23 @@
       el.classList.remove("hidden");
     }
 
+    function stripVietnameseAccents(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D");
+    }
+
     function normalizePlayerKey(name, dobCode) {
+      const cleanName = stripVietnameseAccents(name)
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+      return `${cleanName}|${dobCode}`;
+    }
+
+    function getLegacyPlayerKey(name, dobCode) {
       const cleanName = String(name || "")
         .normalize("NFC")
         .trim()
@@ -1928,17 +2064,22 @@
     // =========================================================================
     // KẾT NỐI GOOGLE APPS SCRIPT & EMAIL FORMSUBMIT
     // =========================================================================
-    async function callGoogleScript(payload) {
+    async function callGoogleScript(payload, timeoutMs = 8000) {
       if (!GOOGLE_SCRIPT_URL) return null;
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
       try {
         const res = await fetch(GOOGLE_SCRIPT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller ? controller.signal : undefined
         });
+        if (timer) clearTimeout(timer);
         if (!res.ok) return null;
         return await res.json();
       } catch (e) {
+        if (timer) clearTimeout(timer);
         return null;
       }
     }
@@ -2110,7 +2251,7 @@
       };
     }
 
-    function saveState(syncToCloud = false) {
+    async function saveState(syncToCloud = false) {
       try {
         if (state.player) {
           const snap = buildProgressSnapshot();
@@ -2121,16 +2262,17 @@
           // 1. Lưu phiên hiện tại
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 
-          // 2. Lưu vào bản đồ lịch sử nhiều người chơi trên máy
+          // 2. Lưu vào bản đồ lịch sử nhiều người chơi trên máy (chuẩn hóa không dấu)
           const pMap = getProgressMap();
           pMap[snap.playerKey] = snap;
           saveProgressMap(pMap);
 
           // 3. Đồng bộ lên Google Sheets (sheet TienTrinh) để chơi tiếp xuyên thiết bị
           if (syncToCloud && GOOGLE_SCRIPT_URL) {
-            callGoogleScript({
+            return await callGoogleScript({
               action: "save_progress",
               playerKey: snap.playerKey,
+              legacyKey: getLegacyPlayerKey(snap.name, snap.dobCode),
               name: snap.name,
               dobFormatted: snap.dobFormatted,
               avatarId: snap.avatarId,
@@ -2140,12 +2282,16 @@
               isFinished: snap.isFinished,
               snapshotJson: JSON.stringify(snap),
               updatedAt: snap.updatedAt
-            });
+            }, 6500);
           }
+          return { ok: true, localOnly: true };
         } else {
           localStorage.removeItem(STORAGE_KEY);
+          return { ok: true };
         }
-      } catch (e) {}
+      } catch (e) {
+        return null;
+      }
     }
 
     function loadActiveSession() {
@@ -2217,6 +2363,8 @@
     }
 
     function resumeFromSnapshot(snap, useNewSelectedAvatar = false) {
+      const exBan = document.getElementById("exitSavedBanner");
+      if (exBan) exBan.classList.add("hidden");
       const chosenAvatar = useNewSelectedAvatar ? selectedAvatarId : (snap.avatarId || selectedAvatarId || "boy_astro");
       state.player = {
         playerKey: snap.playerKey || normalizePlayerKey(snap.name, snap.dobCode),
@@ -2283,7 +2431,82 @@
     }
 
     // =========================================================================
-    // ĐĂNG NHẬP NGƯỜI CHƠI (KIỂM TRA BẢN LƯU -> HOẶC TẠO LƯỢT MỚI 100.000 VNĐ)
+    // CHUYỂN TAB ĐĂNG NHẬP (CHƠI MỚI vs ĐĂNG NHẬP LẠI CHƠI TIẾP)
+    // =========================================================================
+    function setLoginMode(mode) {
+      loginMode = mode === "relogin" ? "relogin" : "new";
+      const isRelogin = loginMode === "relogin";
+
+      const tabNew = document.getElementById("modeTabNew");
+      const tabRelogin = document.getElementById("modeTabRelogin");
+      const avatarGroup = document.getElementById("avatarPickerGroup");
+      const reloginBox = document.getElementById("reloginInfoBox");
+      const submitBtn = document.getElementById("loginSubmitBtn");
+      const errEl = document.getElementById("loginError");
+
+      tabNew.className = `login-mode-tab ${isRelogin ? "" : "active-new"}`;
+      tabRelogin.className = `login-mode-tab ${isRelogin ? "active-resume" : ""}`;
+      avatarGroup.classList.toggle("hidden", isRelogin);
+      reloginBox.classList.toggle("hidden", !isRelogin);
+      submitBtn.classList.toggle("resume-mode-btn", isRelogin);
+      submitBtn.textContent = isRelogin
+        ? "▶ Đăng Nhập Lại & Tiếp Tục Chơi (Không Mất Lượt)"
+        : "🎁 Nhận 100.000 VNĐ & Bắt Đầu Chinh Phục!";
+      errEl.textContent = "";
+      playSound("click");
+    }
+
+    async function findSavedProgressForPlayer(name, dobCode) {
+      const playerKey = normalizePlayerKey(name, dobCode);
+      const legacyKey = getLegacyPlayerKey(name, dobCode);
+      const pMap = getProgressMap();
+
+      const isValidUnfinished = (s) =>
+        s && !s.isFinished && Array.isArray(s.completed) && s.completed.length < 12;
+
+      // Tìm trong bộ nhớ máy (kiểm tra cả khóa không dấu, khóa có dấu cũ, lẫn quét so khớp mềm)
+      let bestSnap = null;
+      const candidates = [pMap[playerKey], pMap[legacyKey]];
+      Object.values(pMap).forEach((entry) => {
+        if (entry && entry.dobCode === dobCode && normalizePlayerKey(entry.name, entry.dobCode) === playerKey) {
+          candidates.push(entry);
+        }
+      });
+
+      candidates.forEach((cand) => {
+        if (isValidUnfinished(cand)) {
+          if (!bestSnap || (cand.updatedTs || 0) > (bestSnap.updatedTs || 0)) {
+            bestSnap = cand;
+          }
+        }
+      });
+
+      // Tìm bổ sung từ Google Sheets (sheet TienTrinh) để hỗ trợ đổi máy tính/điện thoại
+      if (GOOGLE_SCRIPT_URL) {
+        const cloudProg = await callGoogleScript({
+          action: "get_progress",
+          playerKey,
+          legacyKey
+        }, 7000);
+        if (cloudProg && cloudProg.ok && cloudProg.snapshotJson) {
+          try {
+            const parsedCloud = JSON.parse(cloudProg.snapshotJson);
+            if (isValidUnfinished(parsedCloud)) {
+              if (!bestSnap || (parsedCloud.updatedTs || 0) > (bestSnap.updatedTs || 0)) {
+                bestSnap = parsedCloud;
+                pMap[playerKey] = parsedCloud;
+                saveProgressMap(pMap);
+              }
+            }
+          } catch (ex) {}
+        }
+      }
+
+      return bestSnap;
+    }
+
+    // =========================================================================
+    // ĐĂNG NHẬP NGƯỜI CHƠI (CHẾ ĐỘ ĐĂNG NHẬP LẠI CHƠI TIẾP / ĐĂNG KÝ CHƠI MỚI)
     // =========================================================================
     async function handleLogin(e) {
       e.preventDefault();
@@ -2318,31 +2541,27 @@
       const freshInput = { name, dobCode, dobFormatted, playerKey, avatarId: selectedAvatarId };
 
       btn.disabled = true;
-      btn.textContent = "⏳ Đang kiểm tra lịch sử chơi & hồ sơ...";
+      btn.textContent = "⏳ Đang tìm lịch sử chơi đã lưu...";
 
-      // Bước 1: Kiểm tra xem người chơi có hành trình đang chơi dở không (Local + Google Sheets)
-      const pMap = getProgressMap();
-      let bestSnap = pMap[playerKey] || null;
-      if (bestSnap && (bestSnap.isFinished || !Array.isArray(bestSnap.completed) || bestSnap.completed.length >= 12)) {
-        bestSnap = null;
-      }
+      const bestSnap = await findSavedProgressForPlayer(name, dobCode);
 
-      if (GOOGLE_SCRIPT_URL) {
-        const cloudProg = await callGoogleScript({ action: "get_progress", playerKey });
-        if (cloudProg && cloudProg.ok && cloudProg.snapshotJson) {
-          try {
-            const parsedCloud = JSON.parse(cloudProg.snapshotJson);
-            if (parsedCloud && !parsedCloud.isFinished && Array.isArray(parsedCloud.completed) && parsedCloud.completed.length < 12) {
-              if (!bestSnap || (parsedCloud.updatedTs || 0) > (bestSnap.updatedTs || 0)) {
-                bestSnap = parsedCloud;
-                pMap[playerKey] = parsedCloud;
-                saveProgressMap(pMap);
-              }
-            }
-          } catch (ex) {}
+      // TRƯỜNG HỢP A: NGƯỜI CHƠI ĐANG Ở TAB "🔑 ĐĂNG NHẬP LẠI (CHƠI TIẾP)"
+      if (loginMode === "relogin") {
+        btn.disabled = false;
+        btn.textContent = "▶ Đăng Nhập Lại & Tiếp Tục Chơi (Không Mất Lượt)";
+        if (bestSnap) {
+          // Khôi phục ngay dữ liệu cũ — TUYỆT ĐỐI KHÔNG gọi register, KHÔNG tính lượt thứ 2!
+          resumeFromSnapshot(bestSnap, false);
+          return;
+        } else {
+          playSound("error");
+          errEl.textContent = "Không tìm thấy tiến trình chơi dở cho hồ sơ này! Hãy kiểm tra lại Họ tên / Ngày sinh hoặc chuyển sang tab '🆕 Đăng Ký Chơi Mới'.";
+          return;
         }
       }
 
+      // TRƯỜNG HỢP B: NGƯỜI CHƠI ĐANG Ở TAB "🆕 ĐĂNG KÝ CHƠI MỚI"
+      // Lớp bảo vệ kép: nếu trùng người đang chơi dở -> tự động chặn tính lượt 2 & hỏi tiếp tục!
       if (bestSnap) {
         btn.disabled = false;
         btn.textContent = "🎁 Nhận 100.000 VNĐ & Bắt Đầu Chinh Phục!";
@@ -2351,7 +2570,7 @@
         return;
       }
 
-      // Bước 2: Chưa có bản lưu dở -> Đăng ký lượt chơi mới
+      // Chưa có bản lưu dở -> Đăng ký lượt chơi mới
       await proceedFreshRegistration(freshInput);
     }
 
@@ -2362,7 +2581,9 @@
       btn.textContent = "⏳ Đang chuẩn bị Quà 100.000 VNĐ...";
 
       const reg = getRegistry();
-      let attemptNumber = (reg.counts[info.playerKey] || 0) + 1;
+      const legKey = getLegacyPlayerKey(info.name, info.dobCode);
+      const prevLocalCount = Math.max(reg.counts[info.playerKey] || 0, reg.counts[legKey] || 0);
+      let attemptNumber = prevLocalCount + 1;
       let stt = reg.nextStt;
       let serverHandledEmail = false;
 
@@ -2434,6 +2655,8 @@
 
     function startPlayerSession(info, startBalance) {
       pendingBlockedLogin = null;
+      const exBan = document.getElementById("exitSavedBanner");
+      if (exBan) exBan.classList.add("hidden");
       const initBal = typeof startBalance === "number" ? startBalance : STARTING_GIFT_VND;
       const avatarId = info.avatarId || selectedAvatarId || "boy_astro";
 
@@ -3571,12 +3794,66 @@
       if (canvas) canvas.classList.add("hidden");
     }
 
-    // LƯU TIẾN TRÌNH ĐANG CHƠI & QUAY LẠI MÀN HÌNH ĐĂNG NHẬP (KHÔNG XÓA LỊCH SỬ)
-    function pauseAndExitGame() {
-      if (state.player && !state.isFinished) {
-        saveState(true);
+    // MỞ HỘP THOẠI THOÁT & LƯU TIẾN TRÌNH AN TOÀN
+    function openExitSaveModal() {
+      if (!state.player) {
+        finishAndGoLogin();
+        return;
       }
+      if (state.isFinished) {
+        finishAndGoLogin();
+        return;
+      }
+
+      const roomNum = String(currentRoomId || state.lastRoomId || state.unlockedUpTo || 1).padStart(2, "0");
+      document.getElementById("exitModalAvatar").innerHTML = getSafeAvatarHTML(state.player.avatarId, 74);
+      document.getElementById("exitSummaryBox").innerHTML =
+        `👤 Người hùng: <strong>${escapeHtml(state.player.name)}</strong> (${escapeHtml(state.player.dobFormatted || "")})<br/>` +
+        `📍 Đang dừng tại: <strong style="color:#fde047;">Phòng ${roomNum}</strong> (đã qua <strong>${state.completed.length}/12 phòng</strong>)<br/>` +
+        `💰 Quỹ Trí Tuệ bảo lưu: <strong style="color:#86efac;">${formatVND(state.balance)}</strong>`;
+
+      const confirmBtn = document.getElementById("exitConfirmBtn");
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = "💾 Lưu & Thoát ra";
+      document.getElementById("exitCancelBtn").disabled = false;
+      document.getElementById("exitSaveModal").classList.remove("hidden");
+      playSound("click");
+    }
+
+    function closeExitSaveModal() {
+      document.getElementById("exitSaveModal").classList.add("hidden");
+    }
+
+    async function confirmSaveAndExit() {
+      const confirmBtn = document.getElementById("exitConfirmBtn");
+      const cancelBtn = document.getElementById("exitCancelBtn");
+      confirmBtn.disabled = true;
+      cancelBtn.disabled = true;
+      confirmBtn.textContent = "⏳ Đang lưu dữ liệu...";
+
+      const savedName = state.player ? state.player.name : "";
+      const savedDob = state.player ? (state.player.dobFormatted || "") : "";
+      const savedRoom = String(currentRoomId || state.lastRoomId || state.unlockedUpTo || 1).padStart(2, "0");
+      const savedBalance = state.balance;
+
+      // Chờ lưu hoàn tất cả bộ nhớ máy lẫn Google Sheets (TienTrinh) trước khi thoát
+      const syncRes = await saveState(true);
+      const cloudSynced = Boolean(syncRes && syncRes.ok && !syncRes.localOnly);
+
+      closeExitSaveModal();
       finishAndGoLogin();
+
+      // Chuyển sẵn sang tab "Đăng nhập lại" và hiện thông báo đã lưu thành công
+      setLoginMode("relogin");
+      const banner = document.getElementById("exitSavedBanner");
+      if (banner && savedName) {
+        banner.innerHTML =
+          `✅ <strong>Đã lưu an toàn tiến trình của ${escapeHtml(savedName)} (${escapeHtml(savedDob)})!</strong><br/>` +
+          `📍 Đang dừng tại <strong>Phòng ${savedRoom}</strong> • 💰 Quỹ bảo lưu: <strong>${formatVND(savedBalance)}</strong>` +
+          `${cloudSynced ? " • ☁️ Đã đồng bộ lên Google Sheets" : ""}<br/>` +
+          `👉 Khi quay lại, chỉ cần bấm <strong>▶ Chơi tiếp</strong> ở khung bên dưới hoặc dùng tab <strong>🔑 Đăng Nhập Lại</strong> — <strong>KHÔNG bị tính lượt thứ 2!</strong>`;
+        banner.classList.remove("hidden");
+      }
     }
 
     function finishAndGoLogin() {
