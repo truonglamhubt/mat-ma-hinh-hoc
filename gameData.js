@@ -213,6 +213,247 @@ function parseAndVerifyTopupCode(rawInput) {
   };
 }
 
+
+// 5. BỘ 8 AVATAR HOẠT HÌNH (4 NAM + 4 NỮ THEO 8 PHONG CÁCH KHÁC NHAU)
+const HERO_AVATARS = [
+  // ==================== 4 AVATAR NAM ====================
+  {
+    id: "boy_astro",
+    gender: "nam",
+    name: "Phi Hành Gia",
+    styleTag: "Vũ trụ",
+    accent: "#38bdf8",
+    svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="avBg1" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#0c2d57"/></radialGradient></defs>
+      <circle cx="60" cy="60" r="58" fill="url(#avBg1)"/>
+      <circle cx="22" cy="28" r="2.5" fill="#fde047"/><circle cx="96" cy="24" r="2" fill="#fff"/><circle cx="98" cy="86" r="2.5" fill="#7dd3fc"/>
+      <!-- Áo phi hành gia -->
+      <path d="M22 118 C25 90, 40 84, 60 84 C80 84, 95 90, 98 118 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="46" y="94" width="28" height="14" rx="4" fill="#0284c7"/>
+      <circle cx="53" cy="101" r="3" fill="#fde047"/><circle cx="67" cy="101" r="3" fill="#22c55e"/>
+      <!-- Mũ bảo hộ phi hành gia -->
+      <circle cx="60" cy="54" r="34" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>
+      <circle cx="60" cy="56" r="26" fill="#ffdbb5"/>
+      <!-- Tóc nam gọn gàng -->
+      <path d="M35 50 C37 31, 82 30, 85 50 C76 41, 64 38, 48 44 C42 46, 38 48, 35 50 Z" fill="#1e293b"/>
+      <!-- Mặt tươi vui -->
+      <circle cx="50" cy="56" r="3.4" fill="#0f172a"/><circle cx="70" cy="56" r="3.4" fill="#0f172a"/>
+      <circle cx="51.2" cy="54.8" r="1.1" fill="#fff"/><circle cx="71.2" cy="54.8" r="1.1" fill="#fff"/>
+      <circle cx="43" cy="63" r="4.2" fill="#fb7185" opacity="0.45"/><circle cx="77" cy="63" r="4.2" fill="#fb7185" opacity="0.45"/>
+      <path d="M51 67 Q60 75 69 67" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linecap="round"/>
+      <!-- Viền kính phản sáng -->
+      <path d="M39 39 Q50 31 64 33" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+    </svg>`
+  },
+  {
+    id: "boy_detective",
+    gender: "nam",
+    name: "Thám Tử Nhí",
+    styleTag: "Suy luận",
+    accent: "#f59e0b",
+    svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="avBg2" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#451a03"/></radialGradient></defs>
+      <circle cx="60" cy="60" r="58" fill="url(#avBg2)"/>
+      <!-- Áo khoác thám tử -->
+      <path d="M22 118 C25 90, 40 84, 60 84 C80 84, 95 90, 98 118 Z" fill="#92400e"/>
+      <polygon points="48,84 60,104 72,84" fill="#fef3c7"/>
+      <polygon points="57,88 63,88 61,106 59,106" fill="#dc2626"/>
+      <!-- Tai & Khuôn mặt -->
+      <circle cx="33" cy="60" r="6" fill="#f7cfa6"/><circle cx="87" cy="60" r="6" fill="#f7cfa6"/>
+      <circle cx="60" cy="58" r="27" fill="#ffe0bd"/>
+      <!-- Tóc nâu -->
+      <path d="M34 52 C36 33, 84 33, 86 52 C74 44, 46 44, 34 52 Z" fill="#451a03"/>
+      <!-- Mũ thám tử -->
+      <ellipse cx="60" cy="36" rx="34" ry="8" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+      <path d="M34 36 C36 16, 84 16, 86 36 Z" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+      <rect x="36" y="31" width="48" height="5" fill="#78350f"/>
+      <!-- Kính tròn thông minh -->
+      <circle cx="49" cy="59" r="8.5" fill="#e0f2fe" fill-opacity="0.35" stroke="#1e293b" stroke-width="2.6"/>
+      <circle cx="71" cy="59" r="8.5" fill="#e0f2fe" fill-opacity="0.35" stroke="#1e293b" stroke-width="2.6"/>
+      <line x1="57.5" y1="59" x2="62.5" y2="59" stroke="#1e293b" stroke-width="2.6"/>
+      <circle cx="49" cy="59" r="3" fill="#0f172a"/><circle cx="71" cy="59" r="3" fill="#0f172a"/>
+      <path d="M52 72 Q60 78 68 71" fill="none" stroke="#991b1b" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    id: "boy_hero",
+    gender: "nam",
+    name: "Siêu Anh Hùng",
+    styleTag: "Dũng cảm",
+    accent: "#ef4444",
+    svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="avBg3" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#3b0764"/></radialGradient></defs>
+      <circle cx="60" cy="60" r="58" fill="url(#avBg3)"/>
+      <!-- Áo choàng & Giáp anh hùng -->
+      <path d="M18 118 L34 86 L86 86 L102 118 Z" fill="#dc2626"/>
+      <path d="M26 118 C30 92, 42 86, 60 86 C78 86, 90 92, 94 118 Z" fill="#1d4ed8"/>
+      <polygon points="60,92 64,102 74,102 66,108 69,117 60,111 51,117 54,108 46,102 56,102" fill="#facc15"/>
+      <!-- Mặt & Tóc dựng năng động -->
+      <circle cx="33" cy="60" r="6" fill="#f7cfa6"/><circle cx="87" cy="60" r="6" fill="#f7cfa6"/>
+      <circle cx="60" cy="59" r="27" fill="#ffe0bd"/>
+      <path d="M31 54 L36 30 L48 36 L58 20 L68 35 L81 27 L88 52 C78 42, 42 42, 31 54 Z" fill="#0f172a"/>
+      <!-- Mặt nạ anh hùng -->
+      <path d="M34 53 Q60 47 86 53 L84 65 Q60 61 36 65 Z" fill="#1d4ed8"/>
+      <ellipse cx="49" cy="58" rx="6" ry="4.2" fill="#fff"/><ellipse cx="71" cy="58" rx="6" ry="4.2" fill="#fff"/>
+      <circle cx="49" cy="58" r="2.5" fill="#0f172a"/><circle cx="71" cy="58" r="2.5" fill="#0f172a"/>
+      <path d="M51 73 Q60 81 69 73" fill="none" stroke="#991b1b" stroke-width="3" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    id: "boy_cyber",
+    gender: "nam",
+    name: "Kỹ Sư Hacker",
+    styleTag: "Công nghệ",
+    accent: "#22c55e",
+    svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="avBg4" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#052e16"/></radialGradient></defs>
+      <circle cx="60" cy="60" r="58" fill="url(#avBg4)"/>
+      <!-- Áo hoodie công nghệ -->
+      <path d="M22 118 C25 90, 40 84, 60 84 C80 84, 95 90, 98 118 Z" fill="#0f172a"/>
+      <path d="M45 86 L60 100 L75 86" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Tai nghe chụp đầu -->
+      <path d="M29 58 A31 31 0 0 1 91 58" fill="none" stroke="#22c55e" stroke-width="6.5" stroke-linecap="round"/>
+      <rect x="23" y="49" width="11" height="22" rx="5" fill="#0f172a" stroke="#4ade80" stroke-width="2"/>
+      <rect x="86" y="49" width="11" height="22" rx="5" fill="#0f172a" stroke="#4ade80" stroke-width="2"/>
+      <!-- Khuôn mặt & Tóc mái chéo -->
+      <circle cx="60" cy="59" r="26" fill="#ffdbb5"/>
+      <path d="M34 54 C34 32, 86 30, 86 55 C76 42, 62 48, 46 42 C40 44, 36 48, 34 54 Z" fill="#1e293b"/>
+      <!-- Kính neon chữ nhật -->
+      <rect x="40" y="53" width="17" height="11" rx="3" fill="#22c55e" fill-opacity="0.25" stroke="#0f172a" stroke-width="2.4"/>
+      <rect x="63" y="53" width="17" height="11" rx="3" fill="#22c55e" fill-opacity="0.25" stroke="#0f172a" stroke-width="2.4"/>
+      <line x1="57" y1="58" x2="63" y2="58" stroke="#0f172a" stroke-width="2.4"/>
+      <circle cx="48.5" cy="58.5" r="2.7" fill="#0f172a"/><circle cx="71.5" cy="58.5" r="2.7" fill="#0f172a"/>
+      <path d="M52 73 Q60 79 68 72" fill="none" stroke="#b91c1c" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>`
+  },
+
+  // ==================== 4 AVATAR NỮ ====================
+  {
+    id: "girl_pilot",
+    gender: "nu",
+    name: "Nữ Phi Công",
+    styleTag: "Năng động",
+    accent: "#f43f5e",
+    svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="avBg5" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#4c0519"/></radialGradient></defs>
+      <circle cx="60" cy="60" r="58" fill="url(#avBg5)"/>
+      <!-- Tóc đuôi ngựa phía sau -->
+      <path d="M82 46 C98 48, 102 72, 92 86 C86 76, 86 64, 80 56 Z" fill="#3b1d1e"/>
+      <circle cx="85" cy="48" r="5" fill="#facc15"/>
+      <!-- Áo phi công -->
+      <path d="M22 118 C25 90, 40 84, 60 84 C80 84, 95 90, 98 118 Z" fill="#0ea5e9"/>
+      <path d="M46 84 Q60 98 74 84" fill="#fef08a"/>
+      <!-- Mặt & Tóc mái -->
+      <circle cx="60" cy="59" r="26" fill="#ffe4c4"/>
+      <path d="M33 58 C32 30, 88 30, 87 58 C78 44, 66 40, 56 44 C46 40, 38 46, 33 58 Z" fill="#3b1d1e"/>
+      <!-- Kính phi công gài trên trán -->
+      <rect x="38" y="34" width="20" height="12" rx="6" fill="#38bdf8" stroke="#facc15" stroke-width="2.6"/>
+      <rect x="62" y="34" width="20" height="12" rx="6" fill="#38bdf8" stroke="#facc15" stroke-width="2.6"/>
+      <line x1="58" y1="40" x2="62" y2="40" stroke="#facc15" stroke-width="2.6"/>
+      <!-- Mắt to sáng & Má hồng -->
+      <circle cx="49" cy="60" r="3.6" fill="#1e293b"/><circle cx="71" cy="60" r="3.6" fill="#1e293b"/>
+      <circle cx="50.3" cy="58.6" r="1.3" fill="#fff"/><circle cx="72.3" cy="58.6" r="1.3" fill="#fff"/>
+      <circle cx="42" cy="67" r="4.5" fill="#fb7185" opacity="0.5"/><circle cx="78" cy="67" r="4.5" fill="#fb7185" opacity="0.5"/>
+      <path d="M52 72 Q60 80 68 72" fill="none" stroke="#e11d48" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    id: "girl_scholar",
+    gender: "nu",
+    name: "Cô Bé Thông Thái",
+    styleTag: "Học giả",
+    accent: "#a855f7",
+    svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="avBg6" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#2e1065"/></radialGradient></defs>
+      <circle cx="60" cy="60" r="58" fill="url(#avBg6)"/>
+      <!-- Tóc dài hai bên -->
+      <path d="M30 56 C28 84, 34 98, 42 102 L78 102 C86 98, 92 84, 90 56 Z" fill="#2c1810"/>
+      <!-- Áo cổ trắng + nơ tím -->
+      <path d="M24 118 C27 92, 42 86, 60 86 C78 86, 93 92, 96 118 Z" fill="#7c3aed"/>
+      <polygon points="46,86 60,97 74,86" fill="#fff"/>
+      <circle cx="60" cy="95" r="4.5" fill="#facc15"/>
+      <!-- Mặt -->
+      <circle cx="60" cy="59" r="25" fill="#ffe4c4"/>
+      <path d="M34 55 C34 32, 86 32, 86 55 C76 42, 44 42, 34 55 Z" fill="#2c1810"/>
+      <!-- Mũ nồi dễ thương -->
+      <path d="M32 39 C36 18, 86 18, 88 38 C76 34, 46 34, 32 39 Z" fill="#f472b6" stroke="#db2777" stroke-width="2"/>
+      <!-- Kính tròn nhỏ -->
+      <circle cx="49" cy="60" r="7.5" fill="#fff" fill-opacity="0.25" stroke="#4c1d95" stroke-width="2.4"/>
+      <circle cx="71" cy="60" r="7.5" fill="#fff" fill-opacity="0.25" stroke="#4c1d95" stroke-width="2.4"/>
+      <line x1="56.5" y1="60" x2="63.5" y2="60" stroke="#4c1d95" stroke-width="2.4"/>
+      <circle cx="49" cy="60" r="2.8" fill="#1e293b"/><circle cx="71" cy="60" r="2.8" fill="#1e293b"/>
+      <circle cx="42" cy="68" r="4" fill="#f472b6" opacity="0.45"/><circle cx="78" cy="68" r="4" fill="#f472b6" opacity="0.45"/>
+      <path d="M53 72 Q60 78 67 72" fill="none" stroke="#be185d" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    id: "girl_star",
+    gender: "nu",
+    name: "Chiến Binh Sao",
+    styleTag: "Ánh sáng",
+    accent: "#facc15",
+    svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="avBg7" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#1e1b4b"/></radialGradient></defs>
+      <circle cx="60" cy="60" r="58" fill="url(#avBg7)"/>
+      <!-- Hai búi tóc tròn xinh -->
+      <circle cx="32" cy="38" r="13" fill="#4a1d1f"/><circle cx="88" cy="38" r="13" fill="#4a1d1f"/>
+      <circle cx="32" cy="38" r="13" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <circle cx="88" cy="38" r="13" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <!-- Áo giáp ánh sao -->
+      <path d="M22 118 C25 90, 40 84, 60 84 C80 84, 95 90, 98 118 Z" fill="#ec4899"/>
+      <polygon points="60,91 63,99 71,99 65,104 67,112 60,107 53,112 55,104 49,99 57,99" fill="#fef08a"/>
+      <!-- Mặt & Tóc mái -->
+      <circle cx="60" cy="59" r="26" fill="#ffe4c4"/>
+      <path d="M34 55 C35 32, 85 32, 86 55 C74 44, 66 42, 60 48 C54 42, 46 44, 34 55 Z" fill="#4a1d1f"/>
+      <!-- Vương miện ngôi sao -->
+      <polygon points="60,22 64,32 74,32 66,38 69,47 60,41 51,47 54,38 46,32 56,32" fill="#fde047" stroke="#b45309" stroke-width="1.5"/>
+      <!-- Mắt cười rạng rỡ -->
+      <circle cx="49" cy="61" r="3.6" fill="#0f172a"/><circle cx="71" cy="61" r="3.6" fill="#0f172a"/>
+      <circle cx="50.2" cy="59.6" r="1.3" fill="#fff"/><circle cx="72.2" cy="59.6" r="1.3" fill="#fff"/>
+      <circle cx="41" cy="68" r="4.5" fill="#fb7185" opacity="0.5"/><circle cx="79" cy="68" r="4.5" fill="#fb7185" opacity="0.5"/>
+      <path d="M51 72 Q60 81 69 72" fill="none" stroke="#e11d48" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    id: "girl_tech",
+    gender: "nu",
+    name: "Kỹ Sư Robot",
+    styleTag: "Cá tính",
+    accent: "#14b8a6",
+    svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="avBg8" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#14b8a6"/><stop offset="100%" stop-color="#0f172a"/></radialGradient></defs>
+      <circle cx="60" cy="60" r="58" fill="url(#avBg8)"/>
+      <!-- Tóc bob ngang vai -->
+      <path d="M30 56 C28 76, 32 88, 40 90 L80 90 C88 88, 92 76, 90 56 Z" fill="#0f172a"/>
+      <!-- Áo khoác năng động -->
+      <path d="M22 118 C25 90, 40 84, 60 84 C80 84, 95 90, 98 118 Z" fill="#0d9488"/>
+      <rect x="52" y="88" width="16" height="30" fill="#f8fafc"/>
+      <!-- Tai nghe tai mèo công nghệ -->
+      <polygon points="34,39 39,21 50,34" fill="#38bdf8" stroke="#fff" stroke-width="2"/>
+      <polygon points="86,39 81,21 70,34" fill="#38bdf8" stroke="#fff" stroke-width="2"/>
+      <path d="M30 56 A30 30 0 0 1 90 56" fill="none" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round"/>
+      <rect x="24" y="48" width="10" height="20" rx="5" fill="#0284c7" stroke="#e0f2fe" stroke-width="2"/>
+      <rect x="86" y="48" width="10" height="20" rx="5" fill="#0284c7" stroke="#e0f2fe" stroke-width="2"/>
+      <!-- Mặt & Tóc mái bằng -->
+      <circle cx="60" cy="59" r="25" fill="#ffe4c4"/>
+      <path d="M35 52 C36 32, 84 32, 85 52 L80 50 L40 50 Z" fill="#0f172a"/>
+      <circle cx="49" cy="61" r="3.5" fill="#0f172a"/><circle cx="71" cy="61" r="3.5" fill="#0f172a"/>
+      <circle cx="50.2" cy="59.7" r="1.2" fill="#fff"/><circle cx="72.2" cy="59.7" r="1.2" fill="#fff"/>
+      <circle cx="42" cy="68" r="4.2" fill="#fb7185" opacity="0.48"/><circle cx="78" cy="68" r="4.2" fill="#fb7185" opacity="0.48"/>
+      <path d="M52 73 Q60 79 68 72" fill="none" stroke="#e11d48" stroke-width="2.7" stroke-linecap="round"/>
+    </svg>`
+  }
+];
+
+function getAvatarById(avatarId) {
+  return HERO_AVATARS.find((a) => a.id === avatarId) || HERO_AVATARS[0];
+}
+
+function renderAvatarHTML(avatarId, sizePx = 40) {
+  const av = getAvatarById(avatarId);
+  return `<span class="avatar-circle" style="width:${sizePx}px;height:${sizePx}px;border-color:${av.accent};">${av.svg}</span>`;
+}
+
 // Tranh hoạt hình SVG dự phòng cho Phòng 12 (tự hiển thị nếu chưa có images/phong12.png)
 const ROOM12_FALLBACK_SVG = `
 <svg viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:460px;border-radius:18px;box-shadow:0 12px 35px rgba(255,193,7,0.28);">
