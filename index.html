@@ -1571,6 +1571,7 @@
     <div class="brand">🛡️ Mật Mã Không Gian Hình Học</div>
     <div class="hero-stats">
       <span class="pill hero-name-pill" id="heroNamePill">Người hùng</span>
+      <button type="button" class="pill" id="topbarReferralBtn" onclick="copyMyReferralCode(this)" title="Mã giới thiệu của bạn (+20.000 VNĐ/người mới) — Bấm để copy" style="cursor:pointer;border-color:#facc15;color:#fde047;background:rgba(250,204,21,0.14);">🎟️ <span id="topbarReferralCode">—</span></button>
       <span class="timer-pill" id="timerPill" title="Thời gian đếm ngược còn lại (30 phút)">⏱️ 30:00</span>
       <button type="button" class="wallet-pill clickable" id="walletPill" onclick="openWalletHistoryModal()" title="Bấm xem lịch sử Ví số dư dùng chung">💰 Ví: 100.000 VNĐ</button>
       <button type="button" class="topup-btn" onclick="openTopupModal('manual')">💎 Nạp Xu</button>
@@ -1652,14 +1653,16 @@
           </div>
 
 
-          <div class="form-group">
-            <label for="referrerNameInput">👤 Tên người giới thiệu (nếu có)</label>
-            <input id="referrerNameInput" class="text-input" type="text" placeholder="Ví dụ: Trần Gia Bảo" maxlength="50" autocomplete="off" />
-          </div>
+          <div id="referralFieldsGroup">
+            <div class="form-group">
+              <label for="referrerNameInput">👤 Tên người giới thiệu (nếu có)</label>
+              <input id="referrerNameInput" class="text-input" type="text" placeholder="Ví dụ: Trần Gia Bảo" maxlength="50" autocomplete="off" />
+            </div>
 
-          <div class="form-group">
-            <label for="referralCodeInput">🎟️ Mã giới thiệu từ bạn bè / CTV (+20.000 VNĐ cho người giới thiệu)</label>
-            <input id="referralCodeInput" class="text-input" style="text-transform:uppercase;" type="text" placeholder="Ví dụ: CTV-9S42HX-YQ" maxlength="20" autocomplete="off" />
+            <div class="form-group">
+              <label for="referralCodeInput">🎟️ Nhập mã giới thiệu từ bạn bè</label>
+              <input id="referralCodeInput" class="text-input" style="text-transform:uppercase;" type="text" placeholder="Ví dụ: CTV-9S42HX-YQ" maxlength="20" autocomplete="off" />
+            </div>
           </div>
 
           <div class="form-group">
@@ -1848,6 +1851,13 @@
       </div>
 
       <div class="room-intro-banner" id="roomIntro"></div>
+      <div class="gift-welcome-bar" id="roomReferralBar" style="margin:0 0 14px;border-color:rgba(56,189,248,0.45);background:rgba(14,165,233,0.12);color:#e0f2fe;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 14px;font-size:0.88rem;">
+        <span>🎟️ Mã giới thiệu cá nhân của bạn: <strong id="roomReferralCodeText" style="color:#fde047;font-family:monospace;font-size:0.96rem;">—</strong> <span style="color:#86efac;">(+20.000 VNĐ vào Ví cho mỗi bạn mới nhập mã)</span></span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="copy-mini-btn" onclick="copyMyReferralCode(this)">Copy mã</button>
+          <button type="button" class="copy-mini-btn" style="border-color:#22c55e;color:#86efac;" onclick="copyMyReferralInvite(this)">Copy mã + link</button>
+        </div>
+      </div>
 
       <div class="stage-wrapper" id="stageWrapper">
         <div id="svgStage"></div>
@@ -2151,6 +2161,10 @@
       <div class="modal-avatar-wrap" id="walletModalAvatar"></div>
       <h2>💰 Ví Tài Khoản Người Chơi</h2>
       <div id="walletModalBalanceLine" style="font-family:'Baloo 2',cursive;font-size:1.6rem;font-weight:800;color:#fde047;margin-bottom:6px;"></div>
+      <div style="background:rgba(14,165,233,0.14);border:1px solid rgba(56,189,248,0.4);border-radius:12px;padding:8px 12px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:0.88rem;">
+        <span>🎟️ Mã giới thiệu của bạn: <strong id="walletModalReferralCode" style="color:#fde047;font-family:monospace;">—</strong></span>
+        <button type="button" class="copy-mini-btn" onclick="copyMyReferralCode(this)">Copy mã</button>
+      </div>
       <p style="font-size:0.88rem;color:#a7f3d0;margin-bottom:14px;">
         ✨ Số dư ví này được lưu tự động cho riêng tài khoản của bạn và có thể <strong>dùng tiếp cho các ứng dụng giải đố khác</strong> cùng hệ thống!
       </p>
@@ -2353,7 +2367,7 @@
     };
 
     // Dán link Web App Google Apps Script của bạn vào giữa 2 dấu ngoặc kép bên dưới:
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxLux4Bs5z5xvUIwLnGNMaG7y-tQ2Eghjd2vrHT-MkOkC2Wm_a4EatEVoQ4XmDN4cXk/exec";
+    const GOOGLE_SCRIPT_URL = "";
 
     // Khóa Ví Tài Khoản DÙNG CHUNG cho tất cả các ứng dụng giải đố trên truonglamhubt.github.io
     const SHARED_WALLETS_KEY = "truonglam_puzzle_wallets_v1";
@@ -2781,6 +2795,8 @@
 
       document.getElementById("walletModalAvatar").innerHTML = getSafeAvatarHTML(state.player.avatarId, 68);
       document.getElementById("walletModalBalanceLine").textContent = formatVND(w.balance);
+      const wRefEl = document.getElementById("walletModalReferralCode");
+      if (wRefEl) wRefEl.textContent = getPlayerReferralCode(state.player.playerKey) || "—";
 
       const listEl = document.getElementById("walletHistoryList");
       const hist = Array.isArray(w.history) ? w.history : [];
@@ -3574,6 +3590,7 @@
               <div class="saved-session-meta">
                 <div class="saved-session-name">${escapeHtml(snap.name)} <span style="font-size:0.78rem;color:#94a3b8;">(${escapeHtml(snap.dobFormatted || "")})</span></div>
                 <div>📍 Đang ở <strong>Phòng ${roomNum}</strong> (${snap.completed.length}/12) • ⏱️ <strong>${formatCountdownMMSS(typeof snap.timeRemainingMs === "number" ? snap.timeRemainingMs : INITIAL_TIME_LIMIT_MS)}</strong> • 💰 <strong style="color:#fde047;">${formatVND(getOrInitPlayerWallet(snap.playerKey, snap.name, snap.avatarId).balance)}</strong></div>
+                <div>🎟️ Mã giới thiệu: <strong style="color:#7dd3fc;font-family:monospace;">${escapeHtml(getPlayerReferralCode(snap.playerKey))}</strong></div>
                 <div style="font-size:0.76rem;color:#94a3b8;">Lưu lúc: ${escapeHtml(snap.updatedAt || "")}</div>
               </div>
             </div>
@@ -3698,6 +3715,8 @@
       tabNew.className = `login-mode-tab ${isRelogin ? "" : "active-new"}`;
       tabRelogin.className = `login-mode-tab ${isRelogin ? "active-resume" : ""}`;
       avatarGroup.classList.toggle("hidden", isRelogin);
+      const refGroup = document.getElementById("referralFieldsGroup");
+      if (refGroup) refGroup.classList.toggle("hidden", isRelogin);
       reloginBox.classList.toggle("hidden", !isRelogin);
       submitBtn.classList.toggle("resume-mode-btn", isRelogin);
       submitBtn.textContent = isRelogin
@@ -3992,6 +4011,13 @@
       const turnLabel = state.player.attemptNumber ? ` • Lượt ${state.player.attemptNumber}` : "";
       document.getElementById("heroNamePill").innerHTML =
         `${getSafeAvatarHTML(state.player.avatarId, 28)}<span>${escapeHtml(state.player.name)}${turnLabel}</span>`;
+      const myRefCode = getPlayerReferralCode(state.player.playerKey);
+      const topRefEl = document.getElementById("topbarReferralCode");
+      if (topRefEl) topRefEl.textContent = myRefCode || "—";
+      const mapRefEl2 = document.getElementById("myReferralCodeText");
+      if (mapRefEl2) mapRefEl2.textContent = myRefCode || "—";
+      const roomRefEl = document.getElementById("roomReferralCodeText");
+      if (roomRefEl) roomRefEl.textContent = myRefCode || "—";
 
       const walletEl = document.getElementById("walletPill");
       walletEl.textContent = `💰 Ví: ${formatVND(state.balance)}`;
