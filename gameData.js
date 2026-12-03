@@ -454,6 +454,39 @@ function renderAvatarHTML(avatarId, sizePx = 40) {
   return `<span class="avatar-circle" style="width:${sizePx}px;height:${sizePx}px;border-color:${av.accent};">${av.svg}</span>`;
 }
 
+
+// 6. THUẬT TOÁN MÃ GIỚI THIỆU CỘNG TÁC VIÊN (MÃ HÓA SHA-256 + CHECKSUM)
+const REFERRAL_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const REFERRAL_SIGN_SECRET = "MMHH_REFERRAL_CTV_LAM_2026";
+
+function computeReferralBodyChecksum(body) {
+  const digest = sha256Hex(`${REFERRAL_SIGN_SECRET}|BODY|${body}`);
+  const c0 = parseInt(digest.slice(0, 2), 16);
+  const c1 = parseInt(digest.slice(2, 4), 16);
+  return REFERRAL_ALPHABET[c0 % REFERRAL_ALPHABET.length] + REFERRAL_ALPHABET[c1 % REFERRAL_ALPHABET.length];
+}
+
+function generateReferralCode(playerKey) {
+  const cleanKey = String(playerKey || "").trim().toLowerCase();
+  const digest = sha256Hex(`${REFERRAL_SIGN_SECRET}|${cleanKey}`);
+  let body = "";
+  for (let i = 0; i < 6; i++) {
+    const byteVal = parseInt(digest.slice(i * 2, i * 2 + 2), 16);
+    body += REFERRAL_ALPHABET[byteVal % REFERRAL_ALPHABET.length];
+  }
+  const chk = computeReferralBodyChecksum(body);
+  return `CTV-${body}-${chk}`;
+}
+
+function verifyReferralCodeFormat(rawCode) {
+  const clean = String(rawCode || "").trim().toUpperCase();
+  const match = /^CTV-([A-Z2-9]{6})-([A-Z2-9]{2})$/.exec(clean);
+  if (!match) return { valid: false, code: clean };
+  const body = match[1];
+  const chk = match[2];
+  return { valid: chk === computeReferralBodyChecksum(body), code: clean };
+}
+
 // Tranh hoạt hình SVG dự phòng cho Phòng 12 (tự hiển thị nếu chưa có images/phong12.png)
 const ROOM12_FALLBACK_SVG = `
 <svg viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:460px;border-radius:18px;box-shadow:0 12px 35px rgba(255,193,7,0.28);">

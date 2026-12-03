@@ -1651,6 +1651,17 @@
             <input id="playerNameInput" class="text-input" type="text" placeholder="Ví dụ: Nguyễn Minh Khôi" required maxlength="50" autocomplete="name" />
           </div>
 
+
+          <div class="form-group">
+            <label for="referrerNameInput">👤 Tên người giới thiệu (nếu có)</label>
+            <input id="referrerNameInput" class="text-input" type="text" placeholder="Ví dụ: Trần Gia Bảo" maxlength="50" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="referralCodeInput">🎟️ Mã giới thiệu từ bạn bè / CTV (+20.000 VNĐ cho người giới thiệu)</label>
+            <input id="referralCodeInput" class="text-input" style="text-transform:uppercase;" type="text" placeholder="Ví dụ: CTV-9S42HX-YQ" maxlength="20" autocomplete="off" />
+          </div>
+
           <div class="form-group">
             <label for="dobDay">Ngày – Tháng – Năm sinh</label>
             <div class="dob-row">
@@ -1781,7 +1792,7 @@
         </div>
 
         <div class="admin-entry-wrap">
-          <button type="button" class="admin-entry-btn" onclick="openAdminLoginModal()">⚙️ Đăng nhập Quản trị viên (Tạo &amp; Quản lý Mã Nạp Xu)</button>
+          <button type="button" class="admin-entry-btn" onclick="openAdminLoginModal()">Đăng nhập Quản trị viên</button>
         </div>
       </div>
 
@@ -1810,6 +1821,13 @@
         <p id="mapGreeting">Hãy chinh phục từng cánh cửa theo thứ tự để khôi phục 100% năng lượng cho Trái Đất!</p>
         <div class="gift-welcome-bar" id="mapWalletBar">
           💰 Quỹ Trí Tuệ hiện có: 100.000 VNĐ — Tiến trình của bạn được tự động lưu sau mỗi bước!
+        </div>
+        <div class="gift-welcome-bar" id="mapReferralBar" style="margin-top:10px;border-color:rgba(56,189,248,0.55);background:rgba(14,165,233,0.14);color:#e0f2fe;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <span>🎟️ Mã giới thiệu của bạn: <strong id="myReferralCodeText" style="color:#fde047;font-family:monospace;">—</strong> <span style="font-size:0.84rem;color:#86efac;">(Mỗi người chơi mới nhập mã sẽ cộng <strong>+20.000 VNĐ</strong> vào Ví của bạn!)</span></span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="copy-mini-btn" onclick="copyMyReferralCode(this)">Copy mã</button>
+            <button type="button" class="copy-mini-btn" style="border-color:#22c55e;color:#86efac;" onclick="copyMyReferralInvite(this)">Copy mã + link</button>
+          </div>
         </div>
       </div>
       <div id="tiersContainer"></div>
@@ -1928,6 +1946,7 @@
           <button type="button" class="admin-tab active" id="tabBtnCodes" onclick="switchAdminTab('codes')">🎟️ Kho Mã Nạp Xu (Tạo N mã)</button>
           <button type="button" class="admin-tab" id="tabBtnPlayers" onclick="switchAdminTab('players')">👥 Danh Sách Người Chơi</button>
           <button type="button" class="admin-tab" id="tabBtnLeaderboard" onclick="switchAdminTab('leaderboard')">🏆 Bảng Xếp Hạng</button>
+          <button type="button" class="admin-tab" id="tabBtnReferrals" onclick="switchAdminTab('referrals')">🤝 Người Giới Thiệu (+20k)</button>
           <button type="button" class="admin-tab" id="tabBtnSync" onclick="switchAdminTab('sync')">☁️ Đồng Bộ Google Sheets</button>
         </div>
 
@@ -2039,6 +2058,30 @@
                 </tr>
               </thead>
               <tbody id="adminLeaderboardTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB MỚI: QUẢN LÝ NGƯỜI GIỚI THIỆU (CỘNG TÁC VIÊN +20.000 VNĐ) -->
+        <div id="adminTabReferrals" class="hidden">
+          <div class="toolbar-row">
+            <input id="referralSearchInput" class="text-input" style="max-width:280px;padding:9px 12px;font-size:0.9rem;" type="text" placeholder="🔍 Tìm người giới thiệu, người chơi hoặc mã..." oninput="renderAdminReferralsTable()" />
+            <button type="button" class="icon-btn" onclick="exportReferralsCSV()">📥 Xuất Excel Danh Sách Giới Thiệu (CSV)</button>
+            <span style="font-size:0.85rem;color:#86efac;font-weight:700;">Thưởng CTV: +20.000 VNĐ / lượt giới thiệu</span>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>STT</th>
+                  <th>Người giới thiệu (CTV)</th>
+                  <th>Mã giới thiệu</th>
+                  <th>Người chơi mới</th>
+                  <th>Thưởng cộng</th>
+                  <th>Thời gian</th>
+                </tr>
+              </thead>
+              <tbody id="adminReferralsTbody"></tbody>
             </table>
           </div>
         </div>
@@ -2310,7 +2353,7 @@
     };
 
     // Dán link Web App Google Apps Script của bạn vào giữa 2 dấu ngoặc kép bên dưới:
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxLux4Bs5z5xvUIwLnGNMaG7y-tQ2Eghjd2vrHT-MkOkC2Wm_a4EatEVoQ4XmDN4cXk/exec";
+    const GOOGLE_SCRIPT_URL = "";
 
     // Khóa Ví Tài Khoản DÙNG CHUNG cho tất cả các ứng dụng giải đố trên truonglamhubt.github.io
     const SHARED_WALLETS_KEY = "truonglam_puzzle_wallets_v1";
@@ -2362,6 +2405,8 @@
 
     let adminCodesCache = [];
     let adminPlayersCache = [];
+    let adminReferralsCache = [];
+    const REFERRAL_LOGS_KEY = "mat_ma_hinh_hoc_referrals_v1";
 
     // =========================================================================
     // TIỆN ÍCH CƠ BẢN
@@ -3165,6 +3210,218 @@
       );
     }
 
+
+    // =========================================================================
+    // HỆ THỐNG GIỚI THIỆU NGƯỜI CHƠI (CỘNG TÁC VIÊN +20.000 VNĐ)
+    // =========================================================================
+    function getReferralLogs() {
+      try {
+        const raw = localStorage.getItem(REFERRAL_LOGS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveReferralLogs(list) {
+      try { localStorage.setItem(REFERRAL_LOGS_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function getPlayerReferralCode(playerKey) {
+      if (typeof generateReferralCode === "function") {
+        return generateReferralCode(playerKey);
+      }
+      return "";
+    }
+
+    function copyMyReferralCode(btnEl) {
+      const myCode = state.player ? getPlayerReferralCode(state.player.playerKey) : "";
+      if (!myCode) return;
+      copyText(myCode, btnEl);
+    }
+
+    function copyMyReferralInvite(btnEl) {
+      if (!state.player) return;
+      const myCode = getPlayerReferralCode(state.player.playerKey);
+      const baseUrl = window.location.href.split("?")[0];
+      const text = `Tham gia giải mã 12 Căn Phòng Hình Học cùng ${state.player.name} tại: ${baseUrl} — Nhập mã giới thiệu: ${myCode}`;
+      copyText(text, btnEl);
+    }
+
+    function findReferrerByCode(codeUpper) {
+      const pMap = getProgressMap();
+      for (const snap of Object.values(pMap)) {
+        if (!snap || !snap.playerKey) continue;
+        if (getPlayerReferralCode(snap.playerKey).toUpperCase() === codeUpper) {
+          return {
+            playerKey: snap.playerKey,
+            name: snap.name,
+            avatarId: snap.avatarId || "boy_astro"
+          };
+        }
+      }
+
+      const wallets = getSharedWallets();
+      for (const w of Object.values(wallets)) {
+        if (!w || !w.playerKey) continue;
+        if (getPlayerReferralCode(w.playerKey).toUpperCase() === codeUpper) {
+          return {
+            playerKey: w.playerKey,
+            name: w.name || "Cộng tác viên",
+            avatarId: w.avatarId || "boy_astro"
+          };
+        }
+      }
+
+      return null;
+    }
+
+    async function processReferralOnNewPlayer(newPlayerInfo, referrerNameInput, referralCodeInput, timeStr) {
+      const cleanRefName = String(referrerNameInput || "").trim().replace(/\s+/g, " ");
+      const cleanRefCode = String(referralCodeInput || "").trim().toUpperCase();
+      if (!cleanRefName && !cleanRefCode) return null;
+
+      let refCodeCheck = { valid: true, code: cleanRefCode };
+      if (cleanRefCode && typeof verifyReferralCodeFormat === "function") {
+        refCodeCheck = verifyReferralCodeFormat(cleanRefCode);
+      }
+
+      const matchedRef = cleanRefCode ? findReferrerByCode(cleanRefCode) : null;
+      const resolvedReferrerName =
+        cleanRefName ||
+        (matchedRef && matchedRef.name) ||
+        (cleanRefCode ? `CTV (${cleanRefCode})` : "");
+
+      const refLogs = getReferralLogs();
+      const duplicateCheck = refLogs.some(
+        (r) =>
+          normalizePlayerKey(r.referredName, r.referredDob) === newPlayerInfo.playerKey &&
+          String(r.referralCode || "").toUpperCase() === cleanRefCode &&
+          Boolean(cleanRefCode)
+      );
+
+      const bonusVnd = 20000;
+      let credited = false;
+      let statusLabel = "Đã ghi nhận người giới thiệu";
+
+      if (!duplicateCheck && (matchedRef || refCodeCheck.valid) && cleanRefCode) {
+        credited = true;
+        statusLabel = "Đã cộng +20.000 VNĐ cho người giới thiệu";
+
+        if (matchedRef) {
+          adjustPlayerWallet(
+            matchedRef.playerKey,
+            bonusVnd,
+            `🤝 Thưởng giới thiệu người chơi mới: ${newPlayerInfo.name} (${cleanRefCode})`,
+            { isReward: true, name: matchedRef.name, avatarId: matchedRef.avatarId }
+          );
+        }
+      } else if (duplicateCheck) {
+        statusLabel = "Đã ghi nhận trước đó (tránh cộng trùng)";
+      }
+
+      const logEntry = {
+        stt: refLogs.length + 1,
+        referrerName: resolvedReferrerName,
+        referrerKey: matchedRef ? matchedRef.playerKey : "",
+        referralCode: cleanRefCode || "—",
+        referredName: newPlayerInfo.name,
+        referredDob: newPlayerInfo.dobFormatted,
+        referredKey: newPlayerInfo.playerKey,
+        rewardAmount: credited ? bonusVnd : 0,
+        status: statusLabel,
+        time: timeStr
+      };
+
+      refLogs.push(logEntry);
+      saveReferralLogs(refLogs);
+
+      if (GOOGLE_SCRIPT_URL) {
+        await callGoogleScript({
+          action: "record_referral",
+          referrerName: logEntry.referrerName,
+          referrerKey: logEntry.referrerKey,
+          referralCode: logEntry.referralCode,
+          referredName: logEntry.referredName,
+          referredDob: logEntry.referredDob,
+          referredKey: logEntry.referredKey,
+          rewardAmount: logEntry.rewardAmount,
+          status: logEntry.status,
+          time: logEntry.time
+        }, 6500);
+      }
+
+      sendEmailReport(
+        `[Mật Mã Hình Học] 🤝 Giới thiệu mới - ${resolvedReferrerName || "Không rõ"} giới thiệu ${newPlayerInfo.name}`,
+        {
+          Nguoi_Gioi_Thieu_CTV: resolvedReferrerName || "—",
+          Ma_Gioi_Thieu: logEntry.referralCode,
+          Nguoi_Choi_Moi: newPlayerInfo.name,
+          Ngay_Sinh_Nguoi_Moi: newPlayerInfo.dobFormatted,
+          Thuong_Cong_TAC_Vien: formatVND(logEntry.rewardAmount),
+          Trang_Thai: statusLabel,
+          Thoi_Gian: timeStr
+        }
+      );
+
+      return logEntry;
+    }
+
+    function renderAdminReferralsTable() {
+      const tbody = document.getElementById("adminReferralsTbody");
+      if (!tbody) return;
+
+      const qEl = document.getElementById("referralSearchInput");
+      const search = qEl ? qEl.value.trim().toLowerCase() : "";
+      const list = adminReferralsCache.length > 0 ? adminReferralsCache : getReferralLogs();
+
+      const filtered = list.filter((r) => {
+        if (!search) return true;
+        return (
+          String(r.referrerName || "").toLowerCase().includes(search) ||
+          String(r.referralCode || "").toLowerCase().includes(search) ||
+          String(r.referredName || "").toLowerCase().includes(search)
+        );
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:24px;">Chưa có dữ liệu giới thiệu người chơi nào.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.slice().reverse().map((r, idx) => `
+        <tr>
+          <td>${escapeHtml(r.stt || (idx + 1))}</td>
+          <td style="font-weight:800;color:#fde047;">${escapeHtml(r.referrerName || "—")}</td>
+          <td><span class="code-mono">${escapeHtml(r.referralCode || "—")}</span></td>
+          <td style="font-weight:700;color:#e0f2fe;">${escapeHtml(r.referredName || "")} <span style="font-size:0.78rem;color:#94a3b8;">(${escapeHtml(r.referredDob || "")})</span></td>
+          <td style="font-weight:800;color:#86efac;">${r.rewardAmount ? "+" + formatVND(r.rewardAmount) : "0 VNĐ"}</td>
+          <td style="color:#94a3b8;font-size:0.82rem;white-space:nowrap;">${escapeHtml(r.time || "")}</td>
+        </tr>
+      `).join("");
+    }
+
+    function exportReferralsCSV() {
+      const list = adminReferralsCache.length > 0 ? adminReferralsCache : getReferralLogs();
+      const rows = list.map((r, i) => [
+        r.stt || (i + 1),
+        r.referrerName || "",
+        r.referralCode || "",
+        r.referredName || "",
+        r.referredDob || "",
+        r.rewardAmount || 0,
+        r.status || "",
+        r.time || ""
+      ]);
+      downloadCSV(
+        "Danh_Sach_Gioi_Thieu_CTV_Mat_Ma_Hinh_Hoc.csv",
+        ["STT", "Nguoi Gioi Thieu (CTV)", "Ma Gioi Thieu", "Nguoi Choi Moi", "Ngay Sinh", "Thuong (VND)", "Trang Thai", "Thoi Gian"],
+        rows
+      );
+    }
+
     // =========================================================================
     // HỆ THỐNG LƯU & KHÔI PHỤC LỊCH SỬ NGƯỜI CHƠI (LOCAL + GOOGLE SHEETS)
     // =========================================================================
@@ -3644,6 +3901,10 @@
         );
       }
 
+      const refNameVal = document.getElementById("referrerNameInput") ? document.getElementById("referrerNameInput").value : "";
+      const refCodeVal = document.getElementById("referralCodeInput") ? document.getElementById("referralCodeInput").value : "";
+      await processReferralOnNewPlayer(info, refNameVal, refCodeVal, timeStr);
+
       startPlayerSession(Object.assign({}, info, { attemptNumber, stt }), STARTING_GIFT_VND);
     }
 
@@ -3771,6 +4032,10 @@
       document.getElementById("mapView").classList.remove("hidden");
       document.getElementById("mapGreeting").innerHTML =
         `Chào Người Hùng <strong>${escapeHtml(state.player.name)}</strong>! Hãy mở lần lượt từng cánh cửa bí ẩn để cứu lấy Trái Đất.`;
+      const myRefEl = document.getElementById("myReferralCodeText");
+      if (myRefEl && state.player) {
+        myRefEl.textContent = getPlayerReferralCode(state.player.playerKey);
+      }
 
       const container = document.getElementById("tiersContainer");
       container.innerHTML = "";
@@ -4393,7 +4658,7 @@
     }
 
     function switchAdminTab(tab) {
-      ["codes", "players", "leaderboard", "sync"].forEach((name) => {
+      ["codes", "players", "leaderboard", "referrals", "sync"].forEach((name) => {
         const cap = name.charAt(0).toUpperCase() + name.slice(1);
         document.getElementById(`adminTab${cap}`).classList.toggle("hidden", name !== tab);
         document.getElementById(`tabBtn${cap}`).classList.toggle("active", name === tab);
@@ -4414,11 +4679,18 @@
         if (res && res.ok) {
           adminCodesCache = Array.isArray(res.codes) ? res.codes : [];
           adminPlayersCache = Array.isArray(res.players) ? res.players : [];
+          if (Array.isArray(res.referrals) && res.referrals.length > 0) {
+            adminReferralsCache = res.referrals;
+            saveReferralLogs(res.referrals);
+          } else {
+            adminReferralsCache = getReferralLogs();
+          }
           fb.style.color = "#86efac";
           fb.textContent = `✔ Đã đồng bộ ${adminCodesCache.length} mã nạp xu và ${adminPlayersCache.length} lượt người chơi từ Google Sheets.`;
         } else {
           adminCodesCache = reg.adminCodes.slice();
           adminPlayersCache = reg.logs.slice();
+        adminReferralsCache = getReferralLogs();
           fb.style.color = "#fde047";
           fb.textContent = "⚠️ Không kết nối được Google Sheets — đang hiển thị dữ liệu cục bộ trên máy.";
         }
@@ -4430,6 +4702,7 @@
 
       renderAdminCodesTable();
       renderAdminPlayersTable();
+      renderAdminReferralsTable();
     }
 
     async function handleGenerateCodes(e) {
